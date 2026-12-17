@@ -31,7 +31,7 @@
  *                     on it by itself, and the story returns to Ready for Approval marked with what changed)
  *
  * The factory (where the repo has factory.mjs and .claude/factory-settings.json): every story a PO moves
- * to Ready for Dev is built by itself, up to BOARD_FACTORY_SLOTS (2) at once, one per epic. The first
+ * to Ready for Dev is built by itself, one at a time (BOARD_FACTORY_SLOTS=2 or more: that many at once, one per epic; the Shift Manager track). The first
  * builds in this checkout; another epic's story builds in a git worktree the board makes next to it
  * (../<repo>-<epic>, branch factory/<epic>, with its own dev server on 5174+), from this checkout's last
  * commit plus its uncommitted docs and settings. The epic keeps that worktree for its later stories;
@@ -73,9 +73,10 @@
  *        while it keeps reporting in (every few seconds).
  *   POST /api/items/:key/factory             { code?, subtype?, result?, log? } → how a factory run on that story
  *        ended (factory.mjs sends it; the board also notices a factory that died without sending it).
- *        If the story is still In Progress, the run stopped: the board moves it back to New, posts the
- *        factory's last message as a comment and marks the card "Factory stopped", so a stopped run
- *        never looks like a slow one. Fix what it says, then drag it to Ready for Dev to run it again.
+ *        If the story is still In Progress, the run stopped: the board moves it back (to Ready for Approval
+ *        if it has a design, else New), posts the factory's last message as a comment and marks the card
+ *        "Factory stopped", so a stopped run never looks like a slow one. Fix what it says, then a PO
+ *        drags it to Ready for Dev to run it again.
  *   GET  /api/timing also returns `factory`: { auto, off, running: {key, pid, started, log, quietMs}, watchers }.
  *
  * Step logs (what the board's assembly line shows when you click a station):
@@ -99,7 +100,7 @@ import { fileURLToPath } from "node:url"
 
 // Bump when the API changes. The board page and the run-clock hook compare it with what they expect,
 // so a server left running from an older checkout is noticed instead of silently 404ing.
-const BOARD_VERSION = "2026-12-08.close"
+const BOARD_VERSION = "2026-12-17.align"
 
 const args = process.argv.slice(2)
 const argValue = (name) => {
@@ -337,6 +338,9 @@ async function reconcile() {
   return updateTiming((timing) => {
     let changed = false
     const nowMs = Date.now()
+    // The board's first look at a repo (no timing yet, as in a fresh clone): the files already there are
+    // a handed-over backlog, not a discovery happening now, so they never start a discovery line.
+    const firstScan = Object.keys(timing.files).length === 0
     for (const [rel, mtime] of files) {
       if (timing.files[rel]) continue
       const at = new Date(Math.min(mtime, nowMs)).toISOString()
@@ -355,7 +359,7 @@ async function reconcile() {
             !open.some((o) => o !== r && o.slug === slug)) ||
           open.find((r) => !r.slug && recent(r))
         if (mine) mine.slug = slug
-        else timing.runs.push({ id: runId(at), kind: "discovery", name: runName(slug, at), slug, started: at, auto: true })
+        else if (!firstScan) timing.runs.push({ id: runId(at), kind: "discovery", name: runName(slug, at), slug, started: at, auto: true })
       }
     }
     for (const item of board.items || []) {
@@ -1102,7 +1106,7 @@ async function stepLog(q) {
     // Discovery the board started runs through factory.mjs: its events count as the session's.
     try {
       for (const f of await fsp.readdir(LOGS_DIR)) {
-        if (f.endsWith(".events.jsonl") && !/^[A-Za-z][A-Za-z0-9]*-\d+-/.test(f)) all.push(...(await eventsOf(path.join(LOGS_DIR, f), true)))
+        if (f.endsWith(".events.jsonl") && !/^[A-Z][A-Z0-9]*-\d+-/.test(f)) all.push(...(await eventsOf(path.join(LOGS_DIR, f), true)))
       }
     } catch {}
   }
@@ -1373,8 +1377,8 @@ function alive(pid) {
 }
 // Several builds at once, one per epic: the first in this checkout, the others each in a git worktree
 // of their own next to it (../<repo>-<epic>), with their own dev server, made by the board. Stories of
-// one epic share code, so they never build at the same time. BOARD_FACTORY_SLOTS sets how many (2).
-const SLOTS = Math.max(1, Number(process.env.BOARD_FACTORY_SLOTS) || 2)
+// one epic share code, so they never build at the same time. BOARD_FACTORY_SLOTS sets how many (default 1).
+const SLOTS = Math.max(1, Number(process.env.BOARD_FACTORY_SLOTS) || 1)
 const WORKTREES = path.join(ROOT, "docs", "tracker", "worktrees.json")
 function readRuns() {
   try {
@@ -1433,12 +1437,15 @@ async function finishFactory(key, { code = null, subtype = "", result = "", log 
     : `The factory exited${code !== null ? " with code " + code : ""} without moving the story on.`
   // The reason on the card: the first few meaningful lines, so it names the actual failure.
   const first = why.split("\n").map((l) => l.replace(/^[#>*\s-]+/, "").replace(/\*\*/g, "").trim()).filter((l) => l.length > 3).slice(0, 3).join(" ") || why
-  const body = `Factory stopped: the run ended with ${key} still In Progress, so it's back in New.\n\n${why.slice(0, 3000)}` +
-    (log ? `\n\nLog: ${log}` : "") + `\n\nFix what it says, then drag ${key} to Ready for Dev to run it again.`
+  // A designed story goes back to Ready for Approval, where a PO approves it again once it's fixed; one
+  // without a design goes back to New. Either way the card says why, and never looks busy.
+  const back = item.design ? APPROVAL : "New"
+  const body = `Factory stopped: the run ended with ${key} still In Progress, so it's back in ${back}.\n\n${why.slice(0, 3000)}` +
+    (log ? `\n\nLog: ${log}` : "") + `\n\nFix what it says, then, as PO, drag ${key} to Ready for Dev to run it again.`
   await updateBoard((b) => {
     const it = findItem(b, key)
     if (statusOf(it.status) !== "In Progress") return
-    it.status = "New"
+    it.status = back
     it.factory = { state: "stopped", at: now(), reason: one(first, 240), log, code, subtype: subtype || null }
     it.comments = Array.isArray(it.comments) ? it.comments : []
     it.comments.push({ author: "factory", role: "Developer", created: now(), body })
@@ -1447,16 +1454,16 @@ async function finishFactory(key, { code = null, subtype = "", result = "", log 
     if (epic) epic.status = epicStatus(b.items.filter((i) => i.parent === epic.key).map((i) => i.status))
   })
   await updateTiming((t) => {
-    itemTiming(t, key).history.push({ status: "New", at: isoNow(), by: "factory", role: "Developer", stopped: true })
+    itemTiming(t, key).history.push({ status: back, at: isoNow(), by: "factory", role: "Developer", stopped: true })
   })
-  console.log(`Factory: ${key} stopped and is back in New: ${one(first, 120)}`)
+  console.log(`Factory: ${key} stopped and is back in ${back}: ${one(first, 120)}`)
   return { stopped: true }
 }
 // null when this repo has no factory (engineering, product): the board then shows nothing about it.
 function factoryState() {
   if (!fs.existsSync(FACTORY)) return null
   const off = process.env.BOARD_FACTORY === "off" ? "turned off (BOARD_FACTORY=off)"
-    : !fs.existsSync(FACTORY_SETTINGS) ? "no .claude/factory-settings.json yet (Step 17 creates it)" : null
+    : !fs.existsSync(FACTORY_SETTINGS) ? "no .claude/factory-settings.json yet: copy .claude/factory-settings.json.example to switch it on" : null
   const live = [...watchers].filter(([, at]) => Date.now() - at < WATCHER_TTL).map(([epic]) => epic)
   const runs = runningFactories()
   return { auto: !off, off, running: runs[0] || null, runs, slots: SLOTS, watchers: live, reworking: reworkingKeys(), discovering: discoveringSlugs }

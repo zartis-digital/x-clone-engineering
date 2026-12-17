@@ -1783,7 +1783,7 @@
       let compareSel = null; // the two runs Metrics compares: ids, "live" is the current run
       const autoSaving = new Set(); // run ids being saved right now
       // Must match board-server.mjs: a server from an older checkout is noticed, not silently 404ing.
-      const BOARD_VERSION = "2026-12-08.close";
+      const BOARD_VERSION = "2026-12-17.align";
       let serverStale = null; // why the timing can't be trusted, or null
       let factory = null; // the board's factory: { auto, off, running, watchers }, null where there's none
       // Every run, oldest first. An older timing.json had a single `run`.
@@ -2766,7 +2766,7 @@
           const a = el("div", "lalert");
           a.innerHTML = "<b>⛔ The factory stopped on " + escapeHtml(r.focus.key) + " at " + clock(Date.parse(stopped.at)) + ".</b> " +
             escapeHtml(stopped.reason || "") + (stopped.log ? ' <span class="lp">Log: ' + escapeHtml(stopped.log) + "</span>" : "") +
-            "<br>It's back in New with the full message as a comment. Fix what it says, then drag " + escapeHtml(r.focus.key) + " to Ready for Dev to run it again.";
+            "<br>It's back in " + escapeHtml(columnOf(r.focus)) + " with the full message as a comment. Fix what it says, then, as PO, drag " + escapeHtml(r.focus.key) + " to Ready for Dev to run it again.";
           pipe.appendChild(a);
         } else if (quietMs > QUIET && nowStation) {
           const a = el("div", "lalert quiet");

@@ -32,7 +32,7 @@ the Claude desktop app). The exercises are the same on both.
 | 2 Claude Code essentials | Context and rules, plan mode, guard hooks | ~35 min |
 | 3 Walk the pipeline | Build `/implement-story`, `/review-pr` and `/qa-evidence`, and use each on its own | ~90 min |
 | 4 Improve & orchestrate | The factory loop (regression run, round cap), then `/implement`: one command, no gates | ~65 min |
-| 5 The small factory | `/implement --epic 3`: a whole epic, unattended, to In Acceptance | ~55 min |
+| 5 The factory | Switch it on, approve Epic 3, and the board builds it unattended, to In Acceptance | ~55 min |
 | 6 Take it home | What you built, and the large-codebase track | ~10 min |
 | **Total** | plus breaks | **~5 h** |
 | Extras | Epic 4 through the factory; an accessibility reviewer; make it yours | ~50 min + open |

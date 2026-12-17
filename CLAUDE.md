@@ -20,7 +20,9 @@ the board.
   `.board-server.json`, default 4000). Its eight states, the same in every track, are **New → Ready for Approval → Ready
   for Dev → In Progress → In Review → In QA → In Acceptance → Done**. The backlog arrives in **Ready for
   Approval**, where the product track ends: written and designed. A person, as PO, approves a story by
-  moving it to **Ready for Dev**; only then may a skill build it. Change a ticket only through the server's API
+  moving it to **Ready for Dev**; only then may a skill build it. Once the factory is switched on
+  (`.claude/factory-settings.json`, copied from the `.example` in Part 5), the board runs
+  `node factory.mjs <KEY>` (an unattended `/implement`) on each story a PO approves, one at a time. Change a ticket only through the server's API
   (`POST /api/items/<KEY>/status`, `/comments`, `/attachments`), never by editing
   `docs/tracker/board-data.js` while the server runs. Skills never move a ticket to **Done**:
   acceptance is a person's decision on the board.

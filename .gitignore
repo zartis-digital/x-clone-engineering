@@ -13,3 +13,9 @@ docs/qa/
 # Board timing (how long each step took) and saved runs: this machine's measurements
 docs/tracker/timing.json
 docs/tracker/runs/
+
+# The factory: its run logs and state, and the allowlist you switch on (from the .example)
+docs/tracker/factory-logs/
+docs/tracker/factory.json
+docs/tracker/worktrees.json
+.claude/factory-settings.json
