@@ -19,7 +19,8 @@ the board.
 - The board is `board.html`, served live by `board-server.mjs` (`pnpm board`, port in
   `.board-server.json`, default 4000). Its eight states, the same in every track, are **New → Ready for Approval → Ready
   for Dev → In Progress → In Review → In QA → In Acceptance → Done**. The backlog arrives in **Ready for
-  Dev**: designed (Ready for Approval) and approved by the product owner. Change a ticket only through the server's API
+  Approval**, where the product track ends: written and designed. A person, as PO, approves a story by
+  moving it to **Ready for Dev**; only then may a skill build it. Change a ticket only through the server's API
   (`POST /api/items/<KEY>/status`, `/comments`, `/attachments`), never by editing
   `docs/tracker/board-data.js` while the server runs. Skills never move a ticket to **Done**:
   acceptance is a person's decision on the board.

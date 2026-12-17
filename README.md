@@ -5,8 +5,8 @@
 > better value than buying API credits. The Free plan isn't enough.
 
 The X Clone engineering workshop. The backlog is ready: ten user stories in four epics, with the
-PRD behind them and a design for every screen, are in `docs/` and on the team's board, all in **Ready for Dev**: designed and approved by the product owner. Like a developer joining
-the team, you take it from there.
+PRD behind them and a design for every screen, are in `docs/` and on the team's board, all in **Ready for Approval**: where the product track ends, written and designed. You approve them as
+the product owner (Part 1), then, like a developer joining the team, you take it from there.
 
 You build Claude Code skills that take a story to **In Acceptance** on their own. They write a
 Playwright test for every acceptance criterion, build until every test is green (including all
@@ -28,7 +28,7 @@ the Claude desktop app). The exercises are the same on both.
 | Part | What you do | Time |
 |---|---|---|
 | Getting started | Install, start the app and the board, save your sign-in | ~30 min |
-| 1 Meet the backlog | The stories on the board, and a check that they're ready | ~15 min |
+| 1 Meet the backlog | The stories on the board, a check that they're ready, and your approval | ~20 min |
 | 2 Claude Code essentials | Context and rules, plan mode, guard hooks | ~35 min |
 | 3 Walk the pipeline | Build `/implement-story`, `/review-pr` and `/qa-evidence`, and use each on its own | ~90 min |
 | 4 Improve & orchestrate | The factory loop (regression run, round cap), then `/implement`: one command, no gates | ~65 min |

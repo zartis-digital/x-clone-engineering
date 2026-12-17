@@ -10,10 +10,10 @@ owner. Building only changes the board state (status and comments, through `boar
   merged to `main` as `f79f6bb` (PR #1). Replace with the merge commit once the design stage is merged
 - **Copied:** 2026-11-13
 - **Contract:** hand-off contract v0.5 (eight states; a design per epic, on every ticket; the stories
-  approved, in Ready for Dev)
+  designed, in Ready for Approval, where the product track ends)
 - **Path change:** `examples/…` became `docs/…` in links, board sources and design paths
-- **Approved:** every story's status is Ready for Dev (the product owner's approval, contract v0.5 §4);
-  nothing else changed
+- **Status:** every story is in Ready for Approval, as the product track leaves it (contract v0.5.2 §2);
+  approving them (to Ready for Dev) is the workshop's first step; nothing else changed
 
 | File | SHA-256 (first 12) |
 |---|---|

@@ -120,7 +120,7 @@ window.BOARD = {
         "If the email is already used or the details are invalid, I see a clear message and no account is created."
       ],
       "parent": "XC-1",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-1-stories.md#story-11-sign-up",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -146,7 +146,7 @@ window.BOARD = {
         "If my email or password is wrong, I see a clear message and stay signed out."
       ],
       "parent": "XC-1",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-1-stories.md#story-12-sign-in",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -171,7 +171,7 @@ window.BOARD = {
         "If I open any other page while signed out, I am sent to the sign-in screen."
       ],
       "parent": "XC-1",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-1-stories.md#story-13-keep-the-app-behind-sign-in",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -202,7 +202,7 @@ window.BOARD = {
         "If there are no tweets yet, I see a simple empty message."
       ],
       "parent": "XC-2",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-2-stories.md#story-21-scroll-the-home-timeline",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -229,7 +229,7 @@ window.BOARD = {
         "If the tweet is too long or the image is not allowed, I see a clear message (the length and image limits are Not known yet)."
       ],
       "parent": "XC-2",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-2-stories.md#story-22-post-a-tweet",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -259,7 +259,7 @@ window.BOARD = {
         "If saving my like fails, the count goes back to what it was and I see a message."
       ],
       "parent": "XC-3",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-3-stories.md#story-31-like-and-unlike-a-tweet",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -285,7 +285,7 @@ window.BOARD = {
         "If saving my retweet fails, the count goes back to what it was and I see a message."
       ],
       "parent": "XC-3",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-3-stories.md#story-32-retweet-and-undo-a-retweet",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -311,7 +311,7 @@ window.BOARD = {
         "I cannot post an empty reply."
       ],
       "parent": "XC-3",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-3-stories.md#story-33-reply-to-a-tweet-inline",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -337,7 +337,7 @@ window.BOARD = {
         "The app remembers my choice the next time I open it."
       ],
       "parent": "XC-4",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-4-stories.md#story-41-switch-between-light-and-dark-mode",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
@@ -362,7 +362,7 @@ window.BOARD = {
         "On a phone-sized screen, nothing is cut off and I can use it without zooming."
       ],
       "parent": "XC-4",
-      "status": "Ready for Dev",
+      "status": "Ready for Approval",
       "source": "docs/stories/x-clone-v3-epic-4-stories.md#story-42-use-the-app-on-desktop-and-mobile-browsers",
       "created": "2026-11-12T10:00",
       "updated": "2026-11-12T10:00",
