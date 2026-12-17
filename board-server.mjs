@@ -194,7 +194,15 @@ function now() {
 }
 
 async function readBoard() {
-  const text = await fsp.readFile(DATA_FILE, "utf8")
+  let text
+  try {
+    text = await fsp.readFile(DATA_FILE, "utf8")
+  } catch (err) {
+    // No board yet (a fresh product folder, or a tracker that isn't the local board): start an empty
+    // one; the first save writes the file.
+    if (err.code === "ENOENT") return { project: { key: "XC", name: "X Clone" }, nextNumber: 1, items: [] }
+    throw err
+  }
   const start = text.indexOf(PREFIX)
   if (start === -1) throw new HttpError(500, "board-data.js doesn't start with window.BOARD =")
   const json = text.slice(start + PREFIX.length).trim().replace(/;\s*$/, "")
@@ -202,6 +210,7 @@ async function readBoard() {
 }
 
 async function writeBoard(board) {
+  await fsp.mkdir(path.dirname(DATA_FILE), { recursive: true })
   const tmp = `${DATA_FILE}.${process.pid}.tmp`
   await fsp.writeFile(tmp, PREFIX + JSON.stringify(board, null, 2) + ";\n", "utf8")
   await fsp.rename(tmp, DATA_FILE) // atomic: readers never see a half-written file
@@ -1462,11 +1471,14 @@ async function finishFactory(key, { code = null, subtype = "", result = "", log 
 // null when this repo has no factory (engineering, product): the board then shows nothing about it.
 function factoryState() {
   if (!fs.existsSync(FACTORY)) return null
-  const off = process.env.BOARD_FACTORY === "off" ? "turned off (BOARD_FACTORY=off)"
+  // A repo with factory.mjs but no build allowlist and no example of one (the product track) runs only
+  // discovery and rework: no builds, and the board says nothing about building.
+  const discoveryOnly = !fs.existsSync(FACTORY_SETTINGS) && !fs.existsSync(FACTORY_SETTINGS + ".example")
+  const off = discoveryOnly ? null : process.env.BOARD_FACTORY === "off" ? "turned off (BOARD_FACTORY=off)"
     : !fs.existsSync(FACTORY_SETTINGS) ? "no .claude/factory-settings.json yet: copy .claude/factory-settings.json.example to switch it on" : null
   const live = [...watchers].filter(([, at]) => Date.now() - at < WATCHER_TTL).map(([epic]) => epic)
   const runs = runningFactories()
-  return { auto: !off, off, running: runs[0] || null, runs, slots: SLOTS, watchers: live, reworking: reworkingKeys(), discovering: discoveringSlugs }
+  return { auto: !off && !discoveryOnly, off, discoveryOnly, running: runs[0] || null, runs, slots: SLOTS, watchers: live, reworking: reworkingKeys(), discovering: discoveringSlugs }
 }
 
 // The features whose discovery the board is running right now (their New stories are being written and designed).
@@ -1708,7 +1720,8 @@ function startFactoryLoop(port) {
     console.log(`Factory: ${r.key} is still being built${r.dir ? " in " + r.dir : ""} (pid ${r.pid}); following its log.`)
     tail(path.join(ROOT, r.log), r.key)
   }
-  if (state.off) console.log(`Factory: won't start stories yet: ${state.off}.`)
+  if (state.discoveryOnly) console.log("Discovery: drop a brief in the Briefs box and press Start discovery; a story sent back from Ready for Approval is reworked by itself. (No builds in this repo.)")
+  else if (state.off) console.log(`Factory: won't start stories yet: ${state.off}.`)
   else if (!state.runs.length) console.log(`Factory: on. A story moved to ${READY} is built automatically, ${SLOTS > 1 ? `up to ${SLOTS} at once, one per epic, the others in worktrees of their own` : "one at a time"}.`)
   setInterval(() => dispatch(port), 3000).unref()
   dispatch(port)

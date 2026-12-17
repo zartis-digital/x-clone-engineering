@@ -2382,8 +2382,8 @@
         }
         const fac = document.getElementById("factoryInfo");
         if (fac) {
-          fac.hidden = !factory;
-          if (factory) {
+          fac.hidden = !factory || factory.discoveryOnly;
+          if (factory && !factory.discoveryOnly) {
             // Up to factory.slots builds at once, one per epic; the second in a worktree of its own.
             const runs = factory.runs || (factory.running ? [factory.running] : []);
             const quietOne = runs.find((r) => r.quietMs > 5 * 60000);
@@ -2656,7 +2656,7 @@
         const runState = r.accepted ? "done" : stopped ? "failed" : nowStation && !humanNow ? "running" : "waiting";
         const doneAt = r.accepted && r.focus ? historyOf(r.focus.key).filter((e) => e.status === "Done").map((e) => toMs(e.at)).pop() : NaN;
         const waitText = nowStation && nowStation.id === "ready"
-          ? (factory && factory.off ? "Ready for Dev · the factory is off" : "Ready for Dev · waiting for the factory")
+          ? (!factory || factory.discoveryOnly ? "Ready for Dev · approved: engineering takes it from here" : factory.off ? "Ready for Dev · the factory is off" : "Ready for Dev · waiting for the factory")
           : nowStation && nowStation.human ? (nowStation.id === "approve" ? "Your approval · drag " + r.focus.key + " to Ready for Dev" : "Acceptance · accept or send back") + " · " + mins(nowStation.took)
           : "nothing running";
         const badge = el("span", "lstate " + runState,
@@ -3393,7 +3393,7 @@
         }
         if (col === APPROVAL) return { who: "you", text: "👤 Your review", tip: "Read its criteria and screens. Approve: drag it to Ready for Dev. Change something: drag it to New with what to change." };
         if (col === "In Acceptance") return { who: "you", text: "👤 Your acceptance", tip: "Watch the QA videos. Accept: drag to Done. Not right: drag back to Ready for Dev with what's wrong." };
-        if (!factory) return null;
+        if (!factory || f.discoveryOnly) return null;
         const runs = f.runs || (f.running ? [f.running] : []);
         const mine = runs.find((r) => r.key === item.key);
         if (mine) return { who: "factory", busy: true,
