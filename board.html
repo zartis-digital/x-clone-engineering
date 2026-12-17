@@ -2392,7 +2392,7 @@
               " · " + Math.max(0, Math.round((Date.now() - toMs(r.started)) / 60000)) + " min";
             let t = runs.length ? "Factory building " + runs.map(one).join(" | ") + quiet
               : factory.off ? "Factory off: " + factory.off
-              : "Factory on: drag stories to Ready for Dev (" + (factory.slots || 1) + " at once, one per epic)";
+              : "Factory on: approve a story (drag it to Ready for Dev) and it's built" + ((factory.slots || 1) > 1 ? " (" + factory.slots + " at once, one per epic)" : "");
             const r = runs[0];
             const elsewhere = (factory.watchers || []).filter((e) => e !== "*");
             if (elsewhere.length) t += " · " + elsewhere.join(", ") + " built in another checkout";

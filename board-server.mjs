@@ -1709,7 +1709,7 @@ function startFactoryLoop(port) {
     tail(path.join(ROOT, r.log), r.key)
   }
   if (state.off) console.log(`Factory: won't start stories yet: ${state.off}.`)
-  else if (!state.runs.length) console.log(`Factory: on. A story moved to ${READY} is built automatically: up to ${SLOTS} at once, one per epic, the second in a worktree of its own.`)
+  else if (!state.runs.length) console.log(`Factory: on. A story moved to ${READY} is built automatically, ${SLOTS > 1 ? `up to ${SLOTS} at once, one per epic, the others in worktrees of their own` : "one at a time"}.`)
   setInterval(() => dispatch(port), 3000).unref()
   dispatch(port)
 }
