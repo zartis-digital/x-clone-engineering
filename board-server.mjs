@@ -649,12 +649,12 @@ async function handle(req, res, port) {
     const body = await readBody(req, 256 * 1024)
     await fsp.mkdir(BRIEFS_DIR, { recursive: true })
     await fsp.writeFile(path.join(BRIEFS_DIR, name), body)
-    return send(res, 201, { name, path: "briefs/" + name })
+    return send(res, 201, { name, path: `${BRIEFS_REL}/${name}` })
   }
   const bm = route.match(/^\/api\/briefs\/([^/]+)\/discovery$/)
   if (bm && req.method === "POST") {
     const name = briefName(decodeURIComponent(bm[1]))
-    if (!name || !fs.existsSync(path.join(BRIEFS_DIR, name))) throw new HttpError(404, "No such brief in briefs/")
+    if (!name || !fs.existsSync(path.join(BRIEFS_DIR, name))) throw new HttpError(404, `No such brief in ${BRIEFS_REL}/: drop it on the board first`)
     const body = await readJson(req)
     const slug = text(body.slug, "slug", 60) || slugFromBrief(name)
     if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new HttpError(400, "slug must be kebab-case")
@@ -688,7 +688,7 @@ async function handle(req, res, port) {
     const run = { id: runId(), kind: "discovery", name, started: isoNow() }
     if (slug) run.slug = slug
     const brief = text(body.brief, "brief", 200)
-    if (brief && /^briefs\/[\w.-]+\.md$/.test(brief)) run.brief = brief
+    if (brief && /^(?:docs\/tracker\/)?briefs\/[\w.-]+\.md$/.test(brief)) run.brief = brief
     await updateTiming((t) => {
       // Starting discovery again for the same feature replaces its open run, which has nothing yet.
       if (slug) t.runs = t.runs.filter((r) => r.saved || r.slug !== slug || Object.values(t.items).some((x) => x && x.run === r.id))
@@ -1194,7 +1194,10 @@ async function designStartOf(key) {
 }
 
 // ---------------------------------------------------------------- briefs: drop one on the board, start discovery
-const BRIEFS_DIR = path.join(ROOT, "briefs")
+// The board's inbox of briefs: empty until someone drops one (a meeting's notes, a stakeholder's page).
+// The repo's own briefs/ folder is where participants drop them from.
+const BRIEFS_REL = "docs/tracker/briefs"
+const BRIEFS_DIR = path.join(ROOT, ...BRIEFS_REL.split("/"))
 const briefName = (v) => {
   const n = path.basename(String(v || ""))
   return /^[\w][\w.-]{0,80}\.md$/.test(n) ? n : null
@@ -1209,9 +1212,9 @@ async function listBriefs() {
   const out = []
   for (const n of names.sort()) {
     const st = await fsp.stat(path.join(BRIEFS_DIR, n)).catch(() => null)
-    const runs = t.runs.filter((r) => r.brief === "briefs/" + n)
+    const runs = t.runs.filter((r) => r.brief === `${BRIEFS_REL}/${n}`)
     const run = runs[runs.length - 1] || null
-    out.push({ name: n, path: "briefs/" + n, size: st ? st.size : 0, mtime: st ? new Date(st.mtimeMs).toISOString() : null,
+    out.push({ name: n, path: `${BRIEFS_REL}/${n}`, size: st ? st.size : 0, mtime: st ? new Date(st.mtimeMs).toISOString() : null,
       slug: run ? run.slug : slugFromBrief(n), run: run ? { id: run.id, started: run.started, pid: run.pid || null, alive: !!(run.pid && alive(run.pid)), exit: run.exit || null } : null })
   }
   return out
@@ -1223,14 +1226,14 @@ async function startDiscovery(name, slug) {
   const settings = path.join(ROOT, ".claude", "discovery-settings.json")
   if (!fs.existsSync(settings) && !fs.existsSync(FACTORY_SETTINGS)) throw new HttpError(409, "No .claude/discovery-settings.json in this repo")
   const t0 = await readTiming()
-  const busy = t0.runs.find((r) => r.brief === "briefs/" + name && r.pid && alive(r.pid))
+  const busy = t0.runs.find((r) => r.brief === `${BRIEFS_REL}/${name}` && r.pid && alive(r.pid))
   if (busy) throw new HttpError(409, `Discovery for ${name} is already running`)
   const at = isoNow()
-  const run = { id: runId(at), kind: "discovery", name: runName(slug, at), slug, brief: "briefs/" + name, started: at, by: "board" }
+  const run = { id: runId(at), kind: "discovery", name: runName(slug, at), slug, brief: `${BRIEFS_REL}/${name}`, started: at, by: "board" }
   await fsp.mkdir(LOGS_DIR, { recursive: true })
   const log = path.join(LOGS_DIR, `discovery-${slug}-${at.slice(0, 16).replace(/[-:]/g, "").replace("T", "-")}.log`)
   const fd = fs.openSync(log, "a")
-  const child = spawn(process.execPath, [FACTORY, `/discovery briefs/${name} ${slug}`], {
+  const child = spawn(process.execPath, [FACTORY, `/discovery ${BRIEFS_REL}/${name} ${slug}`], {
     cwd: ROOT, detached: true, stdio: ["ignore", fd, fd], env: { ...process.env, BOARD_RUN: run.id },
   })
   fs.closeSync(fd)
