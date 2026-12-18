@@ -1214,7 +1214,9 @@ async function listBriefs() {
     const st = await fsp.stat(path.join(BRIEFS_DIR, n)).catch(() => null)
     const runs = t.runs.filter((r) => r.brief === `${BRIEFS_REL}/${n}`)
     const run = runs[runs.length - 1] || null
-    out.push({ name: n, path: `${BRIEFS_REL}/${n}`, size: st ? st.size : 0, mtime: st ? new Date(st.mtimeMs).toISOString() : null,
+    // No run on this machine, but its feature's idea exists: discovery already ran (here before, or in the track this repo continues).
+    const discovered = !run && fs.existsSync(path.join(ROOT, "docs", "ideas", slugFromBrief(n) + "-idea.md"))
+    out.push({ name: n, discovered, path: `${BRIEFS_REL}/${n}`, size: st ? st.size : 0, mtime: st ? new Date(st.mtimeMs).toISOString() : null,
       slug: run ? run.slug : slugFromBrief(n), run: run ? { id: run.id, started: run.started, pid: run.pid || null, alive: !!(run.pid && alive(run.pid)), exit: run.exit || null } : null })
   }
   return out

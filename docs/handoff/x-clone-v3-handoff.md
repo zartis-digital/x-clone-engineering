@@ -44,3 +44,15 @@ owner. Building only changes the board state (status and comments, through `boar
 
 Instructors update this backlog through `x-clone-program` (`PROPAGATE.md`); never edit these
 files by hand.
+
+## Polls (x-clone-polls)
+
+The product track's last run, so this board starts where product ends: the polls brief
+(`docs/tracker/briefs/polls-brief.md`), discovered unattended from the board (product Part 9), with its
+idea, PRD, ADRs, feasibility review, epics, stories and designs.
+
+- **Source:** product track dry run, 18 Dec 2026 (`x-clone-product` `feature/board-timing` at `49bc8c7`,
+  discovery 08:15 to 08:38, 4 epics, 13 stories, every story designed, in Ready for Approval)
+- **Renumbered:** keys +14 (product's XC-1–XC-17 are XC-15–XC-31 here, design folders too), so they follow
+  x-clone-v3 on one board; nothing else changed
+- **Status:** every story in Ready for Approval, as product leaves it

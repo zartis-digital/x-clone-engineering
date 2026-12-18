@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A poll by keyboard and screen reader — XC-30</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">Reaching and hearing a poll</h1>
+
+        <!-- MAIN STATE: focus order through a poll tweet -->
+        <article class="xc-tweet">
+          <span class="xc-avatar">AL</span>
+          <div class="xc-tweet-body">
+            <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 4h</span></div>
+            <div class="xc-text">Settling this once and for all.</div>
+
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <div class="xc-inline">
+                <span class="xc-pill">1</span>
+                <button class="xc-btn outline xc-grow" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;">Tabs</button>
+              </div>
+              <div class="xc-inline">
+                <span class="xc-pill">2</span>
+                <button class="xc-btn outline xc-grow" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;outline:2px solid var(--accent);outline-offset:2px;">Spaces</button>
+              </div>
+              <div class="xc-inline">
+                <span class="xc-pill">3</span>
+                <button class="xc-btn outline xc-grow" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;">It depends on the language</button>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">Closes in 20 hours</div>
+
+            <div class="xc-actions"><span class="xc-pill">4</span><span>14 replies</span><span class="xc-pill">5</span><span class="on-retweet">6 retweets</span><span class="xc-pill">6</span><span class="on-like">92 likes</span></div>
+          </div>
+        </article>
+        <span class="xc-note">The numbered pills are the tab order, drawn for this mockup only — they are not part of the card. Focus goes through the choices in the author's order and then on to the tweet's own actions. The focus ring sits on the choice itself and is never clipped by the card.</span>
+
+        <div class="xc-card" style="margin-top:16px;">
+          <h2>What a screen reader says</h2>
+          <div class="xc-stack" style="gap:10px;">
+            <div>
+              <span class="xc-label">Before voting</span>
+              <div class="xc-text">"Ada Lovelace, @ada, 4 hours ago. Settling this once and for all. Poll, open, closes in 20 hours, 3 choices. Tabs, choice 1 of 3, button. Spaces, choice 2 of 3, button. It depends on the language, choice 3 of 3, button."</div>
+            </div>
+            <div class="xc-divider"></div>
+            <div>
+              <span class="xc-label">On voting</span>
+              <div class="xc-text">"Your vote for Spaces was counted." Then focus lands on the Spaces result row.</div>
+            </div>
+            <div class="xc-divider"></div>
+            <div>
+              <span class="xc-label">After voting</span>
+              <div class="xc-text">"Poll, you voted, closes in 20 hours, 1,284 votes. Tabs, 31 percent. Spaces, 54 percent, your choice. It depends on the language, 15 percent."</div>
+            </div>
+            <div class="xc-divider"></div>
+            <div>
+              <span class="xc-label">When it closes</span>
+              <div class="xc-text">"This poll has closed. Final result." — announced once, politely. Focus does not move.</div>
+            </div>
+            <div class="xc-divider"></div>
+            <div>
+              <span class="xc-label">While results move</span>
+              <div class="xc-text">Nothing. Changing totals are not announced; they are read from the rows whenever the reader goes back to them.</div>
+            </div>
+          </div>
+        </div>
+        <span class="xc-note">Every share is in the text. The bar is decoration: a reader who never sees it misses nothing. "Your choice" is a word, not only a colour or a position.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame">
+          <span class="xc-frame-label">Focus on a result row after voting (XC-30)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:31%;background:color-mix(in srgb, var(--accent) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">31%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;outline:2px solid var(--accent);outline-offset:2px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:54%;background:color-mix(in srgb, var(--accent) 38%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span style="font-weight:700;">Spaces <span class="xc-pill">Your choice</span></span><span style="font-weight:700;">54%</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="xc-note">After the vote the choices stop being buttons, so focus would otherwise be lost. It moves to the row for the choice just made, which is also what gets announced.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Closed: nothing to focus (XC-30)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:29%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">29%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span style="font-weight:700;">Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">2,041 votes · Final result</div>
+          </div>
+          <span class="xc-note">A closed poll's rows are text, not controls: tab moves from the tweet straight to its reply, retweet and like. Nothing focusable pretends to be votable.</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

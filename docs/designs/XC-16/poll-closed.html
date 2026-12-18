@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A closed poll — XC-25</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">Home</h1>
+
+        <!-- MAIN STATE: closed poll, seen by someone who never voted -->
+        <article class="xc-tweet">
+          <span class="xc-avatar">AL</span>
+          <div class="xc-tweet-body">
+            <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 2d</span></div>
+            <div class="xc-text">Settling this once and for all.</div>
+
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:29%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;gap:12px;"><span>Tabs</span><span style="font-weight:700;">29%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:700;">Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:14%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;gap:12px;"><span>It depends on the language</span><span style="font-weight:700;">14%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">2,041 votes · Final result</div>
+
+            <div class="xc-actions"><span>63 replies</span><span class="on-retweet">24 retweets</span><span class="on-like">410 likes</span></div>
+          </div>
+        </article>
+        <span class="xc-note">This reader never voted, and still sees the result. Nothing in the card can be tapped: the options are plain rows, not buttons, and they are not in the tab order. "Final result" replaces the countdown — the bars are drawn in the muted colour rather than the accent, so an open poll and a closed one don't look alike at a glance.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame">
+          <span class="xc-frame-label">Closed, and I did vote (XC-25)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:29%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">29%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span style="font-weight:700;">Spaces <span class="xc-pill">Your choice</span></span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">2,041 votes · Final result</div>
+          </div>
+          <span class="xc-note">The only difference from the main state: my choice is still marked. A closed poll never offers a way to change it.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">It closed while I was looking at it (XC-25)</span>
+          <div style="padding:12px;">
+            <div class="xc-banner">This poll has just closed.</div>
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:29%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">29%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">2,041 votes · Final result</div>
+          </div>
+          <span class="xc-note">The card swaps from choices to results in place, with no reload and no scroll. The line at the top is what a screen reader announces.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">I tapped just as it closed (XC-25)</span>
+          <div style="padding:12px;">
+            <div class="xc-alert info">This poll closed before your vote arrived, so it wasn't counted. Here's how it ended.</div>
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:29%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">29%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">2,041 votes · Final result</div>
+          </div>
+          <span class="xc-note">Not an error: a plain sentence saying what happened, and no "Your choice" marker, because no vote of mine was recorded. The server's word decides this, not the browser's clock.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Closed with nobody voting (XC-24, XC-25)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Yes</span><span style="font-weight:700;">0%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>No</span><span style="font-weight:700;">0%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">No votes · Final result</div>
+          </div>
+          <span class="xc-note">An honest empty result rather than an error or a hidden card.</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

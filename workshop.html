@@ -1166,8 +1166,7 @@
           plan isn't enough.
         </div>
 
-        <p>The backlog is ready: ten user stories for the X Clone, grouped in four epics, with the
-          PRD behind them, are waiting on the team's board. Like a developer joining the team, you
+        <p>The backlog is ready: ten user stories for the X Clone, grouped in four epics, with the PRD behind them, are waiting on the team's board, next to Polls, the feature the product track's discovery designed last. Like a developer joining the team, you
           take it from there. You build a small team of Claude Code skills that take a story from <strong>New</strong> to
           <strong>In Acceptance</strong> on their own, checking their work with end-to-end tests
           and posting a video for every acceptance criterion. The only human step is yours:
@@ -1268,15 +1267,14 @@ pnpm e2e e2e/smoke.spec.ts</div></div>
         <div class="step-body">
           
   <p>Open the board: <span class="only-terminal"><code>http://localhost:4000</code> in your browser</span><span class="only-desktop"><code>http://localhost:4000</code> in the desktop app's browser pane</span>.
-    Four epics, ten stories, all in <strong>Ready for Approval</strong>: written and designed by the
+    Four epics, ten stories (XC-1 to XC-14), all in <strong>Ready for Approval</strong>: written and designed by the
     product team, where the product track ends. Nothing is built until the product owner approves it,
     and in this workshop that's you: below, you approve the backlog. Every card links back to its story in
     <code>docs/stories/</code>, and every story's <code>**Covers:**</code> line points to the PRD
     requirements it delivers. Every card also has a <strong>Design</strong>: the screens the product
     team drew for it, as mockups in the app's own look (<code>docs/designs/</code>, styled by
     <code>design/x-clone-kit.css</code>). Open one full size. The build follows them.</p>
-  <p>The board picks up exactly where the product track left off, with everything it had: the
-    <strong>Briefs</strong> box works here too. Drop a brief (there's one in <code>briefs/</code>) and press
+  <p>The board picks up exactly where the product track left off, its last run included: <code>polls-brief.md</code> is in the <strong>Briefs</strong> box, discovered, and its feature, <strong>Polls</strong> (epics XC-15 to XC-18, stories XC-19 to XC-31), waits in Ready for Approval with its screens. This workshop builds the X Clone stories; Polls is the next feature, for when you're done (approve its stories and the factory builds them). The Briefs box works here too. Drop a brief (there's one in <code>briefs/</code>) and press
     <strong>Start discovery</strong>, and the product track's pipeline, shipped in
     <code>.claude/skills/</code> (<code>/discovery</code>, <code>/design</code>, <code>/sync-to-board</code>,
     <code>/rework</code> and the four stages), writes and designs a new feature's stories into Ready for
@@ -1313,7 +1311,7 @@ pnpm e2e e2e/smoke.spec.ts</div></div>
     <p>A story you'd change stays where it is, with a comment saying what's wrong: in a team that goes
     back to the product owner (the product track's <code>/design</code> reads new comments), and you
     never edit it here.</p></div>
-  <ul class="checklist"><li onclick="toggleCheck(this)">Opened the board and found the ten stories in Ready for Approval</li><li onclick="toggleCheck(this)">Followed a card to its story, and the story to its PRD requirements</li><li onclick="toggleCheck(this)">Opened a story's design on the board, full size</li><li onclick="toggleCheck(this)">Ran the backlog check: pass, with NF5–NF8 as warnings</li><li onclick="toggleCheck(this)">Approved Epics 1 and 2 as PO (five stories in Ready for Dev); Epics 3 and 4 still wait</li></ul>
+  <ul class="checklist"><li onclick="toggleCheck(this)">Opened the board and found the ten X Clone stories, and Polls, in Ready for Approval</li><li onclick="toggleCheck(this)">Followed a card to its story, and the story to its PRD requirements</li><li onclick="toggleCheck(this)">Opened a story's design on the board, full size</li><li onclick="toggleCheck(this)">Ran the backlog check: pass, with NF5–NF8 as warnings</li><li onclick="toggleCheck(this)">Approved Epics 1 and 2 as PO (five stories in Ready for Dev); Epics 3 and 4 still wait</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>
         </div>

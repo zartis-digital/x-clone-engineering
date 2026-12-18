@@ -2119,7 +2119,7 @@
           a.rel = "noopener";
           row.appendChild(a);
           const st = b.run;
-          const state = !st ? "not started" : st.alive ? "discovery running since " + clock(toMs(st.started))
+          const state = !st ? (b.discovered ? "discovered: its stories are on the board (docs/ideas/" + b.slug + "-idea.md)" : "not started") : st.alive ? "discovery running since " + clock(toMs(st.started))
             : st.exit ? (st.exit.code ? "stopped (exit " + st.exit.code + ")" : "discovery finished " + clock(toMs(st.exit.at))) : "discovery started " + clock(toMs(st.started));
           row.appendChild(el("span", "bstate" + (st && st.alive ? " live" : st && st.exit && st.exit.code ? " bad" : ""), state));
           const slug = el("input");
@@ -2127,7 +2127,7 @@
           slug.title = "The feature's slug: its files are docs/ideas/<slug>-idea.md and so on";
           slug.disabled = !!(st && st.alive);
           row.appendChild(slug);
-          const go = el("button", "btn primary", st ? "Start again" : "Start discovery");
+          const go = el("button", "btn primary", st || b.discovered ? "Start again" : "Start discovery");
           go.type = "button";
           go.disabled = !!(st && st.alive);
           go.title = "Runs /discovery on this brief, unattended, on .claude/discovery-settings.json · about " + mins(eta);

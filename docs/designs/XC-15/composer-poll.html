@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Composer with a poll — XC-19, XC-20, XC-21</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">Home</h1>
+
+        <!-- MAIN STATE: poll editor open, three options typed, duration chosen -->
+        <div class="xc-composer" style="border:1px solid var(--border);border-radius:16px;">
+          <span class="xc-avatar">AL</span>
+          <div class="xc-grow">
+            <textarea class="xc-textarea" rows="2" style="border:0;padding:4px 0;font-size:17px;">Settling this once and for all.</textarea>
+
+            <!-- the poll editor -->
+            <div style="border:1px solid var(--border);border-radius:16px;padding:12px;margin-top:8px;">
+              <div class="xc-stack" style="gap:8px;">
+                <div class="xc-field">
+                  <label class="xc-label" for="opt1">Choice 1</label>
+                  <div class="xc-inline">
+                    <input class="xc-input xc-grow" id="opt1" value="Tabs" />
+                    <button class="xc-btn ghost" aria-label="Remove choice 1">Remove</button>
+                  </div>
+                </div>
+                <div class="xc-field">
+                  <label class="xc-label" for="opt2">Choice 2</label>
+                  <div class="xc-inline">
+                    <input class="xc-input xc-grow" id="opt2" value="Spaces" />
+                    <button class="xc-btn ghost" aria-label="Remove choice 2">Remove</button>
+                  </div>
+                </div>
+                <div class="xc-field">
+                  <label class="xc-label" for="opt3">Choice 3</label>
+                  <div class="xc-inline">
+                    <input class="xc-input xc-grow focus" id="opt3" value="It depends on the language" />
+                    <button class="xc-btn ghost" aria-label="Remove choice 3">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="xc-inline" style="margin-top:12px;justify-content:space-between;">
+                <button class="xc-btn ghost">+ Add a choice</button>
+                <span class="xc-hint">3 of 4</span>
+              </div>
+
+              <div class="xc-divider" style="margin:12px 0;"></div>
+
+              <div class="xc-field">
+                <span class="xc-label">Voting stays open for</span>
+                <div class="xc-segmented">
+                  <button>Shorter</button><button class="on">1 day</button><button>Longer</button>
+                </div>
+                <span class="xc-hint">Closes about this time tomorrow.</span>
+              </div>
+              <span class="xc-note">The durations offered are an open question — the PRD has no list yet. Drawn here as a three-way choice with one selected; the labels are placeholders, not a decision.</span>
+
+              <div class="xc-divider" style="margin:12px 0;"></div>
+              <button class="xc-btn danger" style="width:100%;">Remove poll</button>
+              <span class="xc-note">"Remove poll" closes the editor and leaves an ordinary tweet — the composer below shows that state.</span>
+            </div>
+
+            <div class="xc-composer-tools">
+              <div class="xc-inline">
+                <button class="xc-btn ghost" aria-label="Add an image">Image</button>
+                <button class="xc-btn ghost disabled" aria-label="Add a poll">Poll</button>
+              </div>
+              <div class="xc-inline">
+                <span class="xc-counter">182</span>
+                <button class="xc-btn">Post</button>
+              </div>
+            </div>
+            <span class="xc-note">The Poll button is disabled while a poll is already attached. Whether a poll and an image can be on the same tweet is an open question — drawn here with Image still available.</span>
+          </div>
+        </div>
+
+        <span class="xc-note">Other states of the same composer, below.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame">
+          <span class="xc-frame-label">No poll — the ordinary composer (XC-19)</span>
+          <div class="xc-composer">
+            <span class="xc-avatar">AL</span>
+            <div class="xc-grow">
+              <div class="xc-text" style="color:var(--text-secondary);padding:4px 0;">What's happening?</div>
+              <div class="xc-composer-tools">
+                <div class="xc-inline">
+                  <button class="xc-btn ghost">Image</button>
+                  <button class="xc-btn ghost">Poll</button>
+                </div>
+                <div class="xc-inline">
+                  <span class="xc-counter">0</span>
+                  <button class="xc-btn disabled">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="xc-note">Poll is just another tool next to Image. A tweet with no poll posts exactly as it does today.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Four choices — no way to add a fifth (XC-19)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <input class="xc-input" value="Tabs" />
+              <input class="xc-input" value="Spaces" />
+              <input class="xc-input" value="It depends on the language" />
+              <input class="xc-input" value="I have strong feelings and no time" />
+            </div>
+            <div class="xc-inline" style="margin-top:12px;justify-content:space-between;">
+              <span class="xc-hint">4 of 4 — the most a poll can have</span>
+            </div>
+          </div>
+          <span class="xc-note">At four choices the "Add a choice" button is gone, not greyed out. At two choices the Remove buttons go the same way.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Not enough choices to post (XC-21)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <input class="xc-input" value="Tabs" />
+              <input class="xc-input invalid" value="" placeholder="Choice 2" />
+            </div>
+            <span class="xc-error" style="display:block;margin-top:8px;">Give your poll at least two choices before you post.</span>
+            <div class="xc-composer-tools">
+              <span class="xc-counter">12</span>
+              <button class="xc-btn disabled" aria-disabled="true">Post</button>
+            </div>
+          </div>
+          <span class="xc-note">Post stays unavailable and says why. The message is announced to a screen reader when it appears.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Posting failed — nothing lost (XC-21)</span>
+          <div style="padding:12px;">
+            <div class="xc-alert">Your tweet didn't post. Check your connection and try again.</div>
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <input class="xc-input" value="Tabs" />
+              <input class="xc-input" value="Spaces" />
+              <input class="xc-input" value="It depends on the language" />
+            </div>
+            <div class="xc-inline" style="margin-top:8px;justify-content:space-between;">
+              <span class="xc-hint">Still open for 1 day</span>
+              <button class="xc-btn">Try again</button>
+            </div>
+          </div>
+          <span class="xc-note">The text, every choice and the chosen duration are all still there. Nothing is cleared on a failure.</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

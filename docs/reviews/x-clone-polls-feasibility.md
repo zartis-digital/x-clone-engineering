@@ -1,0 +1,36 @@
+# Engineering lead — feasibility review: PRD "Polls"
+
+**Reviewer:** Engineering lead (fresh general-purpose subagent) · **PRD:** [docs/prds/x-clone-polls-prd.md](../prds/x-clone-polls-prd.md) · **Date:** 2026-12-18
+
+**Headline:** the PRD is well-shaped and almost all of it is ordinary web-app work on top of the existing tweet card. One thing undermines the whole estimate: the brief's claim that "the API already supports it" is a second-hand sentence, and it contradicts the seed product brief, whose *What we already have* section lists an API for **accounts, tweets, likes/retweets, replies and image upload** — polls are not in that list, and no new backend work was planned. Until someone shows us the poll endpoints, the "Backend work: out of scope" line in the PRD is an assumption, not a fact. Everything below is written on the basis that the poll API exists but that we have not yet seen its shape.
+
+| Requirement | Verdict | Why | Suggestion |
+|---|---|---|---|
+| R1 Poll editor in the composer | OK | Pure frontend; composer already handles an optional attachment (image), so an optional poll block fits the same shape. | Confirm whether a poll and an image can be on the same tweet — the PRD doesn't say, and the composer currently allows one image. |
+| R2 Voting duration | Concern | Feasible, but the allowed durations and the maximum are an open question, and the PRD doesn't say whether the client or the server computes the closing time. | Fix the duration list before build; have the server return an absolute closing timestamp with the poll (see ADR-003). |
+| R3 Posting a poll tweet | Concern | Depends entirely on the create-tweet endpoint accepting a poll payload. Nothing in *What we already have* says it does. | Verify the create endpoint before sizing; the "appears at the top straight away" part is the existing optimistic-post path and is cheap. |
+| R4 Unvoted poll (no counts shown) | Concern | If the API returns counts to everyone, hiding them client-side is cosmetic — they stay visible in the network response. | Decide whether withholding counts is a real rule or a presentation rule; cheapest answer is to treat it as presentation (see ADR-001). |
+| R5 Casting a vote | Concern | "A second vote is refused" and "the viewer's choice stays identifiable to them" are both server guarantees. The client cannot enforce either, and the timeline payload must carry a per-viewer `yourVote` field (like the existing `liked` flag). | Confirm the vote endpoint rejects duplicates and that the timeline includes the viewer's own vote; without the latter, R5 and N2 cannot be built. |
+| R6 A vote is final | OK | Frontend simply ships no undo control. | None. |
+| R7 Results as bars | Concern | Bigger than it looks: rounding percentages that must read sensibly (three options at 33.3%), the zero-votes case, and the all-on-one-option case are each a decision, not a formula. | Have the PO pick a rounding rule (e.g. round to whole numbers, largest-remainder so they sum to 100) and state what a zero-vote closed poll shows. |
+| R8 Closed poll | Concern | "Once the closing time has passed" raises a clock question: a client whose clock is wrong will open or close a poll at the wrong moment, and a card already on screen must flip to closed without a reload. | Make closure server-authoritative and have the client treat its own clock as a hint only (ADR-003). The PRD also still has the closed-poll appearance as an open question — that blocks design, not engineering. |
+| R9 Live results | **Blocked** (pending verification) | This is the one genuinely new capability. Nothing in the existing product pushes data to an open page — likes and retweets update immediately because they are the viewer's own optimistic action, not because the server pushes. Live results need polling, SSE or WebSockets, and whether the API offers any of these is **not known yet**. | Treat R9 as its own decision and its own estimate (ADR-002). If no push mechanism exists, the honest fallback is short-interval polling of on-screen open polls, or demoting R9 to Nice to Have. |
+| R10 Voters stay anonymous | Concern | Real only if the API never returns voter identities. If it does, we are hiding data that is still on the wire. | Confirm with the backend team that no voter list is exposed; if it is, this needs a backend change and leaves "This PRD covers the web app only" untrue. |
+| R11 A poll tweet is still a tweet | OK | Likes/retweets/replies already work generically on a tweet; a poll is extra content inside the same card. | None, provided the poll is part of the tweet object rather than a separate entity fetched per tweet (see ADR-001) — a per-tweet poll fetch would cost one request per timeline card. |
+| R12 Light and dark | OK | The design kit already covers both; bars are a new component but use existing tokens. | Check bar fill against the dark background early — a tinted fill at low contrast is the usual trap. |
+| R13 Screen-reader accessible | Concern | Feasible and standard, but the PRD leaves *what* is announced open, and a live-updating region (R9) that announces every change is actively hostile to screen-reader users. | Decide the announcement wording with design; make live updates non-interrupting (`aria-live="polite"`, or no live region at all for results). |
+| R14 Mobile browser | OK | Four options plus bars at phone width inside an existing card; tight but routine. | Set a maximum option length (an open question already) so long options don't dictate the layout. |
+
+**Nice to Have:** N1 and N2 are trivial *if* the API returns a total and the viewer's own vote — both ride on the same data-contract question as R5. N3 (live countdown) is a per-card timer and is cheap. N4 (confirm before voting) is cheap but adds a tap to the "one tap" goal in Goals — worth the PO's attention as a conflict, not an engineering one.
+
+**Top concerns for Open Questions:**
+1. "The API already supports polls" is unverified and contradicts the seed brief's list of existing endpoints — if it is wrong, the Out of Scope line "Backend work" collapses and this becomes a two-team release. Verify before the PRD is treated as final.
+2. R9 live results needs a push or polling mechanism the product has never had; whether the API offers one is not known yet, and this is the single largest unknown in the release.
+3. R5, R10, N1 and N2 all depend on exactly what the poll payload carries (viewer's own vote, totals, and crucially *not* voter identities) — one unanswered data-contract question gates four requirements.
+
+**Proposed ADRs:**
+- **ADR-001: Poll data contract in the tweet payload** — relates to R4, R5, R7, R10, R11 — [docs/adrs/x-clone-polls-adr-001-poll-data-contract.md](../adrs/x-clone-polls-adr-001-poll-data-contract.md)
+- **ADR-002: How live poll results reach an open page** — relates to R9 — [docs/adrs/x-clone-polls-adr-002-live-results-transport.md](../adrs/x-clone-polls-adr-002-live-results-transport.md)
+- **ADR-003: Who decides a poll is closed** — relates to R2, R8 — [docs/adrs/x-clone-polls-adr-003-poll-closing-authority.md](../adrs/x-clone-polls-adr-003-poll-closing-authority.md)
+
+All three ADRs are **Proposed**. No requirement was changed because of this review — that is the product owner's call.

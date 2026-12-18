@@ -6,7 +6,9 @@
 
 The X Clone engineering workshop. The backlog is ready: ten user stories in four epics, with the
 PRD behind them and a design for every screen, are in `docs/` and on the team's board, all in **Ready for Approval**: where the product track ends, written and designed. You approve them as
-the product owner (Part 1), then, like a developer joining the team, you take it from there.
+the product owner (Part 1), then, like a developer joining the team, you take it from there. Next to
+them waits **Polls** (XC-15 to XC-31), the feature the product track's discovery designed last, from
+the brief in the board's Briefs box: the next feature, for when you're done.
 
 You build Claude Code skills that take a story to **In Acceptance** on their own. They write a
 Playwright test for every acceptance criterion, build until every test is green (including all
@@ -122,7 +124,8 @@ Acceptance to Done).
 Sending a card back to In Progress asks for a reason, and only a PO moves a ticket to **Done**.
 Opened straight from disk, `board.html` is read-only.
 
-The board picks up where the product track left off, with everything it had. Its **Briefs** box works
+The board picks up where the product track left off, its last run included: `polls-brief.md` is in
+the Briefs box, discovered, and its feature, Polls, waits in Ready for Approval. The **Briefs** box works
 here too: drop a brief (one is in [`briefs/`](briefs/)) and press **Start discovery**, and the product
 pipeline shipped in `.claude/skills/` (`/discovery`, its stages, `/design`, `/sync-to-board`, `/rework`)
 writes and designs a new feature's stories into Ready for Approval, on `.claude/discovery-settings.json`
