@@ -37,7 +37,9 @@ the board.
   owner's tools: a build never runs them, and the rule above still holds for the stories you build.
 - **Two features arrive from product:** x-clone-v3 (XC-1–XC-14, the workshop's backlog) and Polls
   (`x-clone-polls`, XC-15–XC-31, from the product track's last discovery run on
-  `docs/tracker/briefs/polls-brief.md`), both designed and in Ready for Approval.
+  `docs/tracker/briefs/polls-brief.md`), both designed and in Ready for Approval. Polls needs API
+  support the shared API doesn't have yet (its PRD's first open question): a build of a Polls story
+  stops before writing code and says so.
 - NF requirements that no story covers (in x-clone-v3: NF5–NF8) are constraints on every story.
 
 ## End-to-end tests (Playwright)

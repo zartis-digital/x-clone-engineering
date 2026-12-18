@@ -56,3 +56,5 @@ idea, PRD, ADRs, feasibility review, epics, stories and designs.
 - **Renumbered:** keys +14 (product's XC-1–XC-17 are XC-15–XC-31 here, design folders too), so they follow
   x-clone-v3 on one board; nothing else changed
 - **Status:** every story in Ready for Approval, as product leaves it
+- **Blocked on the API:** the shared API has no polls (no route, and `POST /api/tweets` takes no poll), the PRD's
+  first open question. A factory build of XC-19 on 18 Dec stopped before writing code and said so
