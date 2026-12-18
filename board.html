@@ -2307,10 +2307,12 @@
 
       // Every run worth computing: the discovery runs, and a delivery line for every story in delivery.
       function allRuns(nowMs) {
-        if (!(serverOnline && timing && currentData)) return [];
-        const out = runsOf().filter((run) => (run.kind || "discovery") === "discovery").map((run) => computeDiscovery(currentData, nowMs, run));
-        (currentData.items || []).filter((i) => i.type !== "Epic").forEach((i) => {
-          const r = computeDelivery(currentData, nowMs, i);
+        if (!(serverOnline && timing)) return [];
+        // No board data yet (a fresh folder, discovery just started): its run line still shows.
+        const data = currentData || { items: [] };
+        const out = runsOf().filter((run) => (run.kind || "discovery") === "discovery").map((run) => computeDiscovery(data, nowMs, run));
+        (data.items || []).filter((i) => i.type !== "Epic").forEach((i) => {
+          const r = computeDelivery(data, nowMs, i);
           if (r) out.push(r);
         });
         return out;
