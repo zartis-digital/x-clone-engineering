@@ -10,14 +10,36 @@ the board.
   PRD (`R1…` Must Have, `N1…` Nice to Have, `NF1…` non-functional), the epics and one stories file
   per epic. Every epic and story heading has a `**Work Item:** [XC-n](…)` key.
   `docs/handoff/x-clone-v3-handoff.md` records which version of the stories this is.
-- **Never edit the story, epic or PRD text.** It belongs to the product owner. A wrong or missing
-  story is a question for the product owner, not an edit here.
+- `docs/designs/<EPIC>/` holds each epic's design, from the product team's `/design`: a design note
+  and one HTML mockup per screen, styled by `design/x-clone-kit.css` (the app's look). Each ticket's
+  `design` on the board names its screens. Build what the design shows (screens, states, wording);
+  where a design and its story disagree, the story wins: say so in the hand-over.
+- **Never edit the story, epic, PRD or design text.** It belongs to the product owner. A wrong or
+  missing story or screen is a question for the product owner, not an edit here.
 - The board is `board.html`, served live by `board-server.mjs` (`pnpm board`, port in
-  `.board-server.json`, default 4000). Its six states are **New → In Progress → In Review → In QA
-  → In Acceptance → Done**. Change a ticket only through the server's API
+  `.board-server.json`, default 4000). Its eight states, the same in every track, are **New → Ready for Approval → Ready
+  for Dev → In Progress → In Review → In QA → In Acceptance → Done**. The backlog arrives in **Ready for
+  Approval**, where the product track ends: written and designed. A person, as PO, approves a story by
+  moving it to **Ready for Dev**; only then may a skill build it. Once the factory is switched on
+  (`.claude/factory-settings.json`, copied from the `.example` in Part 5), the board runs
+  `node factory.mjs <KEY>` (an unattended `/implement`) on each story a PO approves, one at a time. Change a ticket only through the server's API
   (`POST /api/items/<KEY>/status`, `/comments`, `/attachments`), never by editing
   `docs/tracker/board-data.js` while the server runs. Skills never move a ticket to **Done**:
   acceptance is a person's decision on the board.
+- The server also times every run (`docs/tracker/timing.json`): each move with its time, shown as a
+  run pipeline with ETAs, a line on each story card and a Metrics view; saved runs go to
+  `docs/tracker/runs/`. Both are gitignored and owned by the server: never edit them.
+- **Everything the product track had works here too** (each track adds to the one before): the
+  product pipeline's skills are in `.claude/skills/` (`/discovery`, its four stages, `/design`,
+  `/sync-to-board`, `/rework`), and the board's **Briefs** box (an inbox, `docs/tracker/briefs/`) runs
+  `/discovery` on a dropped brief, unattended, on `.claude/discovery-settings.json` (it writes only
+  `docs/`). A PO's send-back from Ready for Approval to New runs `/rework`. These skills are the product
+  owner's tools: a build never runs them, and the rule above still holds for the stories you build.
+- **Two features arrive from product:** x-clone-v3 (XC-1–XC-14, the workshop's backlog) and Polls
+  (`x-clone-polls`, XC-15–XC-31, from the product track's last discovery run on
+  `docs/tracker/briefs/polls-brief.md`), both designed and in Ready for Approval. Polls needs API
+  support the shared API doesn't have until the backend's `feature/workshop-features` is deployed (its
+  PRD's first open question): until then a build of a Polls story stops before writing code and says so.
 - NF requirements that no story covers (in x-clone-v3: NF5–NF8) are constraints on every story.
 
 ## End-to-end tests (Playwright)

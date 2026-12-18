@@ -204,11 +204,11 @@
         opacity: 0.55;
       }
 
-      /* Six status columns; on narrow screens the board scrolls sideways
+      /* Eight status columns; on narrow screens the board scrolls sideways
          inside itself, never the whole page. */
       .columns {
         display: grid;
-        grid-template-columns: repeat(6, minmax(190px, 1fr));
+        grid-template-columns: repeat(8, minmax(150px, 1fr));
         gap: 12px;
         overflow-x: auto;
         padding-bottom: 8px;
@@ -368,6 +368,69 @@
       .result.fail {
         background: var(--warning-bg);
         color: #b3261e;
+      }
+
+      .design-screen {
+        margin-top: 10px;
+      }
+
+      .design-screen-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+      }
+
+      .design-screen-head span {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .design-screen-head a {
+        white-space: nowrap;
+        font-size: 0.75rem;
+      }
+
+      .design-preview {
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: #fff;
+      }
+
+      .design-preview iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 800px;
+        border: 0;
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+
+      .design-images {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        gap: 6px;
+        align-items: start;
+      }
+
+      .design-images img {
+        width: 100%;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+      }
+
+      .design-note {
+        margin-top: 8px;
+        font-size: 0.8rem;
       }
 
       .attachment video,
@@ -650,6 +713,7 @@
         border-radius: var(--radius);
         padding: 20px;
         width: min(460px, calc(100vw - 32px));
+        margin: auto;
         background: var(--bg);
         color: var(--text);
         box-shadow: var(--shadow);
@@ -686,6 +750,281 @@
         justify-content: flex-end;
         margin-top: 12px;
       }
+
+      /* ---------------------------------------------------------------- timing: run bar, pipeline, card line, Metrics */
+      .runbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 0.86rem; color: var(--text-secondary); }
+      .runbar .run-pill { border: 1px solid var(--primary-border); background: var(--primary-bg); color: var(--primary); border-radius: 20px; padding: 3px 10px; font-weight: 600; }
+      .runbar b { color: var(--text); }
+      .runbar .spacer { flex: 1; }
+      .runbar .tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 20px; padding: 3px; background: var(--bg-secondary); }
+      .runbar .tabs button { border: none; background: none; padding: 4px 14px; border-radius: 16px; font: inherit; font-weight: 600; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; }
+      .runbar .tabs button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+      .runbar .run-pill[hidden], .runbar .factory-pill[hidden] { display: none; }
+      details.briefs { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px 12px; margin: 0 0 14px; box-shadow: var(--shadow); }
+      details.briefs summary { cursor: pointer; display: flex; align-items: baseline; gap: 10px; }
+      details.briefs h3 { display: inline; margin: 0; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+      details.briefs em { font-style: normal; font-size: 0.8rem; color: var(--text-muted); }
+      .briefs .drop { display: block; margin: 10px 0 6px; padding: 14px; border: 2px dashed var(--border); border-radius: 10px; text-align: center; font-size: 0.86rem; color: var(--text-secondary); cursor: pointer; }
+      .briefs .drop span { color: var(--text-muted); }
+      .briefs .drop.over { border-color: var(--primary); background: var(--primary-bg); color: var(--text); }
+      .briefs .brief { display: grid; grid-template-columns: minmax(160px, 1.2fr) minmax(160px, 1fr) 190px auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px dashed var(--border); font-size: 0.86rem; }
+      .briefs .brief a { color: var(--text); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .briefs .bstate { color: var(--text-muted); font-size: 0.8rem; } .briefs .bstate.live { color: var(--primary); font-weight: 600; } .briefs .bstate.bad { color: #b4483a; }
+      .briefs input { font: inherit; font-size: 0.8rem; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); min-width: 0; }
+      @media (max-width: 760px) { .briefs .brief { grid-template-columns: 1fr; } }
+      .kindtabs { display: inline-flex; border: 1px solid var(--border); border-radius: 20px; padding: 3px; background: var(--bg-secondary); margin-bottom: 14px; }
+      .kindtabs button { border: none; background: none; padding: 4px 14px; border-radius: 16px; font: inherit; font-weight: 600; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; }
+      .kindtabs button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+      .runbar .factory-pill { border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; font-weight: 600; font-size: 0.8rem; }
+      .runbar .factory-pill[data-state="busy"] { border-color: var(--primary-border); color: var(--primary); }
+      .runbar .factory-pill[data-state="busy"]::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-right: 6px; animation: board-pulse 1.2s ease-in-out infinite; }
+      .runbar .factory-pill[data-state="on"] { color: var(--success); }
+      .runbar .factory-pill[data-state="quiet"] { border-color: #d7a12a; color: #a77a12; }
+      .runbar .factory-pill[data-state="off"] { color: var(--text-muted); }
+      @keyframes board-pulse { 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) { .runbar .factory-pill::before { animation: none !important; } }
+      .pipe { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 18px; box-shadow: var(--shadow); }
+      .pipe[hidden] { display: none; }
+      .pipe > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; }
+      .pipe > summary::-webkit-details-marker { display: none; }
+      .pipe > summary::before { content: "▾"; color: var(--text-muted); font-size: 0.8rem; }
+      .pipe:not([open]) > summary::before { content: "▸"; }
+      .pipe:not([open]) { padding-top: 10px; padding-bottom: 10px; }
+      .pipe:not([open]) h3 { margin: 0; }
+      .pipe > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+      .pipe h3 { margin: 0 0 10px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+      .pipe h3 em { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 500; margin-left: 8px; }
+      .steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+      @media (max-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .st { border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; font-size: 0.76rem; line-height: 1.35; background: var(--bg-secondary); min-width: 0; }
+      .st .grp { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+      .st .n { font-weight: 700; color: var(--text); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .st .t { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .st .t.over { color: #b4483a; font-weight: 600; }
+      .st .bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 5px; overflow: hidden; }
+      .st .bar i { display: block; height: 100%; background: var(--primary); }
+      .st.done { border-color: rgba(92, 138, 94, 0.35); background: rgba(92, 138, 94, 0.07); }
+      .st.done .n::before { content: "✓ "; color: var(--success); }
+      .st.done .bar i { background: var(--success); }
+      .st.now { border-color: var(--primary); background: var(--primary-bg); box-shadow: 0 0 0 2px var(--primary-border); }
+      .st.now .n::before { content: "● "; color: var(--primary); }
+      .st.skipped { opacity: 0.5; }
+      .st.human { border-style: dashed; }
+      .st.human .grp::after { content: " · a person"; }
+      .st.human.now { border-color: #b07d3a; background: var(--warning-bg); box-shadow: 0 0 0 2px var(--warning-border); }
+      .st.human.now .n::before { content: "● "; color: #b07d3a; }
+      .st.human.now .bar i { background: #b07d3a; }
+      .overall { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); }
+      .overall .track { flex: 1; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; display: flex; }
+      .overall .track i { display: block; height: 100%; }
+      .overall b { color: var(--text); }
+      .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--primary-border); border-top-color: var(--primary); border-radius: 50%; vertical-align: -3px; margin-left: 6px; animation: board-spin 1s linear infinite; }
+      @keyframes board-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+      .done-check { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--success); color: #fff; font-size: 0.7rem; margin-left: 6px; vertical-align: -3px; }
+      .tk { margin: 8px 0 6px; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; }
+      .tk:empty { display: none; }
+      .deps { font-size: 0.76rem; color: var(--text-secondary); margin: 4px 0 2px; }
+      .deps .dep { font-family: var(--font-mono); color: var(--text); text-decoration: none; }
+      .deps .dep.done { color: var(--success); }
+      .deps.blocked { color: #b07d3a; }
+      .stale-server { border-color: var(--warning-border); background: var(--warning-bg); color: var(--text); margin-top: 10px; }
+      .stale-server[hidden] { display: none; }
+      .pipes[hidden] { display: none; }
+      .tk b { color: var(--text); }
+      .tk .seg { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--border); margin: 4px 0; }
+      .tk .seg i { display: block; height: 100%; }
+      .tk button { border: none; background: none; padding: 0; font: inherit; color: var(--primary); text-decoration: underline; cursor: pointer; }
+      .eta { display: inline-block; border: 1px dashed var(--primary-border); color: var(--primary); border-radius: 10px; padding: 0 7px; font-weight: 600; font-size: 0.72rem; }
+      dialog.timeline { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; width: min(600px, 92vw); background: var(--bg-card); color: var(--text); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); }
+      dialog.timeline::backdrop { background: rgba(0, 0, 0, 0.25); }
+      dialog.timeline h2 { margin: 2px 0 10px; font-size: 1.1rem; }
+      .tl { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 10px 0; }
+      .tl th, .tl td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+      .tl .r { text-align: right; font-variant-numeric: tabular-nums; }
+      .good { color: var(--success); font-weight: 600; }
+      .bad { color: #b4483a; font-weight: 600; }
+      .metrics .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+      .metrics .kpi, .metrics .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+      .metrics .kpi .l { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+      .metrics .kpi .v { font-size: 1.7rem; font-weight: 700; margin-top: 4px; }
+      .metrics .kpi .d { font-size: 0.84rem; margin-top: 2px; color: var(--text-secondary); }
+      .metrics .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 900px) { .metrics .charts, .metrics .kpis { grid-template-columns: 1fr; } }
+      .metrics h3 { margin: 0 0 4px; font-size: 1rem; }
+      .metrics p.sub { margin: 0 0 12px; color: var(--text-secondary); font-size: 0.84rem; }
+      .metrics .legend { display: flex; gap: 16px; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+      .metrics .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+      .metrics .row { display: grid; grid-template-columns: 150px 1fr 120px; align-items: center; gap: 10px; margin: 7px 0; font-size: 0.82rem; }
+      .metrics .row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .metrics .bars { display: flex; flex-direction: column; gap: 3px; }
+      .metrics .bars i { display: block; height: 9px; border-radius: 2px; min-width: 2px; }
+      .metrics .num { text-align: right; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+      .metrics .num b { color: var(--text); }
+      .metrics table.runs { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+      .metrics table.runs td, .metrics table.runs th { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+
+      /* ---------------------------------------------------------------- the assembly line */
+      .card .mark:empty, .card .changed:empty { display: none; }
+      .card .mark { margin: 6px 0 2px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 10px; }
+      .card .mark[data-who="you"] { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+      .card .mark[data-who="ai"] { background: rgba(124, 58, 237, 0.12); color: #7c3aed; }
+      .card .mark[data-who="ai"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: board-pulse 1.2s ease-in-out infinite; }
+      .card .mark[data-who="factory"] { background: rgba(120, 120, 120, 0.12); color: var(--text-muted); }
+      .card .mark[data-who="factory"][data-busy]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: board-pulse 1.2s ease-in-out infinite; }
+      .card .changed { margin: 4px 0; padding: 4px 8px; border-radius: 6px; background: rgba(34, 139, 84, 0.1); color: var(--success); font-size: 0.78rem; }
+      .card.needs-you { box-shadow: inset 3px 0 0 #2563eb; }
+      .runbar .need-you { border: 1px solid rgba(37, 99, 235, 0.4); color: #2563eb; border-radius: 20px; padding: 3px 10px; font-weight: 600; font-size: 0.8rem; cursor: pointer; background: none; }
+      .runbar .need-you[hidden] { display: none; }
+      dialog.push-back fieldset { border: 0; padding: 0; margin: 8px 0 10px; display: grid; gap: 6px; }
+      dialog.push-back fieldset[hidden] { display: none; }
+      dialog.push-back fieldset label { display: flex; gap: 8px; align-items: baseline; font-size: 0.88rem; }
+      @media (prefers-reduced-motion: reduce) { .card .mark::after { animation: none !important; } }
+      .card .stopped { margin: 6px 0; padding: 5px 8px; border-radius: 6px; background: rgba(180, 72, 58, 0.1); color: #b4483a; font-size: 0.8rem; font-weight: 600; }
+      .ls.stopped .lm { border-color: #b4483a; box-shadow: 0 0 0 3px rgba(180, 72, 58, 0.2); }
+      .ls.stopped .lamp { background: #b4483a; box-shadow: 0 0 7px #b4483a; }
+      .lm .scr .stp { color: #ef8f80; } .lm .scr .qt { color: #f0c36a; }
+      .ls.quiet .lm { border-color: #d7a12a; box-shadow: 0 0 0 3px rgba(215, 161, 42, 0.25); }
+      .ls.quiet .larm { animation-play-state: paused; }
+      .lalert { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: rgba(180, 72, 58, 0.08); border: 1px solid rgba(180, 72, 58, 0.35); color: var(--text); font-size: 0.84rem; line-height: 1.5; }
+      .lalert b { color: #b4483a; } .lalert .lp { font-family: ui-monospace, Menlo, monospace; font-size: 0.76rem; color: var(--text-secondary); }
+      .lalert.quiet { background: rgba(215, 161, 42, 0.1); border-color: rgba(215, 161, 42, 0.45); } .lalert.quiet b { color: #a77a12; }
+      .lwrap { overflow-x: auto; margin: 6px 0 2px; }
+      .line { min-width: 980px; --lw: #d6cbbd; --lwb: #9c8b77; }
+      .lgrid { display: grid; grid-template-columns: repeat(var(--n, 12), minmax(0, 1fr)); column-gap: 6px; }
+      .line.kind-delivery { min-width: 640px; }
+      .lgrp { font-size: 0.62rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); border-top: 2px solid var(--border); padding-top: 3px; text-align: center; white-space: nowrap; overflow: hidden; }
+      .lgrp.human { border-top-color: #e4cfa6; color: #b07d3a; }
+      .lfloor { position: relative; height: 140px; margin-top: 6px; border-radius: 10px; background: linear-gradient(#f6f1ea 0 74%, #ebe2d6 74%); }
+      .lbelt { position: absolute; left: 1%; right: 1%; top: 106px; height: 15px; border-radius: 8px; background: #3b3632; overflow: hidden; }
+      .lbelt::before { content: ""; position: absolute; inset: 3px -40px; background: repeating-linear-gradient(90deg, #57504a 0 12px, #3b3632 12px 24px); animation: l-roll 1s linear infinite; animation-delay: var(--sync1, 0ms); }
+      @keyframes l-roll { to { transform: translateX(24px); } }
+      .lmrow { position: absolute; left: 0; right: 0; top: 8px; }
+      .lm { position: relative; height: 76px; margin: 0 3px; border-radius: 7px 7px 3px 3px; background: var(--lw); border: 2px solid var(--lwb); cursor: pointer; }
+      .lm:hover, .lm:focus-visible { box-shadow: 0 0 0 3px var(--primary-border); outline: none; }
+      .lm .scr { position: absolute; left: 4px; right: 4px; top: 4px; bottom: 19px; border-radius: 3px; background: #26221f; color: #9fd39f; font: 9.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 3px 4px; overflow: hidden; word-break: break-word; }
+      .lm .scr .lv { color: #f0b49d; }
+      .lm .lic { position: absolute; left: 0; right: 0; bottom: 1px; text-align: center; font-size: 12px; }
+      .lm .lamp { position: absolute; top: -7px; right: 5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--lwb); background: #ccc; }
+      .lm .larm { position: absolute; left: 50%; bottom: -19px; width: 6px; height: 19px; margin-left: -3px; background: #8a7a68; border-radius: 3px; transform-origin: top; }
+      .lm .larm::after { content: ""; position: absolute; bottom: -5px; left: -6px; width: 18px; height: 6px; border-radius: 2px; background: #5d5650; }
+      .ls.done .lamp { background: var(--success); }
+      .ls.now .lm { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-border); }
+      .ls.now .lamp { background: #f0a23a; box-shadow: 0 0 7px #f0a23a; animation: l-blink 1s steps(2) infinite; animation-delay: var(--sync1, 0ms); }
+      .ls.now .larm { animation: l-work 0.6s ease-in-out infinite alternate; animation-delay: var(--sync2, 0ms); }
+      .ls.pending .scr, .ls.skipped .scr { color: #7d746c; }
+      .ls.skipped .lm { opacity: 0.45; }
+      .ls.sel .lm { outline: 2px dotted var(--text-secondary); outline-offset: 4px; }
+      @keyframes l-blink { 50% { opacity: 0.35; } }
+      @keyframes l-work { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+      .ls.human .lm { background: #fbf6ec; border: 2px dashed #d7b98a; }
+      .ls.human .scr { background: #fff8ea; color: #b07d3a; font-family: inherit; font-size: 10.5px; text-align: center; padding-top: 6px; }
+      .ls.human .larm { display: none; }
+      .ls.human.now .lm { border-color: #b07d3a; box-shadow: 0 0 0 3px rgba(176, 125, 58, 0.18); }
+      .ls.human.done .lm { border-color: #a9c7a9; }
+      .ls.hop .lm { clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); border-radius: 3px; background: #fbf6ec; border: 2px dashed #d7b98a; }
+      .ls.hop .scr, .ls.hop .larm { display: none; }
+      .lwait { position: absolute; left: 50%; margin-left: -20px; width: 40px; height: 18px; border-radius: 3px; background: #efd9c2; border: 2px solid #a87a50; font: 700 8.5px/14px ui-monospace, Menlo, monospace; color: #5a3d22; text-align: center; }
+      .litem { position: absolute; top: 78px; width: 34px; height: 28px; transition: left 1.4s cubic-bezier(0.5, 0, 0.3, 1); z-index: 2; pointer-events: none; }
+      .litem.doc i { position: absolute; width: 26px; height: 30px; background: #fff; border: 2px solid #a89a88; border-radius: 2px; }
+      .litem.doc i:nth-child(1) { left: 6px; top: -6px; } .litem.doc i:nth-child(2) { left: 3px; top: -3px; }
+      .litem.doc i:nth-child(3) { left: 0; top: 0; background: repeating-linear-gradient(#fff 0 5px, #e2d8cb 5px 6px); background-clip: content-box; padding: 5px 4px; border-color: var(--primary); }
+      .litem.box { width: 42px; height: 26px; top: 81px; border-radius: 3px; background: #e2b48a; border: 2px solid #a87a50; font: 700 9px/22px ui-monospace, Menlo, monospace; color: #5a3d22; text-align: center; box-shadow: 0 0 0 2px var(--primary); }
+      .llab { padding: 6px 3px 0; min-width: 0; cursor: pointer; }
+      .llab .n { font-weight: 700; font-size: 0.76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+      .llab.done .n::before { content: "✓ "; color: var(--success); } .llab.now .n::before { content: "● "; color: var(--primary); }
+      .llab.skipped { opacity: 0.5; }
+      .llab .t { font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .llab .t.over { color: #b4483a; font-weight: 600; } .llab.human .t { color: #b07d3a; }
+      .llab .bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 4px; overflow: hidden; } .llab .bar i { display: block; height: 100%; background: var(--primary); }
+      .llab.done .bar i { background: var(--success); } .llab.human .bar i { background: #d7a85a; }
+      .llab.sel .n { text-decoration: underline dotted; text-decoration-color: var(--text-secondary); text-underline-offset: 3px; }
+      /* The run's state: only a working machine moves the belt. */
+      .lstate { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 10px; font-size: 0.72rem; letter-spacing: 0.02em; text-transform: none; font-weight: 700; vertical-align: 1px; }
+      .lstate.running { background: var(--primary-bg); color: var(--primary); }
+      .lstate.waiting { background: rgba(59, 130, 246, 0.14); color: #2563eb; }
+      .lstate.done { background: rgba(92, 138, 94, 0.15); color: var(--success); }
+      .lstate.failed { background: rgba(180, 72, 58, 0.12); color: #b4483a; }
+      .line:not(.run-running) .lbelt::before { animation: none; }
+      .line:not(.run-running) .larm { animation: none !important; }
+      /* On hold: a blue wash over the line, the station that needs a person lifted above it. */
+      .line.run-waiting .lfloor::after { content: ""; position: absolute; inset: 0; border-radius: 10px; background: rgba(59, 130, 246, 0.13); backdrop-filter: grayscale(0.55); -webkit-backdrop-filter: grayscale(0.55); pointer-events: none; z-index: 3; }
+      .line.run-waiting .ls.now { position: relative; z-index: 4; }
+      .line.run-waiting .ls.human.now .lm, .line.run-waiting .ls.hop.now .lm { animation: l-wait 1.6s ease-in-out infinite; border: 2px solid #3b82f6; background: #eef4ff; }
+      .line.run-waiting .ls.human.now .scr { background: transparent; color: #2563eb; font-weight: 700; }
+      .line.run-waiting .ls.now .lamp { background: #3b82f6; box-shadow: 0 0 7px #3b82f6; animation: none; }
+      @keyframes l-wait { 50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.35); } }
+      .lhold { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 5; display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 20px; background: #2563eb; color: #fff; font-size: 0.82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35); pointer-events: none; }
+      .lhold i { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+      .lhold i::before, .lhold i::after { content: ""; width: 4px; height: 11px; border-radius: 1px; background: #2563eb; }
+      .line.run-waiting .llab.now .t { color: #2563eb; font-weight: 600; }
+      .line.run-waiting .llab.now .n::before { content: ""; display: inline-block; width: 3px; height: 9px; margin: 0 9px 0 1px; background: #2563eb; box-shadow: 5px 0 #2563eb; vertical-align: 0; }
+      .pz { display: inline-block; width: 3px; height: 9px; margin: 0 9px 0 1px; background: currentColor; box-shadow: 5px 0 currentColor; vertical-align: 0; }
+      .overall .await { color: #2563eb; font-weight: 600; }
+      .overall .pause-ic { margin-left: 10px; color: #2563eb; }
+      .line.run-done .lfloor { background: linear-gradient(rgba(92, 138, 94, 0.10) 0 74%, rgba(92, 138, 94, 0.18) 74%); }
+      .line.run-done .lbelt { background: #4c5a4c; }
+      .line.run-done .ls.human.done:last-child .lm { border: 2px solid var(--success); background: rgba(92, 138, 94, 0.12); }
+      .line.run-done .ls.human.done:last-child .scr { color: var(--success); background: transparent; font-weight: 700; }
+      .line.run-failed .lfloor { background: linear-gradient(rgba(180, 72, 58, 0.06) 0 74%, rgba(180, 72, 58, 0.12) 74%); }
+      .litem.box.done { background: #cfe3cf; border-color: var(--success); color: #2f5a31; box-shadow: 0 0 0 2px var(--success); }
+      .litem.box.done::after { content: "✓"; position: absolute; top: -9px; right: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--success); color: #fff; font: 700 10px/16px sans-serif; text-align: center; }
+      .litem.box.failed { box-shadow: 0 0 0 2px #b4483a; }
+      .lmini { display: none; gap: 3px; flex: 1; max-width: 420px; margin-left: 12px; vertical-align: middle; }
+      .lmini i { flex: 1; height: 8px; border-radius: 2px; background: var(--border); }
+      .lmini i.d { background: var(--success); } .lmini i.n { background: var(--primary); } .lmini i.h { background: #d7a85a; }
+      details.pipe:not([open]) .lmini { display: inline-flex; width: 300px; }
+      .ldr { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+      .ldh { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); font-size: 0.8rem; color: var(--text-secondary); cursor: pointer; user-select: none; }
+      .ldh b { color: var(--text); font-size: 0.86rem; white-space: nowrap; }
+      .ldh .tog { color: var(--text-muted); width: 10px; }
+      .ldh .chip { border-radius: 10px; padding: 1px 8px; font-weight: 600; font-size: 0.72rem; white-space: nowrap; background: var(--border); }
+      .ldh .chip.live { background: var(--primary-bg); color: var(--primary); } .ldh .chip.past { background: rgba(92, 138, 94, 0.12); color: var(--success); } .ldh .chip.stop { background: rgba(180, 72, 58, 0.12); color: #b4483a; }
+      .ldh .peek { display: none; font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+      .ldh .meta { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .ldr.closed .ldb { display: none; } .ldr.closed .ldh { border-bottom: none; }
+      .ldr.closed .peek { display: block; } .ldr.closed .meta { display: none; }
+      .ldb { display: grid; grid-template-columns: 230px minmax(0, 1fr) 250px; }
+      .ldr.reviewing .ldb { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 250px; }
+      .ldr.reviewing .lsteps { max-height: 420px; } .ldr.reviewing .llog { height: 420px; }
+      @media (max-width: 1000px) { .ldb { grid-template-columns: 1fr; } }
+      .lsteps { border-right: 1px solid var(--border); padding: 6px 0; font-size: 0.78rem; max-height: 240px; overflow: auto; }
+      .lsteps div { display: flex; gap: 7px; padding: 4px 12px; align-items: baseline; }
+      .lsteps .cur { background: var(--primary-bg); font-weight: 600; }
+      .lsteps .apphead { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding-bottom: 2px; }
+      .lsteps .app { display: block; padding: 6px 12px; border-bottom: 1px dashed var(--border); }
+      .lsteps .app a { color: var(--text); text-decoration: none; display: block; line-height: 1.35; }
+      .lsteps details.app summary { cursor: pointer; list-style: none; line-height: 1.35; }
+      .lsteps details.app summary::-webkit-details-marker { display: none; }
+      .lsteps details.app summary::before { content: "▸ "; color: var(--text-muted); }
+      .lsteps details.app[open] summary::before { content: "▾ "; }
+      .lsteps .appbody { margin: 6px 0 2px 12px; padding-left: 8px; border-left: 2px solid var(--border); }
+      .lsteps .appbody .app { padding: 3px 0; border: none; }
+      .lsteps .appbody > a { font-size: 0.72rem; color: var(--primary); }
+      .lsteps .app .sub2 { display: block; font-size: 0.7rem; color: var(--text-muted); }
+      .lsteps .tag { display: inline-block; margin-top: 3px; border-radius: 8px; padding: 0 7px; font-size: 0.68rem; font-weight: 700; background: var(--border); color: var(--text-secondary); }
+      .lsteps .tag.go { background: rgba(59, 130, 246, 0.15); color: #2563eb; }
+      .lsteps .tag.on { background: rgba(92, 138, 94, 0.15); color: var(--success); }
+      .lsteps .tag.bad { background: rgba(180, 72, 58, 0.12); color: #b4483a; }
+      .lsteps .sub { padding-left: 26px; color: #6a55b8; font-size: 0.74rem; justify-content: space-between; }
+      .lsteps .mk { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border); align-self: center; }
+      .lsteps .mk.completed { background: var(--success); border-color: var(--success); }
+      .lsteps .mk.in_progress { border-color: var(--primary); border-top-color: transparent; animation: board-spin 1s linear infinite; }
+      .llog { background: #1f1b18; color: #e8e2dc; font: 11.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 8px 12px; height: 240px; overflow: auto; }
+      .llog .n { color: #7d746c; margin-right: 8px; } .llog .tl { color: #f0b49d; } .llog .x { color: #ef8f80; } .llog .g { color: #9fd39f; } .llog .ag { color: #c9b6f2; }
+      .llog .cl { color: #e8e2dc; } .llog .dim { color: #8f857c; } .llog .cursor { animation: l-blink 1s steps(2) infinite; }
+      .lside { padding: 8px 12px; font-size: 0.78rem; border-left: 1px solid var(--border); max-height: 240px; overflow: auto; }
+      .lside h4 { margin: 4px 0 4px; font-size: 0.8rem; }
+      .lside div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+      .lside .g { color: var(--success); } .lside .x { color: #b4483a; } .lside .dim, .lsteps .dim { color: var(--text-muted); border: none; }
+      .lside .file { font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; }
+      .lside .hd { color: var(--text-secondary); }
+      .lside a { display: inline-block; margin-top: 6px; color: var(--primary); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .line.run-waiting .ls.human.now .lm, :root:not([data-theme="light"]) .line.run-waiting .ls.hop.now .lm { background: #172554; } :root:not([data-theme="light"]) .line.run-waiting .ls.human.now .scr, :root:not([data-theme="light"]) .lstate.waiting { color: #93b4f8; } }
+      :root[data-theme="dark"] .line.run-waiting .ls.human.now .lm { background: #172554; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lfloor { background: linear-gradient(#2a2623 0 74%, #221f1c 74%); } }
+      :root[data-theme="dark"] .lfloor { background: linear-gradient(#2a2623 0 74%, #221f1c 74%); }
+      @media (prefers-reduced-motion: reduce) { .line *, .line *::before, .ldr * { animation: none !important; transition: none !important; } }
     </style>
   </head>
   <body>
@@ -708,6 +1047,11 @@
       <form method="dialog">
         <h2 id="pushBackTitle">Push back</h2>
         <p id="pushBackHint">Say what needs to change. It's posted as a comment and becomes the to-do list for the rework.</p>
+        <fieldset id="pushBackScope" hidden>
+          <legend class="dim">Send back</legend>
+          <label><input type="radio" name="scope" value="story" checked> <span id="scopeStory">This story</span></label>
+          <label><input type="radio" name="scope" value="epic"> <span id="scopeEpic">The whole epic</span></label>
+        </fieldset>
         <textarea id="pushBackReason" aria-label="Why it's going back" required></textarea>
         <div class="comment-actions">
           <button class="btn" value="cancel" formnovalidate>Cancel</button>
@@ -745,10 +1089,21 @@
       }
 
       function showEmpty() {
-        showNotice("empty", "No work items yet", [
-          "Run /sync-to-board on an epics file and choose “Local board (offline)”.",
-          "Then reload this page.",
-        ]);
+        showNotice("empty", "No work items yet", serverOnline && factory && factory.discovery
+          ? ["Drop a brief in the Briefs box above and press Start discovery: the stories appear here as they're written.",
+             "Or run /sync-to-board on an epics file."]
+          : ["Run /sync-to-board on an epics file and choose “Local board (offline)”.", "Then reload this page."]);
+        // Live, the Briefs box and the run lines still belong above it: a fresh folder starts with a brief.
+        const briefs = el("div", "briefsbox");
+        briefs.id = "briefs";
+        briefs.hidden = true;
+        const pipes = el("div", "pipes");
+        pipes.id = "pipelines";
+        pipes.hidden = true;
+        board.prepend(briefs, pipes);
+        briefsJson = "";
+        if (typeof updateTiming === "function") updateTiming();
+        refreshBriefs(true);
       }
 
       function showBroken(detail) {
@@ -792,6 +1147,42 @@
 
         card.appendChild(el("div", "card-title", item.title || "(no title)"));
 
+        if (!isEpic) {
+          // Who has it now: you (👤), the AI (🤖) or the factory (🏭). Filled in by fillMarks(), live.
+          const mark = el("div", "mark");
+          mark.dataset.markKey = item.key;
+          card.appendChild(mark);
+          if (item.reworked && item.reworked.summary) card.appendChild(el("div", "changed", "✓ Changed: " + item.reworked.summary));
+        }
+
+        // A factory run that stopped: never a card that just sits there looking busy.
+        if (item.factory && item.factory.state === "stopped") {
+          const stop = el("div", "stopped", "⛔ Factory stopped: " + (item.factory.reason || "see its comment"));
+          stop.title = (item.factory.log ? "Log: " + item.factory.log + ". " : "") + "Fix it, then drag the story to Ready for Dev to run it again.";
+          card.appendChild(stop);
+        }
+
+        // dependsOn: stories that must be Done first (/implement won't start this one before them).
+        const deps = Array.isArray(item.dependsOn) ? item.dependsOn.filter((k) => typeof k === "string") : [];
+        if (deps.length && currentData) {
+          const line = el("div", "deps");
+          line.appendChild(document.createTextNode("After "));
+          deps.forEach((k, i) => {
+            const dep = currentData.items.find((x) => x.key === k);
+            const done = dep && columnOf(dep) === "Done";
+            const a = el("a", done ? "dep done" : "dep", k + (done ? " ✓" : ""));
+            a.href = "#" + k;
+            a.title = dep ? k + " " + (dep.title || "") + " · " + columnOf(dep) : k + " isn't on the board";
+            if (i) line.appendChild(document.createTextNode(", "));
+            line.appendChild(a);
+          });
+          if (!deps.every((k) => { const d = currentData.items.find((x) => x.key === k); return d && columnOf(d) === "Done"; })) {
+            line.appendChild(document.createTextNode(" · waiting"));
+            line.classList.add("blocked");
+          }
+          card.appendChild(line);
+        }
+
         const criteria = Array.isArray(item.acceptanceCriteria) ? item.acceptanceCriteria : [];
         if (item.description || criteria.length) {
           const more = el("details");
@@ -807,6 +1198,16 @@
             more.appendChild(list);
           }
           card.appendChild(more);
+        }
+
+        const screens = designScreens(item);
+        if (screens.length) card.appendChild(renderDesign(item, screens));
+
+        if (!isEpic) {
+          // Filled in by updateTiming(): time in this column, the next expected move, the factory's numbers.
+          const tk = el("div", "tk");
+          tk.dataset.timingKey = item.key;
+          card.appendChild(tk);
         }
 
         const comments = Array.isArray(item.comments) ? item.comments : [];
@@ -826,6 +1227,7 @@
           times.appendChild(el("span", "updates", "updated ×" + updates));
         }
         foot.appendChild(times);
+        if (screens.length) foot.appendChild(el("span", "comments-count", "🎨 " + screens.length));
         if (comments.length) {
           const videos = comments.reduce(
             (n, c) => n + (Array.isArray(c.attachments) ? c.attachments.filter((a) => a && a.type === "video").length : 0),
@@ -886,6 +1288,90 @@
           box.appendChild(link);
         }
         return box;
+      }
+
+      // ---------------------------------------------------------- designs (from /design)
+      // item.design = { note: "docs/designs/XC-3/design.md",
+      //                 screens: [{ title, html: "docs/designs/XC-3/sign-up.html", images: [png, …] }] }
+      function designScreens(item) {
+        const design = item.design && typeof item.design === "object" ? item.design : null;
+        const screens = design && Array.isArray(design.screens) ? design.screens : [];
+        return screens.filter((s) => s && typeof s === "object" && (safeUrl(s.html) || (Array.isArray(s.images) && s.images.length)));
+      }
+
+      // A live preview of the mockup: the page at 1280px wide, scaled down to the card. It loads
+      // only when someone opens the section, so live redraws don't reload a dozen pages.
+      function fillPreview(box) {
+        if (box.querySelector("iframe")) return;
+        const frame = el("iframe");
+        frame.src = box.dataset.src;
+        frame.title = box.dataset.title || "Design preview";
+        frame.loading = "lazy";
+        frame.tabIndex = -1;
+        box.appendChild(frame);
+        const fit = () => { frame.style.transform = "scale(" + box.clientWidth / 1280 + ")"; };
+        fit();
+        new ResizeObserver(fit).observe(box);
+      }
+
+      function renderDesign(item, screens) {
+        const section = el("details");
+        section.dataset.kind = "design";
+        section.appendChild(el("summary", null, "Design (" + screens.length + (screens.length === 1 ? " screen)" : " screens)")));
+        screens.forEach((screen) => {
+          const box = el("div", "design-screen");
+          const head = el("div", "design-screen-head");
+          head.appendChild(el("span", null, screen.title || "Screen"));
+          const html = safeUrl(screen.html);
+          if (html) {
+            const open = el("a", null, "Open ↗");
+            open.href = html;
+            open.target = "_blank";
+            open.rel = "noopener";
+            head.appendChild(open);
+          }
+          box.appendChild(head);
+          const images = (Array.isArray(screen.images) ? screen.images : []).map(safeUrl).filter(Boolean);
+          if (images.length) {
+            const grid = el("div", "design-images");
+            images.forEach((src) => {
+              const link = el("a");
+              link.href = src;
+              link.target = "_blank";
+              link.rel = "noopener";
+              const img = el("img");
+              img.src = src;
+              img.alt = (screen.title || "Screen") + " design";
+              img.loading = "lazy";
+              link.appendChild(img);
+              grid.appendChild(link);
+            });
+            box.appendChild(grid);
+          } else if (html) {
+            // The preview is a link too: a click opens the mockup full size.
+            const preview = el("a", "design-preview");
+            preview.href = html;
+            preview.target = "_blank";
+            preview.rel = "noopener";
+            preview.title = "Open " + (screen.title || "the screen") + " full size";
+            preview.dataset.src = html;
+            preview.dataset.title = screen.title || "";
+            box.appendChild(preview);
+          }
+          section.appendChild(box);
+        });
+        const note = safeUrl(item.design.note);
+        if (note) {
+          const link = el("a", "design-note", "Design note →");
+          link.href = note;
+          link.target = "_blank";
+          link.rel = "noopener";
+          section.appendChild(link);
+        }
+        section.addEventListener("toggle", () => {
+          if (section.open) section.querySelectorAll(".design-preview").forEach(fillPreview);
+        });
+        return section;
       }
 
       function renderComments(item, comments, column) {
@@ -1023,6 +1509,7 @@
           notice.id = "moveNotice";
           notice.setAttribute("role", "status");
           controls.appendChild(notice);
+          renderRunbar(controls);
         } else {
           live.textContent = "Read-only";
           live.className = "live";
@@ -1038,21 +1525,34 @@
 
       // The board's columns, left to right. Anything else ("To Do" from
       // /sync-to-board, an empty status) is treated as New.
-      const COLUMNS = ["New", "In Progress", "In Review", "In QA", "In Acceptance", "Done"];
+      const COLUMNS = ["New", "Ready for Approval", "Ready for Dev", "In Progress", "In Review", "In QA", "In Acceptance", "Done"];
 
       // Who may move a ticket where. board-server.mjs has the same table and enforces it.
+      // Ready for Approval: designed (the board moves a story there when its design is saved).
+      // Ready for Dev is the PO's approval: only a PO moves a story into it, and the factory picks it up.
       const ROLE_COLUMNS = {
-        Developer: ["New", "In Progress", "In Review"],
+        Designer: ["New", "Ready for Approval"],
+        Developer: ["New", "Ready for Dev", "In Progress", "In Review"],
         QA: ["In Review", "In QA", "In Acceptance"],
-        PO: ["In Acceptance", "Done"],
+        PO: ["Ready for Approval", "Ready for Dev", "In Acceptance", "Done"],
       };
+      const PO_PAIRS = [["Ready for Approval", "Ready for Dev"], ["In Acceptance", "Done"]];
+      const APPROVAL = "Ready for Approval";
+      const READY = "Ready for Dev";
       const PUSH_BACK_TO = "In Progress";
 
       // "ok", "push-back" (asks why), or "no".
       function moveRule(role, from, to) {
         const cols = ROLE_COLUMNS[role] || [];
-        if (cols.includes(from) && cols.includes(to)) return "ok";
-        if (role !== "Developer" && to === PUSH_BACK_TO && cols.includes(from)) return "push-back";
+        if (to === READY && role !== "PO") return "no";
+        if (to === APPROVAL && role !== "Designer" && role !== "PO") return "no";
+        if (role === "PO" && PO_PAIRS.some((pair) => pair.includes(from) && pair.includes(to))) return "ok";
+        // The PO sends a design back (Ready for Approval -> New), with a reason: /design draws it again.
+        if (role === "PO" && from === APPROVAL && to === "New") return "push-back";
+        // The PO sends a story back from acceptance to Ready for Dev, with a reason: the factory takes it again.
+        if (role === "PO" && from === "In Acceptance" && to === READY) return "push-back";
+        if (role !== "PO" && cols.includes(from) && cols.includes(to)) return "ok";
+        if (role !== "Developer" && to === PUSH_BACK_TO && cols.includes(from) && COLUMNS.indexOf(from) > COLUMNS.indexOf(PUSH_BACK_TO)) return "push-back";
         return "no";
       }
 
@@ -1081,16 +1581,39 @@
         );
       }
 
-      function askWhy(key, to) {
+      function askWhy(key, to, from) {
         const dialog = document.getElementById("pushBack");
         const reason = document.getElementById("pushBackReason");
         const confirm = document.getElementById("pushBackConfirm");
-        document.getElementById("pushBackTitle").textContent = "Push " + key + " back to " + to;
+        const scope = document.getElementById("pushBackScope");
+        // From Ready for Approval: the AI reworks it, the criteria, the screens or both; this story or its whole epic.
+        const review = from === APPROVAL && to === "New";
+        const item = currentData && currentData.items.find((x) => x.key === key);
+        const waiting = review && item && item.parent
+          ? currentData.items.filter((x) => x.parent === item.parent && x.type !== "Epic" && columnOf(x) === APPROVAL).length : 0;
+        // Where the repo has a factory the board reworks it by itself; elsewhere (product, engineering) the
+        // comment is the to-do list for the next /design run.
+        const auto = review && !!factory;
+        scope.hidden = !auto;
+        scope.querySelector('input[value="story"]').checked = true;
+        const epicBox = scope.querySelector('input[value="epic"]');
+        epicBox.disabled = !(item && item.parent);
+        document.getElementById("scopeStory").textContent = "This story (" + key + ")";
+        document.getElementById("scopeEpic").textContent = item && item.parent
+          ? "The whole epic (" + item.parent + " · " + waiting + " stor" + (waiting === 1 ? "y" : "ies") + " waiting for approval)" : "The whole epic (this story has none)";
+        document.getElementById("pushBackTitle").textContent = auto ? "Send " + key + " back to the AI" : review ? "Send " + key + " back to New" : "Push " + key + " back to " + to;
+        document.getElementById("pushBackHint").textContent = review && !auto
+          ? "Say what to change: a criterion, the screens, or both. It's posted as a comment; run /design " + key + " again (it reads new comments) and the story comes back to Ready for Approval."
+          : review
+          ? "Say what to change: a criterion (\u201cAC3 should say …\u201d), the screens (\u201cadd a Cancel button\u201d), or both. The AI reworks it by itself and brings it back here, marked with what changed."
+          : "Say what needs to change. It's posted as a comment and becomes the to-do list for the rework.";
+        document.getElementById("pushBackConfirm").textContent = review ? "Send back" : "Push back";
         reason.value = "";
         confirm.disabled = true;
         reason.oninput = () => (confirm.disabled = !reason.value.trim());
         return new Promise((resolve) => {
-          dialog.onclose = () => resolve(dialog.returnValue === "confirm" ? reason.value.trim() : null);
+          dialog.onclose = () => resolve(dialog.returnValue === "confirm"
+            ? { why: reason.value.trim(), scope: auto && scope.querySelector('input[value="epic"]').checked ? "epic" : "story" } : null);
           dialog.returnValue = "";
           dialog.showModal();
           reason.focus();
@@ -1120,20 +1643,22 @@
           card.classList.add("pending");
         }
         let comment = role + " " + author + ": " + from + " → " + to;
+        let scope;
         if (rule === "push-back") {
-          const why = await askWhy(key, to);
-          if (!why) {
+          const answer = await askWhy(key, to, from);
+          if (!answer) {
             interacting = false;
             lastJson = null;
             load(); // cancelled: put it back
             card.focus?.();
             return;
           }
-          comment = "Pushed back by " + role + " " + author + ": " + why;
+          scope = answer.scope;
+          comment = (from === APPROVAL ? "Sent back for rework" + (scope === "epic" ? " with the whole epic" : "") + " by " : "Pushed back by ") + role + " " + author + ": " + answer.why;
         }
         try {
           await api("/api/items/" + encodeURIComponent(key) + "/status", {
-            status: to, from, role, author, comment,
+            status: to, from, role, author, comment, scope,
           });
           notify("");
         } catch (err) {
@@ -1221,7 +1746,7 @@
       // An epic's status follows its stories (the board server applies the same rule).
       function epicStatus(children) {
         const cols = children.map(columnOf);
-        if (!cols.length || cols.every((c) => c === "New")) return "New";
+        if (!cols.length || cols.every((c) => c === "New" || c === APPROVAL || c === READY)) return "New";
         if (cols.every((c) => c === "Done")) return "Done";
         if (cols.every((c) => c === "In Acceptance" || c === "Done")) return "In Acceptance";
         return "In Progress";
@@ -1256,6 +1781,1702 @@
         return card;
       }
 
+
+      // ---------------------------------------------------------------- timing
+      // How long each step takes, live: the run pipeline above the board, a line on each story card,
+      // a ticket's timeline, and the Metrics view that compares saved runs. The board server records
+      // the times (GET /api/timing); everything here is worked out from them, so it needs the server.
+      let timing = null;
+      let savedRunsList = [];
+      let runsFetchedAt = 0;
+      let currentData = null;
+      let view = store("board.view") === "metrics" ? "metrics" : "board";
+      let compareSel = null; // the two runs Metrics compares: ids, "live" is the current run
+      const autoSaving = new Set(); // run ids being saved right now
+      // Must match board-server.mjs: a server from an older checkout is noticed, not silently 404ing.
+      const BOARD_VERSION = "2026-12-18.align";
+      let serverStale = null; // why the timing can't be trusted, or null
+      let factory = null; // the board's factory: { auto, off, running, watchers }, null where there's none
+      // Every run, oldest first. An older timing.json had a single `run`.
+      function runsOf() {
+        if (!timing) return [];
+        if (Array.isArray(timing.runs)) return timing.runs;
+        return timing.run ? [{ id: "run-0", ...timing.run }] : [];
+      }
+      const runOfItem = (key) => ((timing && timing.items && timing.items[key]) || {}).run;
+      const MIN = 60000;
+      // The steps of a run, in order. eta is the default in minutes, until saved runs give a median.
+      // Two kinds of run. Discovery, once per feature: brief to stories with their designs, ending with
+      // every story in Ready for Approval. Delivery, once per story: your approval, the build, your
+      // acceptance (and a redesign, if you sent one back). One discovery fans out into a delivery per story.
+      const DISCOVERY_STAGES = ["idea", "prd", "epics", "stories", "design"];
+      const DELIVERY_STAGES = ["design", "approve", "ready", "progress", "review", "qa", "accept"];
+      const STAGES = [
+        { id: "idea", label: "Idea", group: "Discovery", eta: 4 },
+        { id: "prd", label: "PRD", group: "Discovery", eta: 8 },
+        { id: "epics", label: "Epics", group: "Discovery", eta: 4 },
+        { id: "stories", label: "Stories", group: "Discovery", eta: 4 },
+        { id: "design", label: "Design", group: "Design", eta: 6 },
+        { id: "approve", label: "Your approval", group: "PO", eta: 5, human: true, status: "Ready for Approval" },
+        { id: "ready", label: "Ready for Dev", group: "Factory", eta: 1, status: "Ready for Dev" },
+        { id: "progress", label: "In Progress", group: "Factory", eta: 14, status: "In Progress" },
+        { id: "review", label: "In Review", group: "Factory", eta: 6, status: "In Review" },
+        { id: "qa", label: "In QA", group: "Factory", eta: 8, status: "In QA" },
+        // After the factory: waiting for the PO. Timed, but not part of the ETA (people decide when).
+        { id: "accept", label: "Acceptance", group: "PO", eta: 15, status: "In Acceptance", human: true, final: true },
+      ];
+      const HUMAN_COLOR = "#b07d3a";
+      const GROUP_COLOR = { Discovery: "#8a9bb5", Design: "#9c8fd0", PO: "#5c8a5e", Factory: "#cc785c" };
+      const STATUS_COLOR = { "Ready for Approval": "#5b8fd9", "Ready for Dev": "#6b8fb3", "In Progress": "#cc785c", "In Review": "#b07d3a", "In QA": "#7c6bbf", "In Acceptance": "#5c8a5e", Done: "#5c8a5e" };
+      const ORDER = { New: 0, "Ready for Approval": 1, "Ready for Dev": 2, "In Progress": 3, "In Review": 4, "In QA": 5, "In Acceptance": 6, Done: 7 };
+      const ACCEPT = ORDER["In Acceptance"];
+      const toMs = (iso) => (iso ? Date.parse(iso) : NaN);
+      const ok = (n) => Number.isFinite(n);
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const clock = (t) => { const d = new Date(t); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); };
+      function mins(msv) {
+        const m = Math.max(0, Math.round(msv / MIN));
+        return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + pad2(m % 60);
+      }
+
+      // A step's ETA: the median of the saved runs that have it, else the default.
+      // A stage's expected length: the median of saved runs of the same kind, else its default. Design is the
+      // exception that differs by kind: discovery designs a whole epic (about 15 min), a delivery one story.
+      const DISCOVERY_ETA = { design: 15 };
+      function etaOf(id, kind) {
+        const vals = savedRunsList
+          .filter((r) => !kind || ((r && r.summary && r.summary.kind) || "discovery") === kind)
+          .map((r) => r && r.summary && r.summary.stages && r.summary.stages[id])
+          .filter((v) => ok(v) && v > 0)
+          .sort((a, b) => a - b);
+        if (vals.length) {
+          const mid = Math.floor(vals.length / 2);
+          return (vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2) * 1000;
+        }
+        if (kind === "discovery" && DISCOVERY_ETA[id]) return DISCOVERY_ETA[id] * MIN;
+        return STAGES.find((s) => s.id === id).eta * MIN;
+      }
+
+      function historyOf(key) {
+        const rec = timing && timing.items && timing.items[key];
+        return rec && Array.isArray(rec.history) ? rec.history : [];
+      }
+      function statsOf(key, from) {
+        const rec = timing && timing.items && timing.items[key];
+        const list = rec && Array.isArray(rec.stats) ? rec.stats : [];
+        return list.filter((s) => !ok(from) || toMs(s.at) >= from);
+      }
+      function firstEntry(key, status, from) {
+        const e = historyOf(key).find((x) => x.status === status && toMs(x.at) >= from);
+        return e ? toMs(e.at) : NaN;
+      }
+      // Time spent in each status from `from` until now.
+      function timeInStatuses(key, from, nowMs) {
+        const h = historyOf(key);
+        const out = {};
+        h.forEach((e, i) => {
+          const end = i + 1 < h.length ? toMs(h[i + 1].at) : nowMs;
+          const a = Math.max(toMs(e.at), from);
+          if (end > a) out[e.status] = (out[e.status] || 0) + (end - a);
+        });
+        return out;
+      }
+      // How often work went back (to In Progress, or to Ready for Dev from acceptance) after review, QA or acceptance.
+      function sentBacks(key, from) {
+        let n = 0, prev = null;
+        historyOf(key).forEach((e) => {
+          if (toMs(e.at) >= from && (e.status === "In Progress" || e.status === READY) && prev && ORDER[prev] > ORDER["In Progress"]) n++;
+          prev = e.status;
+        });
+        return n;
+      }
+      // When the story last reached In Acceptance (or Done), if that's where it is now.
+      function reachedAt(key) {
+        const h = historyOf(key);
+        const last = h[h.length - 1];
+        if (!last || ORDER[last.status] < ACCEPT) return NaN;
+        for (let i = h.length - 1; i >= 0; i--) {
+          if (ORDER[h[i].status] < ACCEPT) return toMs(h[i + 1].at);
+        }
+        return toMs(h[0].at);
+      }
+
+      // One story's factory numbers: from first In Progress to In Acceptance (or now).
+      function storyNumbers(item, from, nowMs) {
+        const start = firstEntry(item.key, "In Progress", from);
+        if (!ok(start)) return null;
+        const reached = reachedAt(item.key);
+        const end = ok(reached) ? reached : nowMs;
+        const stats = statsOf(item.key, from);
+        const sum = (f) => stats.reduce((n, s) => n + (ok(s[f]) ? s[f] : 0), 0);
+        return {
+          key: item.key,
+          title: item.title || "",
+          seconds: Math.round((end - start) / 1000),
+          done: ok(reached),
+          sentBack: sentBacks(item.key, from),
+          costUsd: Math.round(sum("costUsd") * 100) / 100,
+          turns: sum("turns"),
+          refusals: sum("refusals"),
+        };
+      }
+
+      // One run, worked out from the recorded times. Several can go at once (two features, two
+      // factories): each has its own slug and the stories stamped with its id.
+      function computeRun(data, nowMs, run) {
+        if (!run || !data) return null;
+        const start = toMs(run.started);
+        const others = new Set(runsOf().filter((x) => x.id !== run.id && x.slug).map((x) => x.slug));
+        const files = Object.entries(timing.files || {})
+          .map(([p, at]) => [p, toMs(at)])
+          .filter(([, t]) => ok(t) && t >= start - 1000);
+        const slugOfIdea = (p) => p.slice("docs/ideas/".length, -"-idea.md".length);
+        const ideas = files.filter(([p]) => /^docs\/ideas\/.+-idea\.md$/.test(p))
+          .filter(([p]) => (run.slug ? slugOfIdea(p) === run.slug : !others.has(slugOfIdea(p))))
+          .sort((a, b) => a[1] - b[1]);
+        const slug = run.slug || (ideas.length ? slugOfIdea(ideas[0][0]) : null);
+        const m = { start };
+        if (slug && ideas.length) {
+          const times = (test) => files.filter(([p]) => test(p)).map(([, t]) => t);
+          m.idea = ideas[0][1];
+          const prd = times((p) => p === "docs/prds/" + slug + "-prd.md");
+          const ep = times((p) => p === "docs/epics/" + slug + "-epics.md");
+          const st = times((p) => p.startsWith("docs/stories/" + slug + "-epic-") && p.endsWith("-stories.md"));
+          if (prd.length) m.prd = Math.min(...prd);
+          if (ep.length) m.epics = Math.min(...ep);
+          if (st.length) m.stories = Math.max(...st);
+        }
+        const items = data.items || [];
+        const keyNum = (k) => Number(String(k).split("-").pop()) || 0;
+        // A story stamped with another run's id is that run's, never this one's.
+        const mineOrFree = (i) => !runOfItem(i.key) || runOfItem(i.key) === run.id;
+        const stamped = items.filter((i) => i.type !== "Epic" && runOfItem(i.key) === run.id);
+        let epics = slug ? items.filter((i) => i.type === "Epic" && String(i.source || "").startsWith("docs/epics/" + slug + "-epics.md")) : [];
+        let stories = items.filter((i) => i.type !== "Epic" && epics.some((e) => e.key === i.parent) && mineOrFree(i));
+        stamped.forEach((i) => { if (!stories.includes(i)) stories.push(i); });
+        if (!epics.length && stamped.length) epics = items.filter((i) => stamped.some((s) => s.parent === i.key));
+        if (!stories.length) {
+          // No discovery in this run (engineering): follow the first story the run started building.
+          const started = items
+            .filter((i) => i.type !== "Epic" && mineOrFree(i))
+            .map((i) => [i, Math.min(...[firstEntry(i.key, READY, start), firstEntry(i.key, "In Progress", start)].filter(ok))])
+            .filter(([, t]) => ok(t))
+            .sort((a, b) => a[1] - b[1]);
+          if (started.length) {
+            const first = started[0][0];
+            epics = items.filter((i) => i.key === first.parent);
+            stories = first.parent ? items.filter((i) => i.type !== "Epic" && i.parent === first.parent) : [first];
+          }
+        }
+        stories = stories.slice().sort((a, b) => keyNum(a.key) - keyNum(b.key));
+        // Putting the stories on the board is part of the Stories step.
+        if (ok(m.stories)) {
+          const seen = stories.map((s) => toMs((historyOf(s.key)[0] || {}).at)).filter((t) => ok(t) && t >= start);
+          if (seen.length) m.stories = Math.max(m.stories, ...seen);
+        }
+        const begun = stories
+          .filter((s) => !stamped.length || stamped.includes(s))
+          .map((s) => [s, Math.min(...[firstEntry(s.key, READY, start), firstEntry(s.key, "In Progress", start)].filter(ok))])
+          .filter(([, t]) => ok(t))
+          .sort((a, b) => a[1] - b[1]);
+        const focus = begun.length ? begun[0][0] : stories[0] || null;
+        let designBefore = false;
+        if (focus) {
+          const cands = [toMs(((timing.items || {})[focus.key] || {}).design)];
+          if (focus.parent) {
+            cands.push(toMs(((timing.items || {})[focus.parent] || {}).design));
+            cands.push(toMs((timing.files || {})["docs/designs/" + focus.parent + "/design.md"]));
+          }
+          designBefore = cands.some((t) => ok(t) && t < start);
+          const after = cands.filter((t) => ok(t) && t >= start);
+          if (after.length) m.design = Math.min(...after);
+          m.progress = firstEntry(focus.key, "In Progress", start);
+          // The PO's approval (Ready for Dev) ends the check; without it, the build starting does.
+          const queued = firstEntry(focus.key, READY, start);
+          m.build = ok(queued) && (!ok(m.progress) || queued <= m.progress) ? queued : m.progress;
+        }
+        const cur = focus ? columnOf(focus) : "New";
+        const inStatus = focus && ok(m.build) ? timeInStatuses(focus.key, m.build, nowMs) : {};
+        // No idea file in this run (a later story of a feature, or engineering): discovery wasn't part of it.
+        const noDiscovery = !ok(m.idea) && (ok(m.build) || ok(m.design) || designBefore);
+        const ends = { idea: m.idea, prd: m.prd, epics: m.epics, stories: m.stories, design: m.design, check: m.build };
+        let prev = start;
+        const stages = STAGES.map((st) => {
+          const out = { ...st, eta: etaOf(st.id), state: "pending", took: null };
+          if (st.status) {
+            const o = ORDER[st.status], co = ORDER[cur] ?? 0;
+            if (ok(m.build) && co >= o) {
+              out.state = co > o ? "done" : "now";
+              out.took = inStatus[st.status] || 0;
+            }
+            return out;
+          }
+          const end = ends[st.id];
+          const skipped = (["idea", "prd", "epics", "stories"].includes(st.id) && noDiscovery) ||
+            (st.id === "design" && !ok(end) && (ok(m.build) || designBefore));
+          if (skipped) out.state = "skipped";
+          else if (ok(end)) {
+            out.state = "done";
+            out.took = Math.max(0, end - prev);
+            out.start = prev;
+            prev = end;
+          }
+          out.from = prev;
+          return out;
+        });
+        // The first step not done yet is the one running now.
+        const firstOpen = stages.find((s) => s.state === "pending" || s.state === "now");
+        if (firstOpen && firstOpen.state === "pending" && !firstOpen.status) {
+          firstOpen.state = "now";
+          firstOpen.took = Math.max(0, nowMs - prev);
+        }
+        const reached = focus ? reachedAt(focus.key) : NaN;
+        const finished = ok(reached) && ok(m.build);
+        const active = stages.filter((s) => s.state !== "skipped" && !s.final);
+        const remaining = finished ? 0 : active.reduce((n, s) =>
+          n + (s.state === "done" ? 0 : s.state === "now" ? Math.max(0, s.eta - s.took) : s.eta), 0);
+        const nowStage = stages.find((s) => s.state === "now" && !s.final);
+        // Time the work sat waiting for a person: your check, and your acceptance.
+        const waiting = stages.filter((s) => s.human && (s.state === "done" || s.state === "now"))
+          .reduce((n, s) => n + (s.took || 0), 0);
+        const over = nowStage ? Math.max(0, nowStage.took - nowStage.eta) : 0;
+        const elapsed = (finished ? reached : nowMs) - start;
+        const etaTotal = active.reduce((n, s) => n + s.eta, 0);
+        const storyRows = stories.map((s) => storyNumbers(s, start, nowMs)).filter(Boolean);
+        const refusals = storyRows.reduce((n, r) => n + r.refusals, 0);
+        const accepted = focus && columnOf(focus) === "Done";
+        return {
+          run, start, slug, focus, epic: epics[0] || null, stories, stages, finished, reached, accepted,
+          remaining, over, elapsed, etaTotal, nowStage, storyRows, waiting,
+          factory: finished ? reached - m.build : null,
+          costUsd: Math.round(storyRows.reduce((n, r) => n + r.costUsd, 0) * 100) / 100,
+          turns: storyRows.reduce((n, r) => n + r.turns, 0),
+          sentBack: storyRows.reduce((n, r) => n + r.sentBack, 0),
+          refusals,
+        };
+      }
+
+      // ---------------------------------------------------------------- briefs: drop one, start discovery
+      // A brief is the meeting's outcome (a transcript, a stakeholder's note). Drop its .md here, then
+      // press Start discovery: the board runs discovery unattended and its run appears below.
+      let briefsJson = "";
+      let briefsAt = 0;
+      async function refreshBriefs(force) {
+        const box = document.getElementById("briefs");
+        if (!box) return;
+        box.hidden = !(serverOnline && factory && factory.discovery);
+        if (box.hidden) return;
+        if (!force && Date.now() - briefsAt < 4000) return;
+        briefsAt = Date.now();
+        let list = [];
+        try {
+          const res = await fetch("/api/briefs", { cache: "no-store" });
+          if (res.ok) list = await res.json();
+        } catch { return; }
+        const json = JSON.stringify(list);
+        if (json === briefsJson && !force) return;
+        if (box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return; // don't eat typing
+        briefsJson = json;
+        renderBriefs(box, list);
+      }
+      function renderBriefs(box, list) {
+        const open = (() => { try { return localStorage.getItem("board.briefs") !== "closed"; } catch { return true; } })();
+        const d = el("details", "briefs");
+        d.open = open;
+        d.addEventListener("toggle", () => { try { localStorage.setItem("board.briefs", d.open ? "open" : "closed"); } catch {} });
+        const sum = el("summary");
+        sum.appendChild(el("h3", null, "Briefs · " + list.length));
+        sum.appendChild(el("em", null, "drop one, then Start discovery"));
+        d.appendChild(sum);
+        const drop = el("label", "drop");
+        drop.innerHTML = "<b>Drop a brief here</b> (a .md file: the outcome of a meeting, a stakeholder's note) <span>or click to choose one</span>";
+        const input = el("input");
+        input.type = "file";
+        input.accept = ".md,text/markdown";
+        input.hidden = true;
+        drop.appendChild(input);
+        const upload = async (files) => {
+          for (const f of [...files].filter((x) => /\.md$/i.test(x.name))) {
+            const name = f.name.replace(/[^\w.-]+/g, "-");
+            try {
+              const res = await fetch("/api/briefs?name=" + encodeURIComponent(name), { method: "POST", body: await f.text(), headers: { "Content-Type": "text/markdown" } });
+              if (!res.ok) notify("Couldn't add " + name + ": " + ((await res.json().catch(() => ({}))).error || res.status));
+            } catch { notify("Couldn't add " + name); }
+          }
+          refreshBriefs(true);
+        };
+        input.addEventListener("change", () => upload(input.files));
+        ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+        ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("over")));
+        drop.addEventListener("drop", (e) => { e.preventDefault(); upload(e.dataTransfer.files); });
+        d.appendChild(drop);
+        const eta = DISCOVERY_STAGES.reduce((n, id) => n + etaOf(id), 0);
+        list.forEach((b) => {
+          const row = el("div", "brief");
+          const a = el("a", null, b.name);
+          a.href = "/" + b.path;
+          a.target = "_blank";
+          a.rel = "noopener";
+          row.appendChild(a);
+          const st = b.run;
+          const state = !st ? (b.discovered ? "discovered: its stories are on the board (docs/ideas/" + b.slug + "-idea.md)" : "not started") : st.alive ? "discovery running since " + clock(toMs(st.started))
+            : st.exit ? (st.exit.code ? "stopped (exit " + st.exit.code + ")" : "discovery finished " + clock(toMs(st.exit.at))) : "discovery started " + clock(toMs(st.started));
+          row.appendChild(el("span", "bstate" + (st && st.alive ? " live" : st && st.exit && st.exit.code ? " bad" : ""), state));
+          const slug = el("input");
+          slug.value = b.slug;
+          slug.title = "The feature's slug: its files are docs/ideas/<slug>-idea.md and so on";
+          slug.disabled = !!(st && st.alive);
+          row.appendChild(slug);
+          const go = el("button", "btn primary", st || b.discovered ? "Start again" : "Start discovery");
+          go.type = "button";
+          go.disabled = !!(st && st.alive);
+          go.title = "Runs /discovery on this brief, unattended, on .claude/discovery-settings.json · about " + mins(eta);
+          go.addEventListener("click", async () => {
+            go.disabled = true;
+            try {
+              await api("/api/briefs/" + encodeURIComponent(b.name) + "/discovery", { slug: slug.value.trim() });
+              notify("Discovery started for " + b.name);
+            } catch (err) { notify(String(err.message || err)); }
+            runsFetchedAt = 0;
+            refreshBriefs(true);
+            refreshTiming();
+          });
+          row.appendChild(go);
+          d.appendChild(row);
+        });
+        box.replaceChildren(d);
+      }
+
+      // ---------------------------------------------------------------- the two kinds of run
+      const stageDef = (id) => STAGES.find((s) => s.id === id);
+      const sourceSlug = (item) => {
+        const m = String((item && item.source) || "").match(/^docs\/(?:stories|epics)\/(.+?)-(?:epic-\d+-stories|standalone-stories|epics)\.md/);
+        return m ? m[1] : null;
+      };
+      function finishRun(r, nowMs) {
+        const active = r.stages.filter((s) => s.state !== "skipped" && !s.final);
+        r.nowStage = r.stages.find((s) => s.state === "now" && !s.final) || null;
+        r.remaining = r.finished ? 0 : active.reduce((n, s) =>
+          n + (s.state === "done" ? 0 : s.state === "now" ? Math.max(0, s.eta - s.took) : s.eta), 0);
+        r.waiting = r.stages.filter((s) => s.human && (s.state === "done" || s.state === "now")).reduce((n, s) => n + (s.took || 0), 0);
+        r.over = r.nowStage ? Math.max(0, r.nowStage.took - r.nowStage.eta) : 0;
+        r.etaTotal = active.reduce((n, s) => n + s.eta, 0);
+        r.costUsd = Math.round(r.storyRows.reduce((n, x) => n + x.costUsd, 0) * 100) / 100;
+        r.turns = r.storyRows.reduce((n, x) => n + x.turns, 0);
+        r.sentBack = r.storyRows.reduce((n, x) => n + x.sentBack, 0);
+        r.refusals = r.storyRows.reduce((n, x) => n + x.refusals, 0);
+        return r;
+      }
+
+      // Discovery, once per feature: from the brief to its stories on the board.
+      function computeDiscovery(data, nowMs, run) {
+        const start = toMs(run.started);
+        const files = Object.entries(timing.files || {}).map(([p, at]) => [p, toMs(at)]).filter(([, t]) => ok(t) && t >= start - 1000);
+        const slugOfIdea = (p) => p.slice("docs/ideas/".length, -"-idea.md".length);
+        const ideas = files.filter(([p]) => /^docs\/ideas\/.+-idea\.md$/.test(p) && (!run.slug || slugOfIdea(p) === run.slug)).sort((a, b) => a[1] - b[1]);
+        const slug = run.slug || (ideas.length ? slugOfIdea(ideas[0][0]) : null);
+        const m = {};
+        if (slug && ideas.length) {
+          const times = (test) => files.filter(([p]) => test(p)).map(([, t]) => t);
+          m.idea = ideas[0][1];
+          const prd = times((p) => p === "docs/prds/" + slug + "-prd.md");
+          const ep = times((p) => p === "docs/epics/" + slug + "-epics.md");
+          const st = times((p) => p.startsWith("docs/stories/" + slug + "-epic-") && p.endsWith("-stories.md"));
+          if (prd.length) m.prd = Math.min(...prd);
+          if (ep.length) m.epics = Math.min(...ep);
+          if (st.length) m.stories = Math.max(...st);
+        }
+        const items = data.items || [];
+        const epics = slug ? items.filter((i) => i.type === "Epic" && String(i.source || "").startsWith("docs/epics/" + slug + "-epics.md")) : [];
+        const stories = items.filter((i) => i.type !== "Epic" && epics.some((e) => e.key === i.parent))
+          .sort((a, b) => Number(a.key.split("-").pop()) - Number(b.key.split("-").pop()));
+        // Putting the stories on the board is part of the Stories step.
+        if (ok(m.stories)) {
+          const seen = stories.map((x) => toMs((historyOf(x.key)[0] || {}).at)).filter((t) => ok(t) && t >= start);
+          if (seen.length) m.stories = Math.max(m.stories, ...seen);
+        }
+        // The Design step ends when every story has its screens (the last one's design saved).
+        if (ok(m.stories) && stories.length && stories.every((x) => x.design)) {
+          const saved = stories.map((x) => toMs(((timing.items || {})[x.key] || {}).design)).filter(ok);
+          m.design = saved.length ? Math.max(m.stories, ...saved) : m.stories;
+        }
+        let prev = start;
+        const stages = DISCOVERY_STAGES.map((id) => {
+          const out = { ...stageDef(id), eta: etaOf(id, "discovery"), state: "pending", took: null };
+          if (ok(m[id])) {
+            out.state = "done";
+            out.took = Math.max(0, m[id] - prev);
+            out.start = prev;
+            prev = m[id];
+          }
+          out.from = prev;
+          return out;
+        });
+        const finished = ok(m.design) && stories.length > 0;
+        const exited = run.exit && !finished;
+        const firstOpen = stages.find((s) => s.state === "pending");
+        if (firstOpen && !exited) {
+          firstOpen.state = "now";
+          firstOpen.took = Math.max(0, nowMs - prev);
+        }
+        const end = finished ? m.design : nowMs;
+        const r = {
+          kind: "discovery", run, start, slug, focus: null, epic: epics[0] || null, stories, stages,
+          finished, accepted: finished, reached: finished ? m.design : NaN, elapsed: end - start, storyRows: [], factory: null,
+          // Discovery the board started, that ended before its stories: stopped, with where to look.
+          stop: exited ? { at: run.exit.at, reason: "Discovery ended before every story was written and designed" +
+            (run.exit.code ? " (exit " + run.exit.code + ")" : "") + ".", log: run.log || null, station: firstOpen ? firstOpen.id : "stories" } : null,
+        };
+        return finishRun(r, nowMs);
+      }
+
+      // Delivery, once per story: its design, your approval, the build, your acceptance. It comes from
+      // the story's own history since it last left New, so a story can't join the wrong run.
+      function computeDelivery(data, nowMs, item) {
+        const h = historyOf(item.key);
+        if (!h.length) return null;
+        const cur = columnOf(item);
+        const stoppedMark = item.factory && item.factory.state === "stopped" ? item.factory : null;
+        let lastNew = -1;
+        h.forEach((e, i) => { if (e.status === "New") lastNew = i; });
+        let entries;
+        if (cur === "New") {
+          if (!stoppedMark || lastNew < 1) return null; // in New and not stopped: no delivery going on
+          let prevNew = -1;
+          for (let i = lastNew - 1; i >= 0; i--) if (h[i].status === "New") { prevNew = i; break; }
+          entries = h.slice(prevNew + 1, lastNew + 1);
+        } else entries = h.slice(lastNew + 1);
+        // Waiting for your approval: that's the discovery line's to show, not a line of its own yet.
+        if (cur === APPROVAL && !stoppedMark) return null;
+        // A story the board only ever saw in the file (seeded, or Done before the board ran) wasn't delivered here.
+        if (!entries.length || entries.every((e) => e.by === "seen" || e.by === "file")) return null;
+        // A backlog that arrived already approved (engineering's, in Ready for Dev): its line starts at the
+        // first real move, not when the board first saw the file.
+        while (entries.length > 1 && (entries[0].by === "seen" || entries[0].by === "file")) entries = entries.slice(1);
+        const rec = (timing.items || {})[item.key] || {};
+        const cycleStart = toMs(entries[0].at);
+        const designStart = toMs(rec.designStart);
+        const fromDesign = entries[0].status === APPROVAL;
+        const start = fromDesign && ok(designStart) && designStart <= cycleStart && cycleStart - designStart < 3 * 3600 * 1000 ? designStart : cycleStart;
+        const endOf = (i) => (i + 1 < entries.length ? toMs(entries[i + 1].at) : cur === "New" ? toMs(entries[i].at) : nowMs);
+        const inStatus = {};
+        const entered = new Set();
+        entries.forEach((e, i) => {
+          entered.add(e.status);
+          inStatus[e.status] = (inStatus[e.status] || 0) + Math.max(0, endOf(i) - toMs(e.at));
+        });
+        const maxOrder = Math.max(...entries.map((e) => ORDER[e.status] ?? 0), ORDER[cur] ?? 0);
+        const stages = DELIVERY_STAGES.map((id) => {
+          const out = { ...stageDef(id), eta: etaOf(id, "delivery"), state: "pending", took: null };
+          if (id === "design") {
+            if (fromDesign) {
+              out.state = "done";
+              out.took = start < cycleStart ? cycleStart - start : 0;
+              out.start = start;
+            } else out.state = "skipped";
+            out.from = cycleStart;
+            return out;
+          }
+          const st = out.status;
+          if (cur === st && cur !== "New") {
+            out.state = "now";
+            out.took = inStatus[st] || 0;
+          } else if (entered.has(st) || (st === "In Acceptance" && cur === "Done")) {
+            out.state = "done";
+            out.took = inStatus[st] || 0;
+          } else if (maxOrder > ORDER[st]) out.state = "skipped";
+          return out;
+        });
+        const doneAt = cur === "Done" ? toMs((entries.filter((e) => e.status === "Done").pop() || {}).at) : NaN;
+        const reached = reachedAt(item.key);
+        const finished = cur === "In Acceptance" || cur === "Done";
+        const accepted = cur === "Done";
+        const built = Math.min(...["Ready for Dev", "In Progress"].map((st) => toMs((entries.find((e) => e.status === st) || {}).at)).filter(ok));
+        const row = storyNumbers(item, start - 1000, nowMs);
+        const epic = (data.items || []).find((i) => i.key === item.parent) || null;
+        const r = {
+          kind: "delivery", start, slug: sourceSlug(item) || sourceSlug(epic), focus: item, epic, stories: [item], stages,
+          finished, accepted, reached, elapsed: (accepted && ok(doneAt) ? doneAt : nowMs) - start,
+          storyRows: row ? [row] : [], factory: finished && ok(built) && ok(reached) ? reached - built : null,
+          stop: stoppedMark ? { at: stoppedMark.at, reason: stoppedMark.reason, log: stoppedMark.log, station: "progress" } : null,
+          run: { id: "story:" + item.key + ":" + start, name: item.key + " · " + (item.title || ""), started: new Date(start).toISOString(),
+            saved: (rec.saved || {})[String(start)] || null, kind: "delivery", key: item.key },
+        };
+        return finishRun(r, nowMs);
+      }
+
+      // Every run worth computing: the discovery runs, and a delivery line for every story in delivery.
+      function allRuns(nowMs) {
+        if (!(serverOnline && timing)) return [];
+        // No board data yet (a fresh folder, discovery just started): its run line still shows.
+        const data = currentData || { items: [] };
+        const out = runsOf().filter((run) => (run.kind || "discovery") === "discovery").map((run) => computeDiscovery(data, nowMs, run));
+        (data.items || []).filter((i) => i.type !== "Epic").forEach((i) => {
+          const r = computeDelivery(data, nowMs, i);
+          if (r) out.push(r);
+        });
+        return out;
+      }
+
+      // What a saved run keeps: seconds per step, and per story.
+      function summarize(r) {
+        const stages = {};
+        r.stages.forEach((s) => { if (s.state === "done") stages[s.id] = Math.round(s.took / 1000); });
+        return {
+          kind: r.kind || "discovery",
+          key: r.focus ? r.focus.key : null,
+          started: r.run.started,
+          slug: r.slug,
+          epic: r.epic ? r.epic.key + " · " + (r.epic.title || "") : null,
+          stages,
+          total: r.finished ? Math.round(r.elapsed / 1000) : null,
+          factory: r.factory !== null ? Math.round(r.factory / 1000) : null,
+          costUsd: r.costUsd,
+          turns: r.turns,
+          sentBack: r.sentBack,
+          refusals: r.refusals,
+          waiting: Math.round(r.waiting / 1000),
+          stories: r.storyRows,
+        };
+      }
+
+      // ---------------------------------------------------------------- the run bar (header)
+      function renderRunbar(controls) {
+        const bar = el("div", "runbar");
+        bar.id = "runbar";
+        const pill = el("span", "run-pill");
+        pill.id = "runName";
+        const info = el("span");
+        info.id = "runInfo";
+        bar.appendChild(pill);
+        bar.appendChild(info);
+        const fac = el("span", "factory-pill");
+        fac.id = "factoryInfo";
+        fac.hidden = true;
+        bar.appendChild(fac);
+        const need = el("button", "need-you");
+        need.type = "button";
+        need.id = "needYou";
+        need.hidden = true;
+        bar.appendChild(need);
+        bar.appendChild(el("span", "spacer"));
+        const tabs = el("span", "tabs");
+        tabs.setAttribute("role", "group");
+        tabs.setAttribute("aria-label", "View");
+        ["board", "metrics"].forEach((v) => {
+          const b = el("button", null, v === "board" ? "Board" : "Metrics");
+          b.type = "button";
+          b.dataset.view = v;
+          b.setAttribute("aria-pressed", String(view === v));
+          b.addEventListener("click", () => {
+            view = v;
+            store("board.view", v);
+            tabs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.view === view)));
+            if (currentData) render(currentData);
+          });
+          tabs.appendChild(b);
+        });
+        bar.appendChild(tabs);
+        controls.appendChild(bar);
+        const stale = el("div", "notice stale-server");
+        stale.id = "staleServer";
+        stale.setAttribute("role", "alert");
+        stale.hidden = true;
+        controls.appendChild(stale);
+      }
+
+      function updateRunbar(rs) {
+        const pill = document.getElementById("runName");
+        const info = document.getElementById("runInfo");
+        const stale = document.getElementById("staleServer");
+        if (stale) {
+          stale.hidden = !serverStale;
+          stale.textContent = serverStale || "";
+        }
+        const fac = document.getElementById("factoryInfo");
+        if (fac) {
+          fac.hidden = !factory || factory.discoveryOnly;
+          if (factory && !factory.discoveryOnly) {
+            // Up to factory.slots builds at once, one per epic; the second in a worktree of its own.
+            const runs = factory.runs || (factory.running ? [factory.running] : []);
+            const quietOne = runs.find((r) => r.quietMs > 5 * 60000);
+            const quiet = quietOne ? " · " + quietOne.key + " quiet " + Math.round(quietOne.quietMs / 60000) + " min" : "";
+            const one = (r) => r.key + (r.preparing ? " (setting up its worktree)" : r.dir ? " in " + r.dir.replace(/^\.\.\//, "") + " :" + r.appPort : "") +
+              " · " + Math.max(0, Math.round((Date.now() - toMs(r.started)) / 60000)) + " min";
+            let t = runs.length ? "Factory building " + runs.map(one).join(" | ") + quiet
+              : factory.off ? "Factory off: " + factory.off
+              : "Factory on: approve a story (drag it to Ready for Dev) and it's built" + ((factory.slots || 1) > 1 ? " (" + factory.slots + " at once, one per epic)" : "");
+            const r = runs[0];
+            const elsewhere = (factory.watchers || []).filter((e) => e !== "*");
+            if (elsewhere.length) t += " · " + elsewhere.join(", ") + " built in another checkout";
+            fac.textContent = t;
+            fac.dataset.state = r ? (quiet ? "quiet" : "busy") : factory.off ? "off" : "on";
+          }
+        }
+        if (!pill || !info) return;
+        info.replaceChildren();
+        pill.hidden = !rs.length;
+        if (!rs.length) return;
+        if (rs.length > 1) {
+          // Several runs at once: one line each, the details are in the pipelines.
+          pill.textContent = rs.length + " runs";
+          rs.forEach((r, i) => {
+            if (i) info.appendChild(document.createTextNode(" · "));
+            info.appendChild(document.createTextNode(r.run.name + ": "));
+            info.appendChild(el("b", null, r.finished ? "done in " + mins(r.elapsed)
+              : "~" + mins(r.remaining) + " to go"));
+          });
+          return;
+        }
+        const r = rs[0];
+        pill.textContent = "Run: " + r.run.name;
+        const add = (label, value) => {
+          if (info.childNodes.length) info.appendChild(document.createTextNode(" · "));
+          info.appendChild(document.createTextNode(label + " "));
+          info.appendChild(el("b", null, value));
+        };
+        add("started", clock(r.start));
+        if (r.finished) add("done in", mins(r.elapsed));
+        if (r.waiting >= MIN) add("waited for people", mins(r.waiting));
+        if (r.run.saved) info.appendChild(document.createTextNode(" · saved ✓"));
+        else {
+          add("elapsed", mins(r.elapsed));
+          add("ETA In Acceptance", "~" + clock(Date.now() + r.remaining));
+        }
+      }
+
+      // ---------------------------------------------------------------- the run pipeline
+      function step(group, name, cls, text, fill, over) {
+        const box = el("div", "st " + cls);
+        box.appendChild(el("div", "grp", group));
+        box.appendChild(el("div", "n", name));
+        const t = el("div", "t" + (over ? " over" : ""), text);
+        t.title = text;
+        box.appendChild(t);
+        const bar = el("div", "bar");
+        const i = el("i");
+        i.style.width = Math.max(0, Math.min(100, fill)) + "%";
+        bar.appendChild(i);
+        box.appendChild(bar);
+        return box;
+      }
+
+      // Runs whose pipeline someone folded away: remembered in this browser across reloads.
+      const foldedRuns = (() => {
+        try {
+          return new Set(JSON.parse(localStorage.getItem("board.foldedRuns") || "[]"));
+        } catch {
+          return new Set();
+        }
+      })();
+
+      let runsShown = 1;
+      function renderPipelines(rs) {
+        runsShown = rs.length;
+        const box = document.getElementById("pipelines");
+        if (!box) return;
+        box.hidden = !rs.length;
+        box.replaceChildren(...rs.map((r) => {
+          // A <details>: click the title to fold a run away; the title still shows its time and ETA.
+          const pipe = el("details", "pipe");
+          pipe.dataset.run = r.run.id;
+          pipe.open = !foldedRuns.has(r.run.id);
+          pipe.addEventListener("toggle", () => {
+            if (pipe.open) foldedRuns.delete(r.run.id);
+            else foldedRuns.add(r.run.id);
+            try {
+              localStorage.setItem("board.foldedRuns", JSON.stringify([...foldedRuns].slice(-50)));
+            } catch {}
+          });
+          renderPipeline(r, pipe, rs.length > 1);
+          return pipe;
+        }));
+        // Now that the redrawn pipelines are on the page, put each log back where its reader left it.
+        box.querySelectorAll(".ldr").forEach(restoreScroll);
+      }
+
+      function renderPipeline(r, pipe, named) {
+        const h = el("h3", null, r.kind === "delivery"
+          ? "Story " + r.focus.key + " · " + (r.focus.title || "") + (r.epic ? " · " + r.epic.key : "") + whereBuilt(r.focus.key)
+          : "Discovery · " + (r.slug || r.run.name) + (r.epic ? " · " + r.epic.key + " " + (r.epic.title || "") : ""));
+        const best = savedRunsList.filter((x) => ((x.summary || {}).kind || "delivery") === (r.kind || "discovery"))
+          .map((x) => x.summary && x.summary.total).filter((v) => ok(v) && v > 0);
+        const sub = r.finished
+          ? (r.kind === "delivery" ? "design → acceptance · " : "brief → designs · ") + (r.accepted ? "done in " : "built in ") + mins(r.elapsed) + " · ETA was " + mins(r.etaTotal)
+          : (r.kind === "delivery" ? "design → acceptance · " : "brief → designs · ") + mins(r.elapsed) + " so far · ETA ~" + mins(r.elapsed + r.remaining) +
+            (best.length ? " (best saved run: " + mins(Math.min(...best) * 1000) + ")" : "");
+        h.appendChild(el("em", null, sub));
+        const head = el("summary");
+        head.appendChild(h);
+        pipe.appendChild(head);
+        // Folded, the title row shows where the run is: one coloured segment per step.
+        const mini = el("span", "lmini");
+        stationsOf(r).forEach((x) => mini.appendChild(el("i", x.state === "done" ? (x.human ? "h" : "d") : x.state === "now" ? "n" : "")));
+        head.appendChild(mini);
+        const overall = el("div", "overall");
+        overall.appendChild(el("span", null, "Overall"));
+        const track = el("div", "track");
+        const acceptWait = r.stages.find((s) => s.final);
+        const whole = (r.elapsed + r.remaining + (acceptWait && acceptWait.took ? acceptWait.took : 0)) || 1;
+        r.stages.forEach((s) => {
+          if (!(s.state === "done" || s.state === "now") || !s.took) return;
+          const i = el("i");
+          i.style.width = (s.took / whole) * 100 + "%";
+          i.style.background = s.human ? HUMAN_COLOR : r.finished ? "var(--success)" : GROUP_COLOR[s.group];
+          i.title = s.label + ": " + mins(s.took);
+          track.appendChild(i);
+        });
+        overall.appendChild(track);
+        const right = el("span");
+        if (r.finished) {
+          // Built is not done: the green check waits for the PO's acceptance.
+          right.appendChild(el("b", null, (r.accepted ? "Done in " : "Built in ") + mins(r.elapsed)));
+          const diff = r.elapsed - r.etaTotal;
+          right.appendChild(document.createTextNode(" · " + mins(Math.abs(diff)) + (diff <= 0 ? " under" : " over") + " ETA"));
+          const acc = r.stages.find((x) => x.final);
+          if (r.accepted) right.appendChild(el("span", "done-check", "✓"));
+          else right.appendChild(el("span", "await", " · waiting for your acceptance" + (acc && acc.took ? " (" + mins(acc.took) + ")" : "")));
+          if (r.waiting >= MIN) right.appendChild(document.createTextNode(" · waited for people " + mins(r.waiting)));
+        } else {
+          right.appendChild(el("b", null, "~" + mins(r.remaining) + " remaining"));
+          const human = r.stages.find((s) => s.human && s.state === "now");
+          right.appendChild(document.createTextNode(" · " + Math.round((r.elapsed / whole) * 100) + "% of ETA · " +
+            (human ? "waiting for you (" + human.label.toLowerCase() + ")" : r.over ? "running " + mins(r.over) + " over" : "on track")));
+          const spin = el("span", "spin");
+          spin.setAttribute("aria-hidden", "true");
+          // Redrawn every few seconds: start the turn where the last one was, so it spins smoothly.
+          spin.style.animationDelay = -(Date.now() % 1000) + "ms";
+          right.appendChild(spin);
+        }
+        overall.appendChild(right);
+        renderLine(r, pipe);
+        pipe.insertBefore(overall, pipe.querySelector(".ldr"));
+        if (pipe.querySelector(".lstate.waiting")) {
+          const sp = overall.querySelector(".spin");
+          if (sp) sp.replaceWith(el("i", "pz pause-ic"));
+          const txt = [...overall.querySelectorAll("span")].pop();
+          if (txt) txt.classList.add("await");
+        }
+      }
+
+      // ---------------------------------------------------------------- the assembly line (a run's pipeline)
+      // Each step is a station on one line, brief → acceptance; the work rides the belt as a document
+      // stack (discovery) then a story box (after the PO's check). Click a station for its log, past or live.
+      const ICON = { brief: "📥", idea: "💡", prd: "📋", epics: "🧩", stories: "📝", design: "🎨", progress: "🛠️", review: "🔍", qa: "🎬" };
+      const DOES = { idea: "problem, users,<br>the bet", prd: "requirements<br>R1, R2…", epics: "split into<br>epics", stories: "stories and<br>criteria",
+        design: "screens in<br>the app's look", progress: "tests first,<br>then code", review: "fresh eyes<br>vs the design", qa: "a video per<br>criterion" };
+      const DOC_DIR = { idea: "docs/ideas/", prd: "docs/prds/", epics: "docs/epics/", stories: "docs/stories/", design: "docs/designs/" };
+      const SESSION_STAGES = ["idea", "prd", "epics", "stories", "design"];
+      const FACTORY_STAGES = ["progress", "review", "qa"];
+      const lineState = (() => { try { return JSON.parse(localStorage.getItem("board.line") || "{}"); } catch { return {}; } })();
+      const saveLine = () => { try { localStorage.setItem("board.line", JSON.stringify(lineState)); } catch {} };
+      const stateOf = (runId) => (lineState[runId] ??= { sel: null, closed: false });
+      const drawers = new Map(); // run id → the drawer element, kept across redraws (its log, its scroll)
+      const logs = new Map(); // run id + stage → the last step log fetched
+      const itemPos = new Map(); // run id → where the box was, so a handoff slides
+      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const mmss = (v) => { const sec = Math.max(0, Math.round(v / 1000)); return Math.floor(sec / 60) + ":" + pad2(sec % 60); };
+      const hms = (t) => { const d = new Date(t); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds()); };
+
+      function stationsOf(r) {
+        if (r.kind === "delivery") return r.stages;
+        return [{ id: "brief", label: "Brief", group: "Run", state: "done", took: 0, start: r.start, end: r.start }, ...r.stages];
+      }
+      function docFile(r, id) {
+        const dir = DOC_DIR[id];
+        if (!dir || !timing || !timing.files) return null;
+        const files = Object.keys(timing.files).filter((f) => f.startsWith(dir) && f.endsWith(".md"));
+        const mine = files.filter((f) => r.slug && f.includes(r.slug));
+        const pick = (mine.length ? mine : files).sort((a, b) => toMs(timing.files[a]) - toMs(timing.files[b]));
+        if (id === "design" && r.epic) return files.find((f) => f === "docs/designs/" + r.epic.key + "/design.md") || null;
+        return id === "design" ? pick.find((f) => /design\.md$/.test(f)) || pick[0] || null : pick[0] || null;
+      }
+      // A station's time window: discovery steps from their start to their end; factory steps from the
+      // story's first entry into that status to its last exit (or now).
+      function windowOf(r, s, nowMs) {
+        if (s.id === "brief") return [r.start, r.start];
+        if (s.status) {
+          if (!r.focus) return null;
+          let from = NaN, to = NaN, inside = false;
+          historyOf(r.focus.key).forEach((e) => {
+            const t = toMs(e.at);
+            if (t < r.start - 60000) return;
+            if (e.status === s.status) { if (!ok(from)) from = t; inside = true; }
+            else if (inside) { to = t; inside = false; }
+          });
+          if (!ok(from)) return null;
+          return [from, inside ? nowMs : to];
+        }
+        if (s.state === "done") return [s.start, s.start + s.took];
+        if (s.state === "now") return [s.from, nowMs];
+        return null;
+      }
+      function screenOf(r, s, live) {
+        if (s.id === "brief") return escapeHtml(r.run.brief ? r.run.brief.replace(/^briefs\//, "") : r.slug || r.run.name) + "<br>started " + clock(r.start);
+        if (s.id === "approve") return "👤<br>" + (s.state === "done" ? "approved" : s.state === "now" ? "waiting for you<br>" + mins(s.took) : s.state === "skipped" ? "not in this run" : "you");
+        if (s.id === "accept") return "👤<br>" + (r.accepted ? "✓ accepted" : s.state === "now" ? "waiting for you" : "you, with<br>the videos");
+        if (s.id === "ready") return "";
+        if (s.state === "now") return live && live.last ? '<span class="lv">' + escapeHtml(live.last.text).slice(0, 70) + "</span>" : '<span class="lv">working…</span>';
+        if (s.state === "done") {
+          const f = docFile(r, s.id);
+          return "✓ " + (f ? escapeHtml(f.split("/").pop().replace(/\.md$/, "")) : "done") + "<br>" + mins(s.took);
+        }
+        if (s.state === "skipped") return "not in<br>this run";
+        return (DOES[s.id] || "") + "<br>ETA ~" + mins(s.eta);
+      }
+      function labelText(r, s) {
+        if (s.id === "brief") return ["started " + clock(r.start), false];
+        if (s.human) {
+          return [s.state === "now" ? "waiting · " + mins(s.took)
+            : s.state === "done" ? (s.final ? "accepted · " : "waited ") + mins(s.took)
+            : s.state === "skipped" ? "not in this run" : "you", false];
+        }
+        if (s.state === "skipped") return ["not in this run", false];
+        if (r.kind === "delivery" && s.id === "design" && s.state === "done" && !s.took) return ["in discovery", false];
+        if (s.state === "done") return [mins(s.took) + " · ETA " + mins(s.eta).replace(" min", ""), s.took > s.eta * 1.25];
+        if (s.state === "now") {
+          const over = s.took > s.eta;
+          return [over ? mins(s.took) + " · " + mins(s.took - s.eta) + " over" : mins(s.took).replace(" min", "") + " of ~" + mins(s.eta), over];
+        }
+        return ["ETA ~" + mins(s.eta), false];
+      }
+      function barOf(s) {
+        if (s.id === "brief" || s.state === "done") return 100;
+        if (s.state === "now") return Math.min(100, (s.took / (s.eta || 1)) * 100);
+        return 0;
+      }
+      function renderLine(r, pipe) {
+        const nowMs = Date.now();
+        // With two runs on screen, a run's log starts folded (one line), so both lines fit.
+        if (!(r.run.id in lineState)) stateOf(r.run.id).closed = (runsShown > 1);
+        const st = stateOf(r.run.id);
+        const all = stationsOf(r);
+        const nowStation = all.find((s) => s.state === "now") || null;
+        const stopped = r.stop || null;
+        const selId = st.sel || (stopped ? stopped.station : nowStation ? nowStation.id : r.finished ? all[all.length - 1].id : all[0].id);
+        const live = nowStation ? logs.get(r.run.id + ":" + nowStation.id) : null;
+        // How long the running step has said nothing: its last event, or the factory's log.
+        let quietMs = 0;
+        if (nowStation && !nowStation.human && nowStation.id !== "ready") {
+          const lastAt = live && live.last ? live.last.at : NaN;
+          const fRun = factory && r.focus && (factory.runs || (factory.running ? [factory.running] : [])).find((x) => x.key === r.focus.key);
+          const fr = fRun ? fRun.quietMs : NaN;
+          quietMs = ok(fr) ? fr : ok(lastAt) ? nowMs - lastAt : 0;
+        }
+        const QUIET = 5 * MIN;
+        // The run's state, from what its stations say: only a working machine moves the belt.
+        const humanNow = nowStation && (nowStation.human || nowStation.id === "ready");
+        const runState = r.accepted ? "done" : stopped ? "failed" : nowStation && !humanNow ? "running" : "waiting";
+        const doneAt = r.accepted && r.focus ? historyOf(r.focus.key).filter((e) => e.status === "Done").map((e) => toMs(e.at)).pop() : NaN;
+        const waitText = nowStation && nowStation.id === "ready"
+          ? (!factory || factory.discoveryOnly ? "Ready for Dev · approved: engineering takes it from here" : factory.off ? "Ready for Dev · the factory is off" : "Ready for Dev · waiting for the factory")
+          : nowStation && nowStation.human ? (nowStation.id === "approve" ? "Your approval · drag " + r.focus.key + " to Ready for Dev" : "Acceptance · accept or send back") + " · " + mins(nowStation.took)
+          : "nothing running";
+        const badge = el("span", "lstate " + runState,
+          runState === "done" ? (r.kind === "discovery" ? "✓ Done · " + r.stories.length + " stories designed" +
+            (r.stories.filter((x) => columnOf(x) === APPROVAL).length ? " · " + r.stories.filter((x) => columnOf(x) === APPROVAL).length + " waiting for your approval" : "")
+            : "✓ Done" + (ok(doneAt) ? " · accepted " + clock(doneAt) : ""))
+          : runState === "failed" ? "⛔ Stopped · " + (r.focus ? r.focus.key : r.slug || "")
+          : runState === "running" ? "● Running · " + nowStation.label
+          : "On hold · " + waitText);
+        if (runState === "waiting") badge.prepend(el("i", "pz"));
+        const title = pipe.querySelector("summary h3");
+        if (title) title.insertBefore(badge, title.querySelector("em"));
+        const line = el("div", "line run-" + runState + " kind-" + (r.kind || "discovery"));
+        line.style.setProperty("--n", all.length);
+        line.style.setProperty("--sync1", -(nowMs % 1000) + "ms");
+        line.style.setProperty("--sync2", -(nowMs % 1200) + "ms");
+        // Group brackets above the machines.
+        const groups = el("div", "lgrid lgroups");
+        let i = 0;
+        while (i < all.length) {
+          const g = all[i].group;
+          let n = 1;
+          while (i + n < all.length && all[i + n].group === g && !all[i + n].human === !all[i].human) n++;
+          const b = el("div", "lgrp" + (all[i].human ? " human" : ""), g === "PO" ? "PO · a person" : g);
+          b.style.gridColumn = "span " + n;
+          groups.appendChild(b);
+          i += n;
+        }
+        line.appendChild(groups);
+        const floor = el("div", "lfloor");
+        floor.appendChild(el("div", "lbelt"));
+        const mrow = el("div", "lgrid lmrow");
+        const labs = el("div", "lgrid llabs");
+        all.forEach((s) => {
+          const isStop = stopped && s.id === stopped.station && s.state !== "now";
+          const isQuiet = s === nowStation && quietMs > QUIET;
+          const cls = "ls " + (s.state || "") + (s.human ? " human" : "") + (s.id === "ready" ? " hop" : "") + (s.id === selId ? " sel" : "") +
+            (isStop ? " stopped" : "") + (isQuiet ? " quiet" : "");
+          const m = el("div", cls);
+          m.dataset.stage = s.id;
+          const scr = isStop ? '<span class="stp">⛔ stopped<br>' + escapeHtml(stopped.reason || "").slice(0, 60) + "</span>"
+            : isQuiet ? '<span class="qt">⚠ quiet ' + mins(quietMs) + "</span><br>" + screenOf(r, s, live) : screenOf(r, s, live);
+          m.innerHTML = '<div class="lm" role="button" tabindex="0" aria-label="' + escapeHtml(s.label) + ': open its log"><span class="lamp"></span><div class="scr">' +
+            scr + '</div><div class="lic">' + (ICON[s.id] || "") + '</div><div class="larm"></div></div>';
+          if (s.id === "ready" && r.epic) {
+            const waiting = (currentData && currentData.items ? currentData.items : []).filter((x) => x.parent === r.epic.key && columnOf(x) === READY);
+            waiting.slice(0, 3).forEach((x, k) => {
+              const wb = el("div", "lwait", x.key);
+              wb.style.top = 18 + k * 20 + "px";
+              m.querySelector(".lm").appendChild(wb);
+            });
+          }
+          mrow.appendChild(m);
+          let [t, over] = labelText(r, s);
+          if (isStop) { t = "stopped " + clock(Date.parse(stopped.at)); over = true; }
+          if (isQuiet) { t += " · quiet " + mins(quietMs); over = true; }
+          const l = el("div", cls + " llab");
+          l.dataset.stage = s.id;
+          l.innerHTML = '<div class="n">' + escapeHtml(s.label) + '</div><div class="t' + (over ? " over" : "") + '">' + escapeHtml(t) +
+            '</div><div class="bar"><i style="width:' + barOf(s) + '%"></i></div>';
+          labs.appendChild(l);
+        });
+        floor.appendChild(mrow);
+        if (runState === "waiting") {
+          const hold = el("div", "lhold");
+          hold.appendChild(el("i"));
+          hold.appendChild(document.createTextNode("On hold · waiting for you: " + (nowStation ? nowStation.label : "approve a story")));
+          floor.appendChild(hold);
+        }
+        // The work on the belt: a feature's documents in discovery, a story's box in delivery.
+        const lastDone = all.reduce((k, s, i) => (s.state === "done" ? i : k), 0);
+        const at = r.accepted ? all.length - 1 : stopped ? Math.max(0, all.findIndex((s) => s.id === stopped.station))
+          : nowStation ? all.indexOf(nowStation) : r.finished ? all.length - 1 : lastDone;
+        const kind = r.kind === "delivery" ? "box" : "doc";
+        const item = el("div", "litem " + kind + (runState === "done" ? " done" : runState === "failed" ? " failed" : ""));
+        item.innerHTML = kind === "doc" ? "<i></i><i></i><i></i>" : escapeHtml(r.focus ? r.focus.key : "");
+        const left = (k) => "calc(" + ((k + 0.5) / all.length) * 100 + "% - " + (kind === "doc" ? 13 : 21) + "px)";
+        const prevAt = itemPos.get(r.run.id);
+        item.style.left = left(ok(prevAt) ? prevAt : at);
+        if (ok(prevAt) && prevAt !== at) requestAnimationFrame(() => requestAnimationFrame(() => (item.style.left = left(at))));
+        itemPos.set(r.run.id, at);
+        floor.appendChild(item);
+        line.appendChild(floor);
+        line.appendChild(labs);
+        line.addEventListener("click", (e) => {
+          const hit = e.target.closest("[data-stage]");
+          if (!hit) return;
+          const id = hit.dataset.stage;
+          st.sel = nowStation && id === nowStation.id ? null : id; // the running step: follow it
+          st.closed = false;
+          saveLine();
+          updateTiming();
+        });
+        line.addEventListener("keydown", (e) => {
+          if ((e.key === "Enter" || e.key === " ") && e.target.closest(".lm")) { e.preventDefault(); e.target.click(); }
+        });
+        const wrap = el("div", "lwrap");
+        wrap.appendChild(line);
+        pipe.appendChild(wrap);
+        if (stopped && r.kind === "discovery") {
+          const a = el("div", "lalert");
+          a.innerHTML = "<b>⛔ Discovery for " + escapeHtml(r.slug || "") + " stopped at " + clock(Date.parse(stopped.at)) + ".</b> " +
+            escapeHtml(stopped.reason || "") + (stopped.log ? ' <span class="lp">Log: ' + escapeHtml(stopped.log) + "</span>" : "") +
+            "<br>Click the stopped station for what it did. Fix the brief if needed, then press Start discovery again.";
+          pipe.appendChild(a);
+        } else if (stopped) {
+          const a = el("div", "lalert");
+          a.innerHTML = "<b>⛔ The factory stopped on " + escapeHtml(r.focus.key) + " at " + clock(Date.parse(stopped.at)) + ".</b> " +
+            escapeHtml(stopped.reason || "") + (stopped.log ? ' <span class="lp">Log: ' + escapeHtml(stopped.log) + "</span>" : "") +
+            "<br>It's back in " + escapeHtml(columnOf(r.focus)) + " with the full message as a comment. Fix what it says, then, as PO, drag " + escapeHtml(r.focus.key) + " to Ready for Dev to run it again.";
+          pipe.appendChild(a);
+        } else if (quietMs > QUIET && nowStation) {
+          const a = el("div", "lalert quiet");
+          a.innerHTML = "<b>⚠ " + escapeHtml(nowStation.label) + " has been quiet for " + mins(quietMs) + ".</b> " +
+            "A long test or build can do that; if it stays quiet, open its log below" +
+            (nowStation.status ? " or the board's terminal." : " and check your Claude session.");
+          pipe.appendChild(a);
+        }
+        const dr = drawerFor(r, all.find((s) => s.id === selId) || all[0], nowMs);
+        pipe.appendChild(dr);
+      }
+
+      // One story, as the PO approves it: its criteria and its screens.
+      function storyCard(item) {
+        if (!item) return "";
+        const crit = Array.isArray(item.acceptanceCriteria) ? item.acceptanceCriteria : [];
+        const screens = item.design && Array.isArray(item.design.screens) ? item.design.screens : [];
+        return '<div class="apphead">' + escapeHtml(item.key) + " · " + crit.length + " criteria · " + screens.length + " screen" + (screens.length === 1 ? "" : "s") + "</div>" +
+          crit.map((c, k) => '<div class="app"><span class="sub2">AC' + (k + 1) + "</span>" + escapeHtml(String(c)) + "</div>").join("") +
+          screens.map((sc) => '<div class="app"><a href="/' + escapeHtml(sc.html || "") + '" target="_blank" rel="noopener">🎨 ' + escapeHtml(sc.title || "Screen") + " ›</a></div>").join("");
+      }
+
+      // The PO's check: the run's stories in the order to approve them, with what each needs first.
+      function approvalList(r) {
+        if (!r.epic || !currentData) return '<div class="dim">No stories for this run yet.</div>';
+        const items = currentData.items || [];
+        const stories = items.filter((x) => x.parent === r.epic.key && x.type !== "Epic")
+          .sort((a, b) => Number(a.key.split("-").pop()) - Number(b.key.split("-").pop()));
+        if (!stories.length) return '<div class="dim">No stories for this run yet.</div>';
+        const done = (k) => { const d = items.find((x) => x.key === k); return d && columnOf(d) === "Done"; };
+        return '<div class="apphead">Read the criteria and the screens, then approve: drag to Ready for Dev</div>' + stories.map((x) => {
+          const col = columnOf(x);
+          const deps = (Array.isArray(x.dependsOn) ? x.dependsOn : []).filter((k) => !done(k));
+          const crit = Array.isArray(x.acceptanceCriteria) ? x.acceptanceCriteria.length : 0;
+          const screens = x.design && Array.isArray(x.design.screens) ? x.design.screens.length : 0;
+          let tag;
+          if (col === APPROVAL) tag = '<span class="tag go">' + (deps.length ? "approve after " + escapeHtml(deps.join(", ")) : x.reworked ? "reworked: " + escapeHtml(x.reworked.summary) : "ready for your approval") + "</span>";
+          else if (col !== "New") tag = '<span class="tag on">' + escapeHtml(col) + "</span>";
+          else if (x.factory && x.factory.state === "stopped") tag = '<span class="tag bad">stopped: fix first</span>';
+          else if (factory && (factory.reworking || []).includes(x.key)) tag = '<span class="tag">being reworked from your comment</span>';
+          else if (deps.length) tag = '<span class="tag">after ' + escapeHtml(deps.join(", ")) + "</span>";
+          else {
+            const reworking = factory && (factory.reworking || []).includes(x.key);
+            tag = reworking ? '<span class="tag">being reworked from your comment</span>' : '<span class="tag">being designed</span>';
+          }
+          // Open a story to review it right here: its criteria and its screens.
+          return '<details class="app"><summary><b>' + escapeHtml(x.key) + "</b> " + escapeHtml(x.title || "") +
+            '<span class="sub2">' + crit + " criteria · " + (screens ? screens + " screen" + (screens > 1 ? "s" : "") : "no design yet") + "</span>" + tag +
+            '</summary><div class="appbody">' + storyCard(x) + '<a href="#' + escapeHtml(x.key) + '">Show the card ›</a></div></details>';
+        }).join("");
+      }
+
+      // ---------------------------------------------------------------- the drawer: one station's log
+      function drawerFor(r, s, nowMs) {
+        let d = drawers.get(r.run.id);
+        if (!d) {
+          d = el("div", "ldr");
+          d.innerHTML = '<div class="ldh" role="button" tabindex="0"><span class="tog"></span><b class="ttl"></b><span class="chip"></span>' +
+            '<span class="peek"></span><span class="meta"></span></div><div class="ldb"><div class="lsteps"></div><div class="llog" tabindex="0"></div><div class="lside"></div></div>';
+          // Each panel remembers where you were: at the bottom it follows new lines, scrolled up it stays.
+          d.querySelectorAll(".lsteps, .llog, .lside").forEach((p) => {
+            p.addEventListener("scroll", () => {
+              if (d._restoring) return;
+              p._top = p.scrollTop;
+              p._stick = p.scrollHeight - p.scrollTop - p.clientHeight < 24;
+            }, { passive: true });
+          });
+          const head = d.querySelector(".ldh");
+          const toggle = () => { const st = stateOf(r.run.id); st.closed = !st.closed; saveLine(); updateTiming(); };
+          head.addEventListener("click", toggle);
+          head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+          drawers.set(r.run.id, d);
+        }
+        const st = stateOf(r.run.id);
+        d.classList.toggle("closed", !!st.closed);
+        d.dataset.stage = s.id;
+        if (d._stage !== s.id) {
+          // Another station: start fresh, at the newest line if it's running, else at the top.
+          d._stage = s.id;
+          d.querySelectorAll(".lsteps, .llog, .lside").forEach((p) => {
+            p._html = null;
+            p._top = 0;
+            p._stick = s.state === "now" && p.classList.contains("llog");
+          });
+        }
+        d.querySelector(".tog").textContent = st.closed ? "▸" : "▾";
+        const keyPart = s.status && r.focus ? " · " + r.focus.key : "";
+        d.querySelector(".ttl").textContent = (ICON[s.id] ? ICON[s.id] + " " : s.human ? "👤 " : "") + s.label + keyPart;
+        const chip = d.querySelector(".chip");
+        chip.className = "chip " + (s.state === "now" ? "live" : s.state === "done" ? "past" : "");
+        const win = windowOf(r, s, nowMs);
+        const stopHere = r.stop && s.id === r.stop.station && s.state !== "now";
+        if (stopHere) chip.className = "chip stop";
+        chip.textContent = stopHere ? "stopped " + clock(Date.parse(r.stop.at)) : s.state === "now" ? "live" : s.state === "done" ? (win ? "finished " + clock(win[1]) : "done") : s.state === "skipped" ? "not in this run" : "not started";
+        const [t] = labelText(r, s);
+        const lg = logs.get(r.run.id + ":" + s.id);
+        const meta = [t];
+        if (lg && lg.count) meta.push(lg.count + " events");
+        const stats = s.status && r.storyRows ? r.storyRows.find((x) => r.focus && x.key === r.focus.key) : null;
+        if (stats && s.id === "progress") {
+          if (stats.turns) meta.push(stats.turns + " turns");
+          if (stats.costUsd) meta.push("$" + stats.costUsd.toFixed(2));
+          if (stats.refusals) meta.push(stats.refusals + " refused");
+        }
+        d.querySelector(".meta").textContent = meta.join(" · ");
+        d.querySelector(".peek").textContent = lg && lg.last ? clock(lg.last.at) + "  " + lg.last.text : t;
+        fillDrawer(d, r, s, lg, nowMs);
+        return d;
+      }
+      function fillDrawer(d, r, s, lg, nowMs) {
+        // Only touch a panel when its content changed: rewriting it on every refresh loses the scroll.
+        const panel = (sel) => {
+          const node = d.querySelector(sel);
+          return { set innerHTML(h) { if (node._html !== h) { node.innerHTML = h; node._html = h; } } };
+        };
+        const steps = panel(".lsteps"), log = panel(".llog"), side = panel(".lside");
+        // Human steps and the queue: the board's own record (moves and comments), not a session.
+        if (s.human || s.id === "ready" || s.id === "brief") {
+          steps.innerHTML = s.id === "approve" || s.id === "ready" ? storyCard(r.focus) : "";
+          const rows = [];
+          if (s.id === "brief") rows.push([r.start, "Run started: " + r.run.name]);
+          const win = windowOf(r, s, nowMs);
+          if (r.focus && win) {
+            historyOf(r.focus.key).forEach((e) => {
+              const t = toMs(e.at);
+              if (t >= win[0] - 1000 && t <= win[1] + 1000) rows.push([t, r.focus.key + " → " + e.status + (e.by ? " (" + e.by + ")" : "")]);
+            });
+            const item = (currentData && currentData.items || []).find((x) => x.key === r.focus.key);
+            ((item && item.comments) || []).forEach((c) => {
+              const t = Date.parse(c.created);
+              if (t >= win[0] - 1000 && t <= win[1] + 1000) rows.push([t, (c.author || "") + ": " + c.body]);
+            });
+          }
+          log.innerHTML = rows.length ? rows.sort((a, b) => a[0] - b[0]).map(([t, x]) => '<div><span class="n">' + hms(t) + "</span>" + escapeHtml(x) + "</div>").join("")
+            : '<div class="dim">' + (s.id === "approve" ? "Approve it by dragging it to Ready for Dev, as the PO, or send the design back to New with a reason." : s.id === "accept" ? "Accept by dragging the story to Done, or send it back to Ready for Dev with a reason." : "Nothing yet.") + "</div>";
+          const design = docFile(r, "design");
+          side.innerHTML = (s.human ? '<h4>Waiting for a person</h4><div class="dim">' + (s.state === "now" ? "Waiting " + mins(s.took) + "." : s.state === "done" ? "Took " + mins(s.took) + "." : "Not yet.") + "</div>" : "") +
+            (s.id === "approve" ? "<h4>Before you approve</h4>" +
+              "<div><span>Look at every screen of this story, and that each criterion is in one</span></div>" +
+              "<div><span>Read the decisions discovery made without asking (end of discovery, and Open questions in the design note)</span></div>" +
+              (design ? '<a href="/' + escapeHtml(design) + '" target="_blank" rel="noopener">Open the design note ›</a>' : "") : "");
+          return;
+        }
+        // Steps: the skill's own task list, and the agents it called.
+        let sh = "";
+        if (lg && lg.todos && lg.todos.length) {
+          sh += lg.todos.map((t) => '<div class="' + (t.status === "in_progress" ? "cur" : "") + '"><span class="mk ' + t.status + '"></span>' + escapeHtml(t.text) + "</div>").join("");
+        }
+        if (lg && lg.agents && lg.agents.length) {
+          sh += lg.agents.map((a) => '<div class="sub"><span>↳ agent ' + escapeHtml(a.type) + "</span><span>" + (a.end ? mmss(a.end - a.at) : "…") + "</span></div>").join("");
+        }
+        const reviewing = r.kind === "discovery" && (s.id === "design" || s.id === "stories") && s.state === "done";
+        d.classList.toggle("reviewing", reviewing);
+        steps.innerHTML = reviewing ? approvalList(r)
+          : sh || '<div class="dim">' + (lg ? "No step list for this step." : s.state === "pending" ? "Not started." : "Loading…") + "</div>";
+        // The log.
+        if (lg && lg.events) {
+          log.innerHTML = lg.events.length ? lg.events.map((e) => {
+            const tm = '<span class="n">' + hms(e.at) + "</span>";
+            const sub = e.agent ? '<span class="ag">↳ </span>' : "";
+            if (e.kind === "tool") return "<div>" + tm + sub + '<span class="tl">⏺ </span>' + escapeHtml(e.text) + "</div>";
+            if (e.kind === "text") return "<div>" + tm + sub + '<span class="cl">' + escapeHtml(e.text) + "</span></div>";
+            if (e.tests && e.tests.length) return e.tests.map((x) => "<div>" + tm + '<span class="' + (x.pass ? "g" : "x") + '">  ' + (x.pass ? "✓ " : "✗ ") + escapeHtml(x.text) + "</span></div>").join("");
+            return "<div>" + tm + sub + '<span class="x">  ✗ ' + escapeHtml(e.text) + "</span></div>";
+          }).join("") + (s.state === "now" ? '<div class="cursor">▌</div>' : "")
+            : '<div class="dim">' + (s.state === "pending" ? "This step hasn't started." : SESSION_STAGES.includes(s.id) ? "No session log for this step. The run-clock hook sends your session to the board on your next prompt." : "No factory log for this step.") + "</div>";
+        } else if (!lg) log.innerHTML = '<div class="dim">' + (s.state === "pending" ? "This step hasn't started." : "Loading…") + "</div>";
+        // The side panel: what the step produced, or the criteria.
+        if (FACTORY_STAGES.includes(s.id) && r.focus) {
+          const item = (currentData && currentData.items || []).find((x) => x.key === r.focus.key);
+          const crit = item && Array.isArray(item.acceptanceCriteria) ? item.acceptanceCriteria : [];
+          const tests = (lg && lg.tests) || {};
+          let h = "<h4>Acceptance criteria</h4>";
+          h += crit.length ? crit.map((c, k) => {
+            const t = tests[String(k + 1)];
+            return "<div><span>AC" + (k + 1) + " " + escapeHtml(String(c)).slice(0, 60) + "</span>" + (t ? '<span class="' + (t.pass ? "g" : "x") + '">' + (t.pass ? "✓" : "✗") + "</span>" : '<span class="dim">–</span>') + "</div>";
+          }).join("") : '<div class="dim">No criteria on the ticket.</div>';
+          if (lg && lg.files && lg.files.length) h += "<h4>Files changed (" + lg.files.length + ")</h4>" + lg.files.slice(0, 8).map((f) => '<div class="file">' + escapeHtml(f.replace(/^src\/frontend\/src\//, "")) + "</div>").join("");
+          side.innerHTML = h;
+        } else if (SESSION_STAGES.includes(s.id)) {
+          const o = lg && lg.outline;
+          let h = "<h4>" + (s.state === "now" ? "So far" : "What it produced") + "</h4>";
+          if (o) {
+            const rng = (a, p) => (a && a.length ? p + a[0] + (a.length > 1 ? "–" + p + a[a.length - 1] : "") : "");
+            if (o.R && o.R.length) h += "<div><span>Must Have</span><span>" + rng(o.R, "R") + "</span></div>";
+            if (o.N && o.N.length) h += "<div><span>Nice to Have</span><span>" + rng(o.N, "N") + "</span></div>";
+            if (o.NF && o.NF.length) h += "<div><span>Non-functional</span><span>" + rng(o.NF, "NF") + "</span></div>";
+            if ((s.id === "epics" || s.id === "stories") && o.keys.length) h += "<div><span>Work items</span><span>" + o.keys.length + "</span></div>";
+            h += o.headings.slice(0, 7).map((x) => '<div><span class="hd">' + escapeHtml(x) + "</span></div>").join("");
+            h += '<a href="/' + escapeHtml(o.file) + '" target="_blank" rel="noopener">Open ' + escapeHtml(o.file) + " ›</a>";
+          } else h += '<div class="dim">' + (s.state === "pending" ? "Nothing yet." : "No file yet.") + "</div>";
+          side.innerHTML = h;
+        } else side.innerHTML = "";
+      }
+
+      // Put each panel back where it was after a redraw moved the drawer (moving resets the scroll).
+      function restoreScroll(d) {
+        d._restoring = true;
+        d.querySelectorAll(".lsteps, .llog, .lside").forEach((p) => {
+          p.scrollTop = p._stick ? p.scrollHeight : p._top || 0;
+        });
+        requestAnimationFrame(() => requestAnimationFrame(() => { d._restoring = false; }));
+      }
+
+      // The logs: the step each open drawer shows, and each running step (its machine's screen).
+      let logBusy = false;
+      async function refreshLogs(rs) {
+        if (logBusy || !serverOnline) return;
+        logBusy = true;
+        try {
+          const nowMs = Date.now();
+          const jobs = [];
+          rs.forEach((r) => {
+            if (foldedRuns.has(r.run.id)) return;
+            const all = stationsOf(r);
+            const st = stateOf(r.run.id);
+            const nowStation = all.find((s) => s.state === "now");
+            const sel = all.find((s) => s.id === (st.sel || (nowStation && nowStation.id))) || null;
+            [sel, nowStation].forEach((s) => {
+              if (!s || !(SESSION_STAGES.includes(s.id) || FACTORY_STAGES.includes(s.id))) return;
+              const k = r.run.id + ":" + s.id;
+              const have = logs.get(k);
+              if (have && s.state === "done" && have.final) return; // a finished step's log doesn't change
+              const win = windowOf(r, s, nowMs);
+              if (!win) return;
+              const q = new URLSearchParams({ source: FACTORY_STAGES.includes(s.id) ? "factory" : "session", from: String(win[0] - 2000), to: String(win[1] + 2000) });
+              if (r.focus) q.set("key", r.focus.key);
+              const f = docFile(r, s.id);
+              if (f) q.set("file", f);
+              if (!jobs.some((j) => j.k === k)) jobs.push({ k, url: "/api/steplog?" + q, final: s.state === "done" });
+            });
+          });
+          let changed = false;
+          await Promise.all(jobs.map(async (j) => {
+            try {
+              const res = await fetch(j.url, { cache: "no-store" });
+              if (!res.ok) return;
+              const body = await res.json();
+              body.final = j.final;
+              const old = logs.get(j.k);
+              if (!old || old.count !== body.count || !old.outline !== !body.outline) changed = true;
+              logs.set(j.k, body);
+            } catch {}
+          }));
+          if (changed) updateTiming();
+        } finally {
+          logBusy = false;
+        }
+      }
+
+      // ---------------------------------------------------------------- a story card's line, and its timeline
+      const FACTORY_ETA = () => etaOf("progress") + etaOf("review") + etaOf("qa");
+      const ETA_FOR_STATUS = { "Ready for Dev": "ready", "In Progress": "progress", "In Review": "review", "In QA": "qa" };
+      const NEXT_STATUS = { "Ready for Dev": "In Progress", "In Progress": "In Review", "In Review": "In QA", "In QA": "In Acceptance" };
+
+      function fillCardTiming(box, nowMs) {
+        const key = box.dataset.timingKey;
+        const h = historyOf(key);
+        const first = h.find((e) => e.status === READY || e.status === "In Progress");
+        box.replaceChildren();
+        if (!first) return;
+        const from = toMs(first.at);
+        const last = h[h.length - 1];
+        const reached = reachedAt(key);
+        const total = (ok(reached) ? reached : nowMs) - from;
+        const etaAll = FACTORY_ETA();
+        const line1 = el("div");
+        line1.appendChild(el("b", null, last.status));
+        if (last.status === "In Acceptance") line1.appendChild(document.createTextNode(" · waiting " + mins(nowMs - toMs(last.at))));
+        else if (last.status !== "Done") line1.appendChild(document.createTextNode(" · " + mins(nowMs - toMs(last.at))));
+        const id = ETA_FOR_STATUS[last.status];
+        if (id) {
+          line1.appendChild(document.createTextNode(" · "));
+          line1.appendChild(el("span", "eta", NEXT_STATUS[last.status] + " ~" + clock(toMs(last.at) + etaOf(id))));
+        }
+        box.appendChild(line1);
+        const seg = el("div", "seg");
+        const per = timeInStatuses(key, from, ok(reached) ? reached : nowMs);
+        [READY, "In Progress", "In Review", "In QA"].forEach((s) => {
+          if (!per[s]) return;
+          const i = el("i");
+          i.style.width = (per[s] / Math.max(total, etaAll)) * 100 + "%";
+          i.style.background = STATUS_COLOR[s];
+          i.title = s + ": " + mins(per[s]);
+          seg.appendChild(i);
+        });
+        box.appendChild(seg);
+        const line3 = el("div");
+        const stats = statsOf(key);
+        const cost = stats.reduce((n, s) => n + (ok(s.costUsd) ? s.costUsd : 0), 0);
+        const turns = stats.reduce((n, s) => n + (ok(s.turns) ? s.turns : 0), 0);
+        const refused = stats.reduce((n, s) => n + (ok(s.refusals) ? s.refusals : 0), 0);
+        line3.textContent = (ok(reached) ? "In Acceptance after " + mins(total) : mins(total).replace(" min", "") + " of ~" + mins(etaAll) + " to In Acceptance") +
+          (turns ? " · " + turns + " turns" : "") + (cost ? " · $" + cost.toFixed(2) : "") +
+          (turns ? " · " + refused + " refused" : "") + " · ";
+        const more = el("button", null, "timeline");
+        more.type = "button";
+        more.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openTimeline(key);
+        });
+        line3.appendChild(more);
+        box.appendChild(line3);
+      }
+
+      function openTimeline(key) {
+        const item = currentData && currentData.items.find((i) => i.key === key);
+        let dlg = document.getElementById("timelineDlg");
+        if (!dlg) {
+          dlg = el("dialog", "timeline");
+          dlg.id = "timelineDlg";
+          dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+          document.body.appendChild(dlg);
+        }
+        dlg.replaceChildren();
+        const nowMs = Date.now();
+        dlg.appendChild(el("div", "key", key + " · Timeline"));
+        dlg.appendChild(el("h2", null, item ? item.title : key));
+        const table = el("table", "tl");
+        const head = el("tr");
+        ["Stage", "Entered", "Moved by", "Took", "ETA"].forEach((c, i) => head.appendChild(el("th", i > 2 ? "r" : null, c)));
+        table.appendChild(head);
+        const h = historyOf(key);
+        const rec = (timing && timing.items && timing.items[key]) || {};
+        const rows = h.map((e, i) => ({ ...e, end: i + 1 < h.length ? toMs(h[i + 1].at) : null }));
+        if (rec.design) rows.push({ status: "Design attached", at: rec.design, by: "/design", end: undefined });
+        rows.sort((a, b) => toMs(a.at) - toMs(b.at)).forEach((e) => {
+          const tr = el("tr");
+          const took = e.end === undefined ? null : (e.end ?? nowMs) - toMs(e.at);
+          const id = ETA_FOR_STATUS[e.status];
+          const eta = id ? etaOf(id) : null;
+          tr.appendChild(el("td", null, e.status + (e.end === null && took !== null ? " (now)" : "")));
+          tr.appendChild(el("td", null, clock(toMs(e.at))));
+          tr.appendChild(el("td", null, e.by === "seen" || e.by === "file" ? "(found in the file)" : e.by || ""));
+          tr.appendChild(el("td", "r", took === null ? "" : mins(took)));
+          tr.appendChild(el("td", "r" + (eta && took !== null ? (took <= eta ? " good" : " bad") : ""), eta ? mins(eta) : ""));
+          table.appendChild(tr);
+        });
+        dlg.appendChild(table);
+        const stats = statsOf(key);
+        if (stats.length) {
+          stats.forEach((s) => dlg.appendChild(el("p", "detail",
+            (s.label || "Factory run") + ": " + mins(s.seconds * 1000) + (ok(s.turns) ? " · " + s.turns + " turns" : "") +
+            (ok(s.costUsd) ? " · $" + s.costUsd.toFixed(2) : ""))));
+        }
+        dlg.appendChild(el("p", "detail", "ETA is the median of the saved runs for that step, or the guide's estimate until a run is saved."));
+        const close = el("button", "btn", "Close");
+        close.type = "button";
+        close.addEventListener("click", () => dlg.close());
+        dlg.appendChild(close);
+        if (!dlg.open) dlg.showModal();
+      }
+
+      // ---------------------------------------------------------------- Metrics
+      let metricsKind = null;
+      function renderMetrics(rs) {
+        const root = el("div", "metrics");
+        root.id = "metrics";
+        // Every run once: its saved copy when it has been saved, else as it stands now. The newest
+        // run is compared with the one before it by default.
+        let all = savedRunsList.slice();
+        rs.filter((r) => !r.run.saved).forEach((r) => all.push({
+          id: "live:" + r.run.id, name: r.run.name + " (running)", saved: new Date().toISOString(), summary: summarize(r),
+        }));
+        // Compare like with like: a story's delivery with another's, a feature's discovery with another's.
+        const kindOf = (x) => ((x && x.summary) || {}).kind || "delivery";
+        if (!metricsKind) metricsKind = "delivery";
+        const tabs = el("div", "kindtabs");
+        [["delivery", "Stories (delivery)"], ["discovery", "Features (discovery)"]].forEach(([k, label]) => {
+          const b = el("button", null, label + " · " + all.filter((x) => kindOf(x) === k).length);
+          b.type = "button";
+          b.setAttribute("aria-pressed", String(metricsKind === k));
+          b.addEventListener("click", () => { metricsKind = k; compareSel = null; updateTiming(); });
+          tabs.appendChild(b);
+        });
+        root.appendChild(tabs);
+        all = all.filter((x) => kindOf(x) === metricsKind);
+        all.sort((a, b) => String((a.summary || {}).started || a.saved).localeCompare(String((b.summary || {}).started || b.saved)));
+        const newest = rs.slice().sort((a, b) => a.start - b.start).pop();
+        const currentId = newest ? newest.run.saved || "live:" + newest.run.id : null;
+        if (!all.length) {
+          root.appendChild(el("div", "notice",
+            "No runs yet. A run starts by itself when discovery starts, and is saved by itself when its story is accepted. Two runs can then be compared here."));
+          return root;
+        }
+        if (!compareSel || compareSel.some((id) => !all.find((x) => x.id === id))) {
+          // By default: the latest finished run against the run before it; with nothing finished yet,
+          // the newest run against the one before it.
+          const ids = all.map((x) => x.id);
+          const finished = all.filter((x) => ok((x.summary || {}).total)).map((x) => x.id);
+          const mine = finished.length ? finished[finished.length - 1]
+            : currentId && ids.includes(currentId) ? currentId : ids[ids.length - 1];
+          const other = ids.slice(0, ids.indexOf(mine)).pop() || ids.filter((id) => id !== mine).pop();
+          compareSel = other ? [other, mine] : [mine];
+        }
+        // The older run is the baseline (A), the newer one is compared with it (B).
+        const chosen = compareSel.map((id) => all.find((x) => x.id === id)).filter(Boolean)
+          .sort((a, b) => String((a.summary || {}).started || a.saved).localeCompare(String((b.summary || {}).started || b.saved)));
+        const [A, B] = chosen.length === 2 ? chosen : [null, chosen[0]];
+        const a = A && A.summary, b = B.summary;
+        const kpis = el("div", "kpis");
+        const kpi = (label, value, base, fmt, lowerIsBetter = true) => {
+          const box = el("div", "kpi");
+          box.appendChild(el("div", "l", label));
+          box.appendChild(el("div", "v", ok(value) ? fmt(value) : "—"));
+          let d = A ? "no comparison yet" : "tick a second run to compare";
+          let cls = "d";
+          if (A && ok(value) && ok(base)) {
+            const diff = value - base;
+            const pct = base ? " (" + (diff > 0 ? "+" : "−") + Math.abs(Math.round((diff / base) * 100)) + "%)" : "";
+            d = (diff > 0 ? "+" : diff < 0 ? "−" : "±") + fmt(Math.abs(diff)) + pct + " vs " + A.name;
+            cls += diff === 0 ? "" : (diff < 0) === lowerIsBetter ? " good" : " bad";
+          }
+          box.appendChild(el("div", cls, d));
+          kpis.appendChild(box);
+        };
+        const t = (s) => mins(s * 1000);
+        kpi("Brief → In Acceptance", b.total, a && a.total, t);
+        kpi("Factory, first story", b.factory, a && a.factory, t);
+        kpi("Waiting for people", ok(b.waiting) ? b.waiting : NaN, a && a.waiting, t);
+        kpi("Cost (factory)", b.costUsd || NaN, a && (a.costUsd || NaN), (v) => "$" + Math.round(v));
+        kpi("Refused commands", ok(b.refusals) ? b.refusals : NaN, a && a.refusals, (v) => String(Math.round(v)));
+        root.appendChild(kpis);
+
+        const charts = el("div", "charts");
+        const legend = () => {
+          const l = el("div", "legend");
+          if (A) {
+            const s1 = el("span"); const i1 = el("i"); i1.style.background = "#bdbdbd"; s1.append(i1, A.name); l.appendChild(s1);
+          }
+          const s2 = el("span"); const i2 = el("i"); i2.style.background = "var(--primary)"; s2.append(i2, B.name); l.appendChild(s2);
+          return l;
+        };
+        const barRow = (label, va, vb, max, labelWidth, human) => {
+          const row = el("div", "row");
+          if (labelWidth) row.style.gridTemplateColumns = labelWidth + " 1fr 120px";
+          row.appendChild(el("span", null, label));
+          const bars = el("div", "bars");
+          if (A) { const i = el("i"); i.style.width = (ok(va) ? (va / max) * 100 : 0) + "%"; i.style.background = "#bdbdbd"; bars.appendChild(i); }
+          const j = el("i"); j.style.width = (ok(vb) ? (vb / max) * 100 : 0) + "%"; j.style.background = human ? HUMAN_COLOR : "var(--primary)"; bars.appendChild(j);
+          row.appendChild(bars);
+          const num = el("span", "num");
+          if (A) num.appendChild(document.createTextNode((ok(va) ? t(va).replace(" min", "") : "—") + " → "));
+          num.appendChild(el("b", null, ok(vb) ? t(vb) : "—"));
+          row.appendChild(num);
+          return row;
+        };
+        const p1 = el("div", "panel");
+        p1.appendChild(el("h3", null, "Where the time went, per step"));
+        p1.appendChild(el("p", "sub", A ? "Comparing " + A.name + " with " + B.name + "." : "Save another run to compare against this one."));
+        p1.appendChild(legend());
+        const stageVals = STAGES.map((s) => [s, a && a.stages ? a.stages[s.id] : NaN, b.stages ? b.stages[s.id] : NaN])
+          .filter(([, va, vb]) => ok(va) || ok(vb));
+        const max1 = Math.max(1, ...stageVals.flatMap(([, va, vb]) => [va, vb].filter(ok)));
+        stageVals.forEach(([s, va, vb]) => p1.appendChild(barRow(s.human ? s.label + " (a person)" : s.label, va, vb, max1, null, s.human)));
+        if (stageVals.some(([s]) => s.human)) {
+          const note = el("p", "sub");
+          note.style.marginTop = "10px";
+          note.textContent = "Amber steps are the work waiting for a person: that's where people, not the factory, set the pace.";
+          p1.appendChild(note);
+        }
+        if (!stageVals.length) p1.appendChild(el("p", "sub", "No step has finished yet."));
+        charts.appendChild(p1);
+        const p2 = el("div", "panel");
+        p2.appendChild(el("h3", null, "Each story, In Progress to In Acceptance"));
+        p2.appendChild(el("p", "sub", "Stories are matched by their order in the epic."));
+        p2.appendChild(legend());
+        const sa = (a && a.stories) || [], sb = b.stories || [];
+        const n = Math.max(sa.length, sb.length);
+        const max2 = Math.max(1, ...sa.concat(sb).map((x) => x.seconds));
+        for (let i = 0; i < n; i++) {
+          const x = sb[i] || sa[i];
+          p2.appendChild(barRow(x.key + " " + x.title, sa[i] ? sa[i].seconds : NaN, sb[i] ? sb[i].seconds : NaN, max2, "190px"));
+        }
+        if (!n) p2.appendChild(el("p", "sub", "No story has been built yet."));
+        charts.appendChild(p2);
+        root.appendChild(charts);
+
+        // Machine time against waiting-for-people time, one bar per run: where the bottleneck is.
+        const pw = el("div", "panel");
+        pw.style.marginTop = "18px";
+        pw.appendChild(el("h3", null, "The factory's time and the time it waited for people"));
+        pw.appendChild(el("p", "sub", "From the brief to Done. Waiting is your check before the build, and your acceptance after it."));
+        const lg = el("div", "legend");
+        [["var(--primary)", "Claude working"], [HUMAN_COLOR, "Waiting for a person"]].forEach(([c, label]) => {
+          const sp = el("span"); const ic = el("i"); ic.style.background = c; sp.append(ic, label); lg.appendChild(sp);
+        });
+        pw.appendChild(lg);
+        const split = (x) => {
+          const st = (x && x.summary && x.summary.stages) || {};
+          const wait = (st.check || 0) + (st.approve || 0) + (st.accept || 0);
+          const work = Object.entries(st).filter(([k]) => k !== "check" && k !== "approve" && k !== "accept").reduce((n, [, v]) => n + (ok(v) ? v : 0), 0);
+          return [work, wait];
+        };
+        const pair = (A ? [A, B] : [B]).map((x) => [x, ...split(x)]);
+        const max3 = Math.max(1, ...pair.map(([, w, h]) => w + h));
+        pair.forEach(([x, work, wait]) => {
+          const row = el("div", "row");
+          row.style.gridTemplateColumns = "190px 1fr 200px";
+          row.appendChild(el("span", null, x.name));
+          const bar = el("div");
+          bar.style.display = "flex";
+          bar.style.height = "14px";
+          bar.style.borderRadius = "3px";
+          bar.style.overflow = "hidden";
+          bar.style.background = "var(--border)";
+          [[work, "var(--primary)"], [wait, HUMAN_COLOR]].forEach(([v, c]) => {
+            const i = el("i"); i.style.display = "block"; i.style.width = (v / max3) * 100 + "%"; i.style.background = c; bar.appendChild(i);
+          });
+          row.appendChild(bar);
+          const num = el("span", "num");
+          num.textContent = t(work) + " working · " + t(wait) + " waiting";
+          row.appendChild(num);
+          pw.appendChild(row);
+        });
+        root.appendChild(pw);
+
+        const p3 = el("div", "panel");
+        p3.style.marginTop = "18px";
+        p3.appendChild(el("h3", null, "Runs"));
+        p3.appendChild(el("p", "sub", "Saved by themselves in docs/tracker/runs/ on this machine when a story is accepted, and used for the ETAs. Tick two to compare."));
+        const table = el("table", "runs");
+        const head = el("tr");
+        ["", "Run", "When", "Brief → Acceptance", "Factory", "Waiting for people", "Refused", "Stories", "Cost"].forEach((c) => head.appendChild(el("th", null, c)));
+        table.appendChild(head);
+        all.slice().reverse().forEach((x) => {
+          const tr = el("tr");
+          const cell = el("td");
+          const box = el("input");
+          box.type = "checkbox";
+          box.checked = compareSel.includes(x.id);
+          box.setAttribute("aria-label", "Compare " + x.name);
+          box.addEventListener("change", () => {
+            compareSel = compareSel.filter((id) => id !== x.id);
+            if (box.checked) compareSel = compareSel.concat([x.id]).slice(-2);
+            if (!compareSel.length) compareSel = [x.id];
+            updateTiming();
+          });
+          cell.appendChild(box);
+          tr.appendChild(cell);
+          const s = x.summary || {};
+          tr.appendChild(el("td", null, x.name));
+          const when = new Date(toMs(s.started || x.saved));
+          tr.appendChild(el("td", null, ok(when.getTime())
+            ? when.getFullYear() + "-" + pad2(when.getMonth() + 1) + "-" + pad2(when.getDate()) + " " + clock(when)
+            : ""));
+          tr.appendChild(el("td", null, ok(s.total) ? t(s.total) : "not finished"));
+          tr.appendChild(el("td", null, ok(s.factory) ? t(s.factory) : "—"));
+          tr.appendChild(el("td", null, ok(s.waiting) ? t(s.waiting) : "—"));
+          tr.appendChild(el("td", null, ok(s.refusals) ? String(s.refusals) : "—"));
+          tr.appendChild(el("td", null, String((s.stories || []).length)));
+          tr.appendChild(el("td", null, s.costUsd ? "$" + s.costUsd.toFixed(2) : "—"));
+          table.appendChild(tr);
+        });
+        p3.appendChild(table);
+        root.appendChild(p3);
+        return root;
+      }
+
+      // ---------------------------------------------------------------- refresh
+      // The runs worth showing: every run still going, and the ones finished in the last 12 hours.
+      // Each feature's discovery first, then its stories' deliveries; finished ones for 12 hours.
+      function visibleRuns(all, nowMs) {
+        const recent = (r) => !r.accepted || nowMs - (r.start + r.elapsed) < 12 * 3600 * 1000;
+        // A discovery run with nothing in it after two hours is a stray (a mistyped prompt): not shown.
+        const real = (r) => r.kind !== "discovery" || r.stages.some((s) => s.state === "done") || r.run.pid || nowMs - r.start < 2 * 3600 * 1000;
+        const shown = all.filter((r) => r && real(r) && recent(r));
+        const order = (r) => {
+          const d = shown.find((x) => x.kind === "discovery" && x.slug && x.slug === r.slug);
+          return (d ? d.start : r.start) + (r.kind === "discovery" ? 0 : 1);
+        };
+        return shown.sort((a, b) => order(a) - order(b) || a.start - b.start).slice(-10);
+      }
+
+      function updateTiming() {
+        const nowMs = Date.now();
+        const all = allRuns(nowMs);
+        const shown = visibleRuns(all, nowMs);
+        updateRunbar(shown);
+        // A run is finished (a feature's stories written, a story accepted): saved by itself, once.
+        all.forEach((r) => {
+          if (!r.accepted || r.run.saved || autoSaving.has(r.run.id)) return;
+          autoSaving.add(r.run.id);
+          api("/api/runs", { name: r.run.name, summary: summarize(r), runId: r.kind === "delivery" ? "story:" + r.focus.key + ":" + r.start : r.run.id, auto: true })
+            .then(() => { runsFetchedAt = 0; return refreshTiming(); })
+            .catch(() => {})
+            .finally(() => { autoSaving.delete(r.run.id); });
+        });
+        if (view === "metrics") {
+          const old = document.getElementById("metrics");
+          if (old && serverOnline) old.replaceWith(renderMetrics(all));
+          return;
+        }
+        renderPipelines(shown);
+        refreshLogs(shown);
+        refreshBriefs();
+        document.querySelectorAll(".tk[data-timing-key]").forEach((box) => {
+          if (serverOnline && timing) fillCardTiming(box, nowMs);
+          else box.replaceChildren();
+        });
+        fillMarks();
+      }
+
+      // Who a story is waiting on. 👤 you: your review (Ready for Approval) or your acceptance (In Acceptance).
+      // 🤖 the AI: writing and designing it (its feature's discovery running) or reworking it from your comment.
+      // 🏭 the factory: it picks the story up from Ready for Dev and builds it.
+      // A build in a worktree of its own says where, on its line's title.
+      function whereBuilt(key) {
+        const run = factory && (factory.runs || []).find((x) => x.key === key && x.dir);
+        return run ? " · in " + run.dir.replace(/^\.\.\//, "") + " :" + run.appPort : "";
+      }
+
+      function markOf(item) {
+        if (!item || item.type === "Epic") return null;
+        const col = columnOf(item);
+        const f = factory || {};
+        const items = (currentData && currentData.items) || [];
+        const epic = items.find((x) => x.key === item.parent);
+        if ((f.reworking || []).includes(item.key)) return { who: "ai", text: "🤖 AI reworking it from your comment" };
+        if (col === "New") {
+          const slug = sourceSlug(item) || sourceSlug(epic);
+          if (slug && (f.discovering || []).includes(slug)) return { who: "ai", text: item.design ? "🤖 AI designing the rest of the epic" : "🤖 AI writing & designing" };
+          return null;
+        }
+        if (col === APPROVAL) return { who: "you", text: "👤 Your review", tip: "Read its criteria and screens. Approve: drag it to Ready for Dev. Change something: drag it to New with what to change." };
+        if (col === "In Acceptance") return { who: "you", text: "👤 Your acceptance", tip: "Watch the QA videos. Accept: drag to Done. Not right: drag back to Ready for Dev with what's wrong." };
+        if (!factory || f.discoveryOnly) return null;
+        const runs = f.runs || (f.running ? [f.running] : []);
+        const mine = runs.find((r) => r.key === item.key);
+        if (mine) return { who: "factory", busy: true,
+          text: mine.preparing ? "🏭 Setting up a worktree to build it" : "🏭 Factory building it" + (mine.dir ? " in " + mine.dir.replace(/^\.\.\//, "") : ""),
+          tip: mine.dir ? "A checkout of its own at " + mine.dir + ", app on :" + mine.appPort + ". Merge its branch when it's accepted." : "" };
+        if (col === READY) {
+          if (f.off) return { who: "factory", text: "🏭 Factory off" };
+          const deps = (Array.isArray(item.dependsOn) ? item.dependsOn : []).filter((k) => { const d = items.find((x) => x.key === k); return !d || columnOf(d) !== "Done"; });
+          if (deps.length) return { who: "factory", text: "🏭 Factory takes it after " + deps.join(", ") };
+          const sameEpic = runs.find((r) => item.parent && r.epic === item.parent);
+          if (sameEpic) return { who: "factory", text: "🏭 Factory takes it after " + sameEpic.key + " (same epic)" };
+          return { who: "factory", text: runs.length >= (f.slots || 1) ? "🏭 Factory takes it next" : "🏭 Factory picks it up" };
+        }
+        return null;
+      }
+
+      function fillMarks() {
+        let need = [];
+        document.querySelectorAll(".mark[data-mark-key]").forEach((box) => {
+          const item = currentData && currentData.items.find((x) => x.key === box.dataset.markKey);
+          const m = serverOnline ? markOf(item) : null;
+          const text = m ? m.text : "";
+          if (box.textContent !== text) box.textContent = text;
+          box.title = (m && m.tip) || "";
+          if (m) box.dataset.who = m.who; else delete box.dataset.who;
+          if (m && m.busy) box.dataset.busy = ""; else delete box.dataset.busy;
+          box.closest(".card")?.classList.toggle("needs-you", !!(m && m.who === "you"));
+        });
+        if (currentData) need = currentData.items.filter((x) => x.type !== "Epic" && [APPROVAL, "In Acceptance"].includes(columnOf(x)));
+        const btn = document.getElementById("needYou");
+        if (btn) {
+          btn.hidden = !need.length;
+          btn.textContent = "👤 " + need.length + " need" + (need.length === 1 ? "s" : "") + " you";
+          btn.title = need.map((x) => x.key + " · " + columnOf(x)).join("\n") + "\nClick to go to the first one.";
+          btn.onclick = () => { const c = need.length && document.getElementById(need[0].key); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.focus?.(); } };
+        }
+      }
+
+      async function refreshTiming() {
+        if (!serverOnline) {
+          timing = null;
+          return updateTiming();
+        }
+        try {
+          const res = await fetch("/api/timing", { cache: "no-store" });
+          if (res.ok) {
+            const body = await res.json();
+            timing = body.timing;
+            factory = body.factory || null;
+            serverStale = body.version === BOARD_VERSION ? null
+              : !body.version || body.version < BOARD_VERSION
+                ? "This board server is older than the board page, so runs may not be timed. Restart it: run pnpm board again (it replaces the old one)."
+                : "This board page is older than its server. Reload the page.";
+          } else if (res.status === 404) {
+            timing = null;
+            serverStale = "This board server is from an older checkout and doesn't time runs. Restart it: run pnpm board again (it replaces the old one).";
+          }
+          if (Date.now() - runsFetchedAt > 30000) {
+            const rr = await fetch("/api/runs", { cache: "no-store" });
+            if (rr.ok) {
+              savedRunsList = await rr.json();
+              runsFetchedAt = Date.now();
+            }
+          }
+        } catch {
+          // the server went away: keep the last numbers until checkServer notices
+        }
+        updateTiming();
+      }
+
       // Last statuses seen, so a card that changes column can flash once.
       let lastColumns = new Map();
       // Epics start open; if someone closes them, this browser remembers it across reloads.
@@ -1268,6 +3489,7 @@
       })();
 
       function render(data) {
+        currentData = data;
         const items = data.items;
         const project = data.project || {};
         const epics = items.filter((i) => i.type === "Epic");
@@ -1284,6 +3506,13 @@
 
         if (items.length === 0) {
           showEmpty();
+          return;
+        }
+
+        if (view === "metrics" && serverOnline) {
+          board.replaceChildren(el("div", "metrics"));
+          board.firstChild.id = "metrics";
+          updateTiming();
           return;
         }
 
@@ -1313,6 +3542,17 @@
         );
 
         board.replaceChildren();
+
+        // The run pipelines, one per run: brief to acceptance, filled in by updateTiming().
+        const briefs = el("div", "briefsbox");
+        briefs.id = "briefs";
+        briefs.hidden = true;
+        board.appendChild(briefs);
+        briefsJson = "";
+        const pipes = el("div", "pipes");
+        pipes.id = "pipelines";
+        pipes.hidden = true;
+        board.appendChild(pipes);
 
         if (epics.length) {
           // Open by default, so an epic's progress is visible while stories move; the reader's
@@ -1398,6 +3638,7 @@
           }
         }
 
+        updateTiming();
         highlightFromHash(false);
       }
 
@@ -1483,8 +3724,12 @@
         document.body.appendChild(script);
       }
 
-      checkServer().then(load);
+      checkServer().then(() => {
+        load();
+        refreshTiming();
+      });
       setInterval(() => checkServer().then(load), REFRESH_MS);
+      setInterval(refreshTiming, REFRESH_MS);
     </script>
   </body>
 </html>

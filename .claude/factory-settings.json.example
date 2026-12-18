@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Skill",
+      "TodoWrite",
+      "Edit(src/frontend/src/**)",
+      "Edit(src/frontend/e2e/**)",
+      "Edit(src/frontend/test-results/**)",
+      "Edit(docs/reviews/**)",
+      "Bash(cd src/frontend)",
+      "Bash(cd:*)",
+      "Bash(pnpm exec tsc:*)",
+      "Bash(pnpm exec vitest:*)",
+      "Bash(pnpm e2e:*)",
+      "Bash(pnpm e2e:evidence:*)",
+      "Bash(curl -s http://localhost:4000/*)",
+      "Bash(curl -s -X POST http://localhost:4000/*)",
+      "Bash(curl -s -X PUT http://localhost:4000/*)",
+      "Bash(curl -s http://localhost:5173/*)",
+      "Bash(curl -s -o /dev/null:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(test -f:*)",
+      "Bash(cat .board-server.json)",
+      "Bash(grep:*)"
+    ],
+    "deny": [
+      "Read(src/frontend/e2e/.auth/**)",
+      "Read(.env)",
+      "Read(src/frontend/.env)"
+    ]
+  }
+}

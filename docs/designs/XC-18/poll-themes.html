@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The poll card in every theme — XC-29</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">The poll card in all three themes</h1>
+        <span class="xc-note">Each frame below sets its own theme, so light, dim and dark can be compared side by side. Every colour comes from the kit's variables — there is no colour written into the poll card itself, which is why switching theme can't leave anything behind.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame" data-theme="light">
+          <span class="xc-frame-label">Light — unvoted, voted, closed</span>
+          <div style="padding:12px;background:var(--bg-primary);color:var(--text-primary);">
+            <div class="xc-stack" style="gap:8px;">
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Tabs</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Spaces</button>
+            </div>
+            <div class="xc-hint" style="margin:8px 0 16px;">Closes in 20 hours</div>
+
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:100%;background:color-mix(in srgb, var(--accent) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">100%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Spaces</span><span style="font-weight:700;">0%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin:8px 0 16px;">The extremes: a full bar and an empty one.</div>
+
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span style="font-weight:700;">Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">Closed · Final result</div>
+          </div>
+        </div>
+
+        <div class="xc-frame" data-theme="dim">
+          <span class="xc-frame-label">Dim — unvoted, voted, closed</span>
+          <div style="padding:12px;background:var(--bg-primary);color:var(--text-primary);">
+            <div class="xc-stack" style="gap:8px;">
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Tabs</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Spaces</button>
+            </div>
+            <div class="xc-hint" style="margin:8px 0 16px;">Closes in 20 hours</div>
+
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:100%;background:color-mix(in srgb, var(--accent) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">100%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Spaces</span><span style="font-weight:700;">0%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin:8px 0 16px;">The extremes: a full bar and an empty one.</div>
+
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span style="font-weight:700;">Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">Closed · Final result</div>
+          </div>
+        </div>
+
+        <div class="xc-frame" data-theme="dark">
+          <span class="xc-frame-label">Dark — unvoted, voted, closed</span>
+          <div style="padding:12px;background:var(--bg-primary);color:var(--text-primary);">
+            <div class="xc-stack" style="gap:8px;">
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Tabs</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Spaces</button>
+            </div>
+            <div class="xc-hint" style="margin:8px 0 16px;">Closes in 20 hours</div>
+
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:100%;background:color-mix(in srgb, var(--accent) 22%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Tabs</span><span style="font-weight:700;">100%</span></div>
+              </div>
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:relative;display:flex;justify-content:space-between;"><span>Spaces</span><span style="font-weight:700;">0%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin:8px 0 16px;">The extremes: a full bar and an empty one.</div>
+
+            <div class="xc-stack" style="gap:8px;">
+              <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                <div style="position:relative;display:flex;justify-content:space-between;"><span style="font-weight:700;">Spaces</span><span style="font-weight:700;">57%</span></div>
+              </div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">Closed · Final result</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xc-column">
+        <span class="xc-note">The bar fill is the accent colour at low opacity over the card's secondary background, so it stays visible on white and on black without a colour of its own. The closed bars use the muted text colour instead, which keeps the "open vs closed" difference in every theme.</span>
+        <span class="xc-note">An empty bar is still a row with a visible background, and a full bar still shows its label on top of the fill — the two extremes are the ones to check first when the theme changes.</span>
+      </div>
+    </div>
+  </body>
+</html>

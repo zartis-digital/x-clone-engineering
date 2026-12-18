@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A poll at phone width — XC-31</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">The poll card on a phone</h1>
+        <span class="xc-note">Each frame below is phone width. The card is the same one as on a laptop — it has no separate mobile version; the rows simply fill the width they are given.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame phone">
+          <span class="xc-frame-label">Four choices, unvoted</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">GH</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Grace Hopper</span><span class="xc-handle">@grace · 1h</span></div>
+              <div class="xc-text">How should we spend the last week of the quarter?</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;min-height:44px;">Finish the migration</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;min-height:44px;">Pay down the test suite</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;min-height:44px;">Ship the thing</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;min-height:44px;">Take the week off</button>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">Closes in 6 hours</div>
+              <div class="xc-actions"><span>9 replies</span><span class="on-retweet">4</span><span class="on-like">61</span></div>
+            </div>
+          </article>
+          <span class="xc-note">Four choices and the tweet's own actions all fit without sideways scrolling. Each choice is at least 44px tall with 8px between rows, so a thumb can't hit two at once.</span>
+        </div>
+
+        <div class="xc-frame phone">
+          <span class="xc-frame-label">A choice that wraps</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">GH</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Grace Hopper</span><span class="xc-handle">@grace · 1h</span></div>
+              <div class="xc-text">How should we spend the last week of the quarter?</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:16px;width:100%;height:auto;min-height:44px;padding:10px 16px;white-space:normal;text-align:left;">Finish the migration we started in March and stop talking about it</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;min-height:44px;">Ship the thing</button>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">Closes in 6 hours</div>
+            </div>
+          </article>
+          <span class="xc-note">A long choice wraps and the row grows — it is never truncated with an ellipsis, because a half-read choice can't be voted on honestly.</span>
+        </div>
+
+        <div class="xc-frame phone">
+          <span class="xc-frame-label">Results, voted</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">AL</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 4h</span></div>
+              <div class="xc-text">Settling this once and for all.</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                  <div style="position:absolute;top:0;left:0;bottom:0;width:31%;background:color-mix(in srgb, var(--accent) 22%, transparent);"></div>
+                  <div style="position:relative;display:flex;justify-content:space-between;gap:8px;"><span class="xc-truncate">Tabs</span><span style="font-weight:700;">31%</span></div>
+                </div>
+                <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                  <div style="position:absolute;top:0;left:0;bottom:0;width:54%;background:color-mix(in srgb, var(--accent) 38%, transparent);"></div>
+                  <div style="position:relative;display:flex;justify-content:space-between;gap:8px;"><span style="font-weight:700;">Spaces <span class="xc-pill">Yours</span></span><span style="font-weight:700;">54%</span></div>
+                </div>
+                <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                  <div style="position:absolute;top:0;left:0;bottom:0;width:15%;background:color-mix(in srgb, var(--accent) 22%, transparent);"></div>
+                  <div style="position:relative;display:flex;justify-content:space-between;gap:8px;"><span>It depends on the language</span><span style="font-weight:700;">15%</span></div>
+                </div>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">1,284 votes · Closes in 20 hours</div>
+            </div>
+          </article>
+          <span class="xc-note">The percentage keeps its own space at the end of the row, so it is never pushed off or overlapped by a long label — the label wraps or truncates first, the number never does. "Your choice" shortens to "Yours" at this width.</span>
+        </div>
+
+        <div class="xc-frame phone">
+          <span class="xc-frame-label">Closed</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">AL</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 2d</span></div>
+              <div class="xc-text">Settling this once and for all.</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                  <div style="position:absolute;top:0;left:0;bottom:0;width:29%;background:color-mix(in srgb, var(--text-secondary) 22%, transparent);"></div>
+                  <div style="position:relative;display:flex;justify-content:space-between;gap:8px;"><span>Tabs</span><span style="font-weight:700;">29%</span></div>
+                </div>
+                <div style="position:relative;border-radius:6px;overflow:hidden;background:var(--bg-secondary);padding:10px 12px;">
+                  <div style="position:absolute;top:0;left:0;bottom:0;width:57%;background:color-mix(in srgb, var(--text-secondary) 34%, transparent);"></div>
+                  <div style="position:relative;display:flex;justify-content:space-between;gap:8px;"><span style="font-weight:700;">Spaces</span><span style="font-weight:700;">57%</span></div>
+                </div>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">2,041 votes · Final result</div>
+            </div>
+          </article>
+          <span class="xc-note">"2,041 votes · Final result" stays on one line at phone width; if it can't, it wraps onto two rather than being cut off.</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

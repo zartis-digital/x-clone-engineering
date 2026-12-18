@@ -5,8 +5,11 @@
 > better value than buying API credits. The Free plan isn't enough.
 
 The X Clone engineering workshop. The backlog is ready: ten user stories in four epics, with the
-PRD behind them, are in `docs/` and on the team's board, all in **New**. Like a developer joining
-the team, you take it from there.
+PRD behind them and a design for every screen, are in `docs/` and on the team's board, all in **Ready for Approval**: where the product track ends, written and designed. You approve them as
+the product owner (Part 1), then, like a developer joining the team, you take it from there. Next to
+them waits **Polls** (XC-15 to XC-31), the feature the product track's discovery designed last, from
+the brief in the board's Briefs box: the next feature. It can't be built until the shared API has
+polls (the PRD's first open question; the backend's `feature/workshop-features` adds them), and the factory stops and says so if you approve one.
 
 You build Claude Code skills that take a story to **In Acceptance** on their own. They write a
 Playwright test for every acceptance criterion, build until every test is green (including all
@@ -28,11 +31,11 @@ the Claude desktop app). The exercises are the same on both.
 | Part | What you do | Time |
 |---|---|---|
 | Getting started | Install, start the app and the board, save your sign-in | ~30 min |
-| 1 Meet the backlog | The stories on the board, and a check that they're ready | ~15 min |
+| 1 Meet the backlog | The stories on the board, a check that they're ready, and your approval | ~20 min |
 | 2 Claude Code essentials | Context and rules, plan mode, guard hooks | ~35 min |
 | 3 Walk the pipeline | Build `/implement-story`, `/review-pr` and `/qa-evidence`, and use each on its own | ~90 min |
 | 4 Improve & orchestrate | The factory loop (regression run, round cap), then `/implement`: one command, no gates | ~65 min |
-| 5 The small factory | `/implement --epic 3`: a whole epic, unattended, to In Acceptance | ~55 min |
+| 5 The factory | Switch it on, approve Epic 3, and the board builds it unattended, to In Acceptance | ~55 min |
 | 6 Take it home | What you built, and the large-codebase track | ~10 min |
 | **Total** | plus breaks | **~5 h** |
 | Extras | Epic 4 through the factory; an accessibility reviewer; make it yours | ~50 min + open |
@@ -83,8 +86,10 @@ x-clone-engineering/
   workshop.html            ← the workshop guide
   board.html               ← the team's board
   board-server.mjs         ← its server: live updates, comments, acceptance, an API for tools
+  design/                  ← the design kit: the app's look for mockups (same in every track)
   docs/
     ideas/ prds/ epics/ stories/   ← the PRD, epics and stories (x-clone-v3); never edit the story text
+    designs/                       ← a design per epic: a note and an HTML mockup per screen
     tracker/board-data.js          ← the board's data
     handoff/                       ← which version of the stories this is
   src/frontend/            ← the app you'll work on
@@ -109,9 +114,20 @@ Run from `src/frontend/`:
 
 ## The board
 
-Six states: **New → In Progress → In Review → In QA → In Acceptance →
-Done**. Skills move stories through the board server's API, as Developer or QA. People drag cards
-between columns after picking a role at the top of the board: a Developer moves New, In Progress
-and In Review; QA moves In Review, In QA and In Acceptance; a PO moves In Acceptance and Done.
+Eight states, the same board in every track: **New → Ready for Approval → Ready for Dev → In
+Progress → In Review → In QA → In Acceptance → Done**. New and Ready for Approval belong to the product
+track (written, then designed); the product owner's approval puts a story in Ready for Dev, where this
+track starts. Skills move stories through the board server's API, as Developer or QA. People drag cards
+between columns after picking a role at the top of the board: a Designer moves New and Ready for
+Approval; a Developer moves New, Ready for Dev (out of it), In Progress and In Review; QA moves In
+Review, In QA and In Acceptance; a PO approves (Ready for Approval to Ready for Dev) and accepts (In
+Acceptance to Done).
 Sending a card back to In Progress asks for a reason, and only a PO moves a ticket to **Done**.
 Opened straight from disk, `board.html` is read-only.
+
+The board picks up where the product track left off, its last run included: `polls-brief.md` is in
+the Briefs box, discovered, and its feature, Polls, waits in Ready for Approval. The **Briefs** box works
+here too: drop a brief (one is in [`briefs/`](briefs/)) and press **Start discovery**, and the product
+pipeline shipped in `.claude/skills/` (`/discovery`, its stages, `/design`, `/sync-to-board`, `/rework`)
+writes and designs a new feature's stories into Ready for Approval, on `.claude/discovery-settings.json`
+(writes only `docs/`). Each track adds to the one before: this one adds the build.

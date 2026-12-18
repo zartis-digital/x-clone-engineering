@@ -1166,8 +1166,7 @@
           plan isn't enough.
         </div>
 
-        <p>The backlog is ready: ten user stories for the X Clone, grouped in four epics, with the
-          PRD behind them, are waiting on the team's board. Like a developer joining the team, you
+        <p>The backlog is ready: ten user stories for the X Clone, grouped in four epics, with the PRD behind them, are waiting on the team's board, next to Polls, the feature the product track's discovery designed last. Like a developer joining the team, you
           take it from there. You build a small team of Claude Code skills that take a story from <strong>New</strong> to
           <strong>In Acceptance</strong> on their own, checking their work with end-to-end tests
           and posting a video for every acceptance criterion. The only human step is yours:
@@ -1175,7 +1174,7 @@
 
         <table class="time-table">
           <thead><tr><th>Part</th><th>What you do</th><th>Time</th></tr></thead>
-          <tbody><tr><td>Getting started</td><td>Install, start the app and the board, save your sign-in</td><td>~30 min</td></tr><tr><td>Part 1: Meet the backlog</td><td>The stories on the board, and how they move</td><td>~15 min</td></tr><tr><td>Part 2: Claude Code essentials</td><td>Context and rules, plan mode, guard hooks</td><td>~35 min</td></tr><tr><td>Part 3: Walk the pipeline</td><td>Build each stage skill and use it on its own</td><td>~90 min</td></tr><tr><td>Part 4: Improve &amp; orchestrate</td><td>The factory loop and <code>/implement</code></td><td>~65 min</td></tr><tr><td>Part 5: The small factory</td><td>A whole epic, unattended, to In Acceptance</td><td>~55 min</td></tr><tr><td>Part 6: Take it home</td><td>What you built, and where it goes next</td><td>~10 min</td></tr><tr><td><strong>Total</strong></td><td>plus breaks; extras at the end if you're fast</td><td><strong>~5 h 00</strong></td></tr></tbody>
+          <tbody><tr><td>Getting started</td><td>Install, start the app and the board, save your sign-in</td><td>~30 min</td></tr><tr><td>Part 1: Meet the backlog</td><td>The stories on the board, how they move, and your approval</td><td>~20 min</td></tr><tr><td>Part 2: Claude Code essentials</td><td>Context and rules, plan mode, guard hooks</td><td>~35 min</td></tr><tr><td>Part 3: Walk the pipeline</td><td>Build each stage skill and use it on its own</td><td>~90 min</td></tr><tr><td>Part 4: Improve &amp; orchestrate</td><td>The factory loop and <code>/implement</code></td><td>~65 min</td></tr><tr><td>Part 5: The factory</td><td>Approve a story and the board builds it, unattended, to In Acceptance</td><td>~55 min</td></tr><tr><td>Part 6: Take it home</td><td>What you built, and where it goes next</td><td>~10 min</td></tr><tr><td><strong>Total</strong></td><td>plus breaks; extras at the end if you're fast</td><td><strong>~5 h 05</strong></td></tr></tbody>
         </table>
 
         <div class="platform-note" style="margin-top: 20px">
@@ -1252,7 +1251,7 @@ pnpm e2e e2e/smoke.spec.ts</div></div>
          ============================================================ -->
       <div class="part-header">
         <h2>Part 1: Meet the Backlog</h2>
-        <p>The stories you'll build, and how they move. <strong>(~15 min)</strong></p>
+        <p>The stories you'll build, how they move, and your approval. <strong>(~20 min)</strong></p>
       </div>
       <article class="step-card" data-feature="1">
         <div class="step-header" onclick="toggleCard(this.parentElement)">
@@ -1260,33 +1259,59 @@ pnpm e2e e2e/smoke.spec.ts</div></div>
             <span class="step-number">1</span>
             <div class="step-title-group">
               <div class="step-title">The board and the stories</div>
-              <div class="step-desc">Where your work comes from, and the six states it moves through</div>
+              <div class="step-desc">Where your work comes from, the eight states it moves through, and your approval</div>
             </div>
           </div>
-          <div class="step-header-right"><span class="step-time">~15 min</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></div>
+          <div class="step-header-right"><span class="step-time">~20 min</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></div>
         </div>
         <div class="step-body">
           
   <p>Open the board: <span class="only-terminal"><code>http://localhost:4000</code> in your browser</span><span class="only-desktop"><code>http://localhost:4000</code> in the desktop app's browser pane</span>.
-    Four epics, ten stories, all in <strong>New</strong>. Every card links back to its story in
+    Four epics, ten stories (XC-1 to XC-14), all in <strong>Ready for Approval</strong>: written and designed by the
+    product team, where the product track ends. Nothing is built until the product owner approves it,
+    and in this workshop that's you: below, you approve the backlog. Every card links back to its story in
     <code>docs/stories/</code>, and every story's <code>**Covers:**</code> line points to the PRD
-    requirements it delivers.</p>
+    requirements it delivers. Every card also has a <strong>Design</strong>: the screens the product
+    team drew for it, as mockups in the app's own look (<code>docs/designs/</code>, styled by
+    <code>design/x-clone-kit.css</code>). Open one full size. The build follows them.</p>
+  <p>The board picks up exactly where the product track left off, its last run included: <code>polls-brief.md</code> is in the <strong>Briefs</strong> box, discovered, and its feature, <strong>Polls</strong> (epics XC-15 to XC-18, stories XC-19 to XC-31), waits in Ready for Approval with its screens. This workshop builds the X Clone stories. Polls is the next feature, but it can't be built until the shared API has polls (the PRD's first open question; the backend's <code>feature/workshop-features</code> adds them). Approve one and the factory stops before writing code and says so on the card, which is the right answer. The Briefs box works here too. Drop a brief (there's one in <code>briefs/</code>) and press
+    <strong>Start discovery</strong>, and the product track's pipeline, shipped in
+    <code>.claude/skills/</code> (<code>/discovery</code>, <code>/design</code>, <code>/sync-to-board</code>,
+    <code>/rework</code> and the four stages), writes and designs a new feature's stories into Ready for
+    Approval, on <code>.claude/discovery-settings.json</code> (it writes only <code>docs/</code>). Sending a
+    story back from Ready for Approval to New reworks it the same way. This track adds what comes after
+    approval: the build.</p>
   <div class="step-section"><div class="step-section-title">Who owns what</div><table class="time-table"><thead><tr><th>State</th><th>Who moves it there</th><th></th></tr></thead><tbody>
-    <tr><td><strong>New</strong></td><td>the product owner: ready to build</td><td></td></tr>
+    <tr><td><strong>New</strong></td><td>the product track's sync: written, not yet designed</td><td></td></tr>
+    <tr><td><strong>Ready for Approval</strong></td><td>the board, when <code>/design</code> saves a story's screens</td><td></td></tr>
+    <tr><td><strong>Ready for Dev</strong></td><td><strong>you</strong>, as PO, approving it: where the build starts</td><td>Part 1</td></tr>
     <tr><td><strong>In Progress</strong></td><td><code>/implement-story</code>: tests first, then code</td><td>Part 3</td></tr>
     <tr><td><strong>In Review</strong></td><td><code>/implement-story</code> when everything is green</td><td>Part 3</td></tr>
     <tr><td><strong>In QA</strong></td><td><code>/review-pr</code> approves</td><td>Part 3</td></tr>
     <tr><td><strong>In Acceptance</strong></td><td><code>/qa-evidence</code> when every criterion passes</td><td>Part 3</td></tr>
     <tr><td><strong>Done</strong></td><td><strong>you</strong>, as PO: drag the card to Done</td><td>Part 3</td></tr>
     </tbody></table>
-    <p>The board knows three roles, picked at its top: a <strong>Developer</strong> moves New, In Progress
-    and In Review; <strong>QA</strong> moves In Review, In QA and In Acceptance; a <strong>PO</strong> moves
-    In Acceptance and Done. The skills move as Developer and QA, so only a person can reach Done.
-    Anything sent back goes to <strong>In Progress</strong>, with a reason. The story text belongs to the product
-    owner: you never edit it. A story that looks wrong is a question for them, not an edit.</p></div>
-  <div class="step-section"><div class="step-section-title">Check the backlog is ready</div><p>Before building anything, check the stories are complete and linked. In Part 4 this becomes step 0 of <code>/implement</code>.</p><div class="prompt-box"><span class="prompt-label">Prompt</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">Check the stories in docs/ are ready to build, without changing anything. Every stories file must link back to its epic, and every epic's Stories list must link to stories that exist. Every Must Have requirement (R1, R2…) in the PRD must be in some story's Covers line, and every Covers ID must exist in the PRD. Every epic and story needs a Work Item key that's on the board in docs/tracker/board-data.js. List any failures, then any non-functional requirements (NF…) that no story covers, as warnings.</div></div></div>
+    <p>The board is the same in every track, with all eight columns; this track picks up where the
+    product track ends, at Ready for Approval. It knows four roles, picked at its top: a <strong>Designer</strong> moves New and Ready for
+    Approval; a <strong>Developer</strong> moves New, Ready for Dev (out of it), In Progress and In Review;
+    <strong>QA</strong> moves In Review, In QA and In Acceptance; a <strong>PO</strong> approves (Ready for
+    Approval to Ready for Dev) and accepts (In Acceptance to Done). The skills move as Developer and QA,
+    so only a person can approve or reach Done.
+    Anything sent back goes to <strong>In Progress</strong>, with a reason. The stories and their designs belong
+    to the product owner: you never edit them. A story or a screen that looks wrong is a question for them,
+    not an edit.</p></div>
+  <div class="step-section"><div class="step-section-title">Check the backlog is ready</div><p>Before building anything, check the stories are complete and linked. In Part 4 this becomes step 0 of <code>/implement</code>.</p><div class="prompt-box"><span class="prompt-label">Prompt</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">Check the stories in docs/ are ready to build, without changing anything. Every stories file must link back to its epic, and every epic's Stories list must link to stories that exist. Every Must Have requirement (R1, R2…) in the PRD must be in some story's Covers line, and every Covers ID must exist in the PRD. Every epic and story needs a Work Item key that's on the board in docs/tracker/board-data.js. List any failures, then, as warnings, any non-functional requirements (NF…) that no story covers and any ticket without a design whose files exist.</div></div></div>
   <div class="callout"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg><span>You should see a pass, with NF5–NF8 as warnings. Those are constraints on every story (reuse the existing API, delivery speed, scale, accessibility), not work for one story, so the review checks them every time.</span></div>
-  <ul class="checklist"><li onclick="toggleCheck(this)">Opened the board and found the ten stories in New</li><li onclick="toggleCheck(this)">Followed a card to its story, and the story to its PRD requirements</li><li onclick="toggleCheck(this)">Ran the backlog check: pass, with NF5–NF8 as warnings</li></ul>
+  <div class="step-section"><div class="step-section-title">Approve the backlog</div><p>The product owner's sign-off is what lets a story be built: the skills you write won't touch a
+    story still in Ready for Approval. Put your name at the top of the board and pick <strong>PO</strong>.
+    Open each story: its criteria next to its screens. If you're happy with it, drag it to
+    <strong>Ready for Dev</strong>. Approve <strong>Epic 1 and Epic 2</strong> (five stories): Parts 3 and 4
+    build them. Leave Epics 3 and 4 in Ready for Approval: in Part 5, your approval is what starts the
+    factory.</p>
+    <p>A story you'd change stays where it is, with a comment saying what's wrong: in a team that goes
+    back to the product owner (the product track's <code>/design</code> reads new comments), and you
+    never edit it here.</p></div>
+  <ul class="checklist"><li onclick="toggleCheck(this)">Opened the board and found the ten X Clone stories, and Polls, in Ready for Approval</li><li onclick="toggleCheck(this)">Followed a card to its story, and the story to its PRD requirements</li><li onclick="toggleCheck(this)">Opened a story's design on the board, full size</li><li onclick="toggleCheck(this)">Ran the backlog check: pass, with NF5–NF8 as warnings</li><li onclick="toggleCheck(this)">Approved Epics 1 and 2 as PO (five stories in Ready for Dev); Epics 3 and 4 still wait</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>
         </div>
@@ -1893,7 +1918,7 @@ Write each one with exactly this content (the ==== lines only show where each fi
 ==== SKILL.md ====
 ---
 name: implement-story
-description: Build one story from the board, test-first: a Playwright test per acceptance criterion, then the code, looping until every test is green. Moves it New → In Progress → In Review.
+description: Build one story from the board, test-first: a Playwright test per acceptance criterion, then the code, looping until every test is green. Moves it Ready for Dev (or New) → In Progress → In Review.
 argument-hint: &lt;story key, e.g. XC-5&gt;
 ---
 
@@ -1912,8 +1937,14 @@ worked breaks. Usage: `/implement-story &lt;KEY&gt;`. Run from the repository ro
    in `docs/stories/` (the item's `source`). Read its acceptance criteria, its `Covers` IDs and
    the PRD lines they point to, including the PRD's Non-Functional Requirements and Out of
    Scope. If the key isn't on the board, stop and say so. If the ticket is In Acceptance or Done,
-   stop: there's nothing to build.
-2. **Start.** Move the ticket to **In Progress** and comment `Started` with the commit you start
+   stop: there's nothing to build. If it's in **Ready for Approval**, stop too: the product owner
+   hasn't approved it yet. Say so, and that a PO approves it by dragging it to Ready for Dev.
+   Then read its **design**: the ticket's `design` names the design note (`docs/designs/&lt;EPIC&gt;/`)
+   and the screens this story needs. Read the note's sections for those screens and open each
+   mockup. The build follows the design (layout, states, wording); where the design and the
+   story disagree, the story wins, and you say so in the hand-over.
+2. **Start.** Move the ticket to **In Progress** (from Ready for Dev, where the PO's approval put it,
+   or from New) and comment `Started` with the commit you start
    from (`git rev-parse --short HEAD`). That commit is the story's base: the review compares
    against it.
 3. **Write the tests first.** Create `src/frontend/e2e/&lt;key&gt;.spec.ts` (key in lower case, for
@@ -1922,7 +1953,7 @@ worked breaks. Usage: `/implement-story &lt;KEY&gt;`. Run from the repository ro
    `expect` from `./fixtures`. Wrap each user action in `evidence.step("…", …)` with a short
    caption: the QA videos show these. Each test must check what its criterion says, not
    something easier.
-4. **Build.** Change the app in `src/frontend/src/` following `CLAUDE.md`: reuse
+4. **Build.** Change the app in `src/frontend/src/` following the design and `CLAUDE.md`: reuse
    `components/ui/` and the `queries/` pattern, and keep the existing code style. Add Vitest
    tests for any logic you add. Never edit generated files or the story text.
 5. **Verify.** From `src/frontend` (dev server running, sign-in saved with `pnpm e2e:login`), run
@@ -1964,10 +1995,11 @@ curl -s -X POST http://localhost:PORT/api/items/XC-5/status \
   -d '{"status":"In Progress","from":"New","role":"Developer","author":"Claude"}'
 ```
 
-- `status`: one of `New`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
+- `status`: one of `New`, `Ready for Approval`, `Ready for Dev`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
 - `from`: the column you expect the ticket to be in now.
 - `role`: `Developer` for `/implement-story`; `QA` for `/review-pr` and `/qa-evidence`. The board
-  enforces who may move what: a Developer moves between New, In Progress and In Review; QA moves
+  enforces who may move what: a story whose design is saved moves to Ready for Approval by itself; only
+  a PO (a person) moves it on to Ready for Dev, which is their approval; a Developer moves between New, Ready for Dev, In Progress and In Review; QA moves
   between In Review, In QA and In Acceptance, and pushes back to In Progress; only a PO (a
   person) moves a ticket to Done.
 - Pushing back to In Progress needs `"comment"`: the reason, which becomes the to-do list.
@@ -2041,6 +2073,8 @@ with fresh eyes, and without the builder's reasoning. Usage: `/review-pr &lt;KEY
 3. **Review with fresh eyes.** Start a general-purpose subagent, not a fork, with
    `reviewers/code-reviewer.md` as its instructions. Give it only:
    - the story's heading in `docs/stories/`, with its acceptance criteria
+   - the story's design: the screens its ticket's `design` lists, and their sections of the
+     design note
    - the PRD's Non-Functional Requirements section
    - `CLAUDE.md`
    - the diff and the commit messages
@@ -2064,8 +2098,8 @@ with fresh eyes, and without the builder's reasoning. Usage: `/review-pr &lt;KEY
 # Code reviewer
 
 You review one story's change set for the X Clone frontend. You did not write it. Read only what
-you were given: the story, the PRD's non-functional requirements, `CLAUDE.md`, the diff and the
-commit messages.
+you were given: the story, its design, the PRD's non-functional requirements, `CLAUDE.md`, the
+diff and the commit messages.
 
 ## Check, in this order
 
@@ -2073,7 +2107,9 @@ commit messages.
    acceptance criterion. It must check what the criterion says, not something easier. For
    example, "shows an error and stays signed out" needs both the error and the signed-out state.
    A criterion with no test, or with a weak one, is **blocking**.
-2. **The code does what the story asks**, and nothing the PRD puts out of scope.
+2. **The code does what the story asks**, and nothing the PRD puts out of scope. It follows the
+   design: its screens, states and wording. A state the design shows and the build leaves out is
+   **blocking**; small visual differences are non-blocking.
 3. **Non-functional requirements** (NF IDs). They apply to every story, even ones no story
    covers: for example, reuse the existing API with no new backend work, work on desktop and
    phone widths, and keep everything behind sign-in. A clear breach is **blocking**.
@@ -2119,10 +2155,11 @@ curl -s -X POST http://localhost:PORT/api/items/XC-5/status \
   -d '{"status":"In Progress","from":"New","role":"Developer","author":"Claude"}'
 ```
 
-- `status`: one of `New`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
+- `status`: one of `New`, `Ready for Approval`, `Ready for Dev`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
 - `from`: the column you expect the ticket to be in now.
 - `role`: `Developer` for `/implement-story`; `QA` for `/review-pr` and `/qa-evidence`. The board
-  enforces who may move what: a Developer moves between New, In Progress and In Review; QA moves
+  enforces who may move what: a story whose design is saved moves to Ready for Approval by itself; only
+  a PO (a person) moves it on to Ready for Dev, which is their approval; a Developer moves between New, Ready for Dev, In Progress and In Review; QA moves
   between In Review, In QA and In Acceptance, and pushes back to In Progress; only a PO (a
   person) moves a ticket to Done.
 - Pushing back to In Progress needs `"comment"`: the reason, which becomes the to-do list.
@@ -2242,10 +2279,11 @@ curl -s -X POST http://localhost:PORT/api/items/XC-5/status \
   -d '{"status":"In Progress","from":"New","role":"Developer","author":"Claude"}'
 ```
 
-- `status`: one of `New`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
+- `status`: one of `New`, `Ready for Approval`, `Ready for Dev`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
 - `from`: the column you expect the ticket to be in now.
 - `role`: `Developer` for `/implement-story`; `QA` for `/review-pr` and `/qa-evidence`. The board
-  enforces who may move what: a Developer moves between New, In Progress and In Review; QA moves
+  enforces who may move what: a story whose design is saved moves to Ready for Approval by itself; only
+  a PO (a person) moves it on to Ready for Dev, which is their approval; a Developer moves between New, Ready for Dev, In Progress and In Review; QA moves
   between In Review, In QA and In Acceptance, and pushes back to In Progress; only a PO (a
   person) moves a ticket to Done.
 - Pushing back to In Progress needs `"comment"`: the reason, which becomes the to-do list.
@@ -2306,12 +2344,13 @@ While you're creating this skill, don't ask me follow-up questions and don't run
         </div>
         <div class="step-body">
           
-  <p>Open XC-5 on the board and watch the videos. At the top of the board, type your name and pick
+  <p>Open XC-5 on the board and watch the videos next to its design: the same screens, the same
+    states? At the top of the board, type your name and pick
     <strong>PO</strong>, then drag XC-5 to <strong>Done</strong>. If something isn't right, drag it back
     to <strong>In Progress</strong> instead: the board asks why, and your reason becomes a comment that
     <code>/implement-story</code> reads as its to-do list. (Keyboard: focus the card and press ← or →.)</p>
   <div class="callout"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg><span>No skill ever moves a ticket to Done. Deciding that the work is what was asked for stays with a person.</span></div>
-  <ul class="checklist"><li onclick="toggleCheck(this)">Watched the evidence videos</li><li onclick="toggleCheck(this)">Dragged XC-5 to Done</li></ul>
+  <ul class="checklist"><li onclick="toggleCheck(this)">Watched the evidence videos against the design</li><li onclick="toggleCheck(this)">Dragged XC-5 to Done</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>
         </div>
@@ -2448,7 +2487,7 @@ Write each one with exactly this content (the ==== lines only show where each fi
 ==== SKILL.md ====
 ---
 name: implement
-description: Take stories from the board to In Acceptance with no human in between: check the backlog, then implement-story, review-pr and qa-evidence for one story, or every New story of an epic.
+description: Take stories from the board to In Acceptance with no human in between: check the backlog, then implement-story, review-pr and qa-evidence for one story, or every story of an epic.
 argument-hint: "[story key | --epic N]"
 ---
 
@@ -2479,10 +2518,14 @@ one the run is **unattended**.
 
 ## Step 1: pick the stories
 
-- **A key** (`/implement XC-7`): that story. If it's In Acceptance or Done, stop and say so.
-- **`--epic N`**, the small factory: every story of epic N that is **New** or **In Progress**,
-  in story order.
-- **Nothing:** the first **New** story on the board, in story order.
+- **A key** (`/implement XC-7`): that story. If it's In Acceptance or Done, stop and say so. If
+  it's in **Ready for Approval**, stop: the product owner hasn't approved it yet (a PO drags it to
+  Ready for Dev).
+- **`--epic N`**, the small factory: every story of epic N that is **Ready for Dev**, **New** or
+  **In Progress**, in story order. A story still in **Ready for Approval** is skipped: list it as
+  waiting for the product owner's approval.
+- **Nothing:** the first **Ready for Dev** story on the board, in story order; if there is none,
+  the first **New** one.
 
 ## Step 2: run each story
 
@@ -2523,7 +2566,7 @@ linked. Read the files; never fix them. Anything broken goes back to the product
 
 Inputs: the PRD in `docs/prds/`, the epics file in `docs/epics/`, the stories files in
 `docs/stories/`, and `docs/tracker/board-data.js`. If there's more than one slug, check the one
-whose stories are on the board.
+the tickets you were given come from (each board item's `source` names its file).
 
 ## Failures (stop the run)
 
@@ -2533,14 +2576,16 @@ whose stories are on the board.
 3. A **Must Have** requirement (`R1`, `R2`…) that no story lists in `**Covers:**`.
 4. A `**Covers:**` ID that isn't in the PRD.
 5. An epic or story heading without a `**Work Item:**` key, or the same key twice.
-6. A key that isn't in `board-data.js`, or an item whose `status` isn't one of: New, In Progress,
-   In Review, In QA, In Acceptance, Done.
+6. A key that isn't in `board-data.js`, or an item whose `status` isn't one of: New, Ready for Approval,
+   Ready for Dev, In Progress, In Review, In QA, In Acceptance, Done.
 
 ## Warnings (list them, go on)
 
 - A non-functional requirement (`NF1`…) that no story covers. These are constraints on every
   story, and the review checks them.
 - A Nice to Have (`N1`…) that no story covers.
+- An epic or story with no `design` on its ticket, or a design file that doesn't exist. The build
+  then has only the words to go on.
 
 ## Report
 
@@ -2573,10 +2618,11 @@ curl -s -X POST http://localhost:PORT/api/items/XC-5/status \
   -d '{"status":"In Progress","from":"New","role":"Developer","author":"Claude"}'
 ```
 
-- `status`: one of `New`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
+- `status`: one of `New`, `Ready for Approval`, `Ready for Dev`, `In Progress`, `In Review`, `In QA`, `In Acceptance`, `Done`.
 - `from`: the column you expect the ticket to be in now.
 - `role`: `Developer` for `/implement-story`; `QA` for `/review-pr` and `/qa-evidence`. The board
-  enforces who may move what: a Developer moves between New, In Progress and In Review; QA moves
+  enforces who may move what: a story whose design is saved moves to Ready for Approval by itself; only
+  a PO (a person) moves it on to Ready for Dev, which is their approval; a Developer moves between New, Ready for Dev, In Progress and In Review; QA moves
   between In Review, In QA and In Acceptance, and pushes back to In Progress; only a PO (a
   person) moves a ticket to Done.
 - Pushing back to In Progress needs `"comment"`: the reason, which becomes the to-do list.
@@ -2633,32 +2679,34 @@ While you're creating this skill, don't ask me follow-up questions and don't run
          PART 5
          ============================================================ -->
       <div class="part-header">
-        <h2>Part 5: The Small Factory</h2>
-        <p>A whole epic, while you do something else. <strong>(~55 min)</strong></p>
+        <h2>Part 5: The Factory</h2>
+        <p>Approve a story, and the board builds it while you do something else. <strong>(~55 min)</strong></p>
       </div>
       <article class="step-card" data-feature="13">
         <div class="step-header" onclick="toggleCard(this.parentElement)">
           <div class="step-header-left">
             <span class="step-number">13</span>
             <div class="step-title-group">
-              <div class="step-title">A whole epic, unattended</div>
-              <div class="step-desc"><code>/implement --epic 3</code>: likes, retweets and inline replies</div>
+              <div class="step-title">Switch the factory on</div>
+              <div class="step-desc">Approve Epic 3 and the board builds it, one story at a time</div>
             </div>
           </div>
           <div class="step-header-right"><span class="step-time">~40 min</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></div>
         </div>
         <div class="step-body">
           
-  <p>The small factory: three stories, built, reviewed and evidenced one after another while you do
-    something else. Each one builds on the last, and each one has to pass every earlier story's tests.</p>
-  <div class="prompt-box"><span class="prompt-label">Claude Code</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">/implement --epic 3</div></div>
-  <p><span class="only-terminal">Keep the terminal open.</span><span class="only-desktop">Keep the desktop app open; the run streams in the Code tab.</span> While it
-    runs, watch the board: cards move on their own, and video comments appear. When a story reaches
-    <strong>In Acceptance</strong>, review its evidence and accept it, or send it back, without waiting
-    for the run to end.</p>
+  <p>Until now you started every build yourself. In a factory, the product owner's approval is the start
+    button: the moment a story lands in <strong>Ready for Dev</strong>, the board claims it (Ready for Dev
+    to In Progress) and runs <code>node factory.mjs &lt;KEY&gt;</code>, which runs your <code>/implement</code>
+    in Claude Code with nobody at the keyboard (<code>claude -p</code>), one story at a time. Its steps
+    scroll in the board's terminal, and the story's line on the board becomes an assembly line: click a
+    station to read its log, live or afterwards.</p>
+  <div class="step-section"><div class="step-section-title">1. Read the allowlist</div><p>Nobody is there to approve commands, so the factory runs on an <strong>allowlist</strong> instead of prompts: the repo ships it as <code>.claude/factory-settings.json.example</code>, and the factory won't start without the real file.</p><div class="prompt-box"><span class="prompt-label">Prompt</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">Read factory.mjs and .claude/factory-settings.json.example. In 8 lines: how the board starts a build and what factory.mjs runs, what the allowlist lets the unattended session do, what it denies and why, and what happens when a run ends with the story still In Progress.</div></div></div>
+  <div class="step-section"><div class="step-section-title">2. Switch it on</div><p>From the repo root:</p><div class="prompt-box"><span class="prompt-label">Terminal</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">cp .claude/factory-settings.json.example .claude/factory-settings.json</div></div><p>The board's header says <em>Factory on</em>. It picks up only stories a PO approves: Parts 3 and 4 built Epics 1 and 2, so nothing is waiting in Ready for Dev and nothing starts (a story you left there is built first).</p></div>
+  <div class="step-section"><div class="step-section-title">3. Approve Epic 3</div><p>As <strong>PO</strong>, open XC-10, XC-11 and XC-12 (likes, retweets, inline replies), check each one's criteria and screens, and drag them to <strong>Ready for Dev</strong>. The board takes XC-10 first and the next one when the factory is free; each card says who has it. When a story reaches <strong>In Acceptance</strong>, review its evidence and accept it, or send it back, without waiting for the others.</p></div>
   <div class="callout"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg><span>Epic 3 is the hard one, and it's where the loop earns its keep. Liking and unliking quickly is a real race condition, and a test can pass and fail by turns. Flaky isn't fixed: the loop reads the Playwright trace (<code>pnpm exec playwright show-trace</code>) to find out why, and you can too. Expect XC-10 to take several rounds.</span></div>
-  <div class="callout"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg><span>This is what the large-codebase track scales up: a design and spec stage, an MCP board instead of curl, and a notification when a ticket waits for you.</span></div>
-  <ul class="checklist"><li onclick="toggleCheck(this)">Epic 3's three stories reached In Acceptance</li><li onclick="toggleCheck(this)">Reviewed the evidence and accepted (or sent back) each one</li></ul>
+  <div class="callout"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg><span>A story went back to <strong>New</strong>, marked <em>Factory stopped</em>? The run ended without finishing, so the board put it back with the factory's message as a comment and the log's path (<code>docs/tracker/factory-logs/</code>). Fix what it says, then approve it again. Nothing starts at all: check the header (is the factory on?) and that the app and the saved sign-in are there, as in Getting started.</span></div>
+  <ul class="checklist"><li onclick="toggleCheck(this)">Read the allowlist, then switched the factory on</li><li onclick="toggleCheck(this)">Approved Epic 3: the board built its three stories one after another, with no command from you</li><li onclick="toggleCheck(this)">Reviewed the evidence and accepted (or sent back) each one</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>
         </div>
@@ -2676,15 +2724,15 @@ While you're creating this skill, don't ask me follow-up questions and don't run
         </div>
         <div class="step-body">
           
-  <p>As PO, drag a story from <strong>In Acceptance</strong> back to <strong>In Progress</strong> and give a concrete
+  <p>As PO, drag a story from <strong>In Acceptance</strong> back to <strong>Ready for Dev</strong> and give a concrete
     change to one of its criteria as the reason, for example, for XC-10's AC3: &ldquo;when a like fails, the message
-    should say <em>Couldn't save your like. Try again.</em>, not a generic error&rdquo;. Then run it again:</p>
-  <div class="prompt-box"><span class="prompt-label">Claude Code</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">/implement XC-10</div></div>
+    should say <em>Couldn't save your like. Try again.</em>, not a generic error&rdquo;. That's all: the factory
+    takes it again by itself.</p>
   <p><code>/implement-story</code> reads your comment as its to-do list, tightens that criterion's test
     (it stays <code>AC3</code>, so QA maps its new video to the same criterion), fixes the code, and the story
     goes through review and QA again. A send-back that adds behaviour no criterion covers is a new story:
     a question for the product owner, not a send-back.</p>
-  <ul class="checklist"><li onclick="toggleCheck(this)">Sent a story back with a concrete change</li><li onclick="toggleCheck(this)">It came back to In Acceptance with new evidence for the change</li></ul>
+  <ul class="checklist"><li onclick="toggleCheck(this)">Sent a story back with a concrete change</li><li onclick="toggleCheck(this)">The factory took it again, and it came back to In Acceptance with new evidence for the change</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>
         </div>
@@ -2713,10 +2761,11 @@ While you're creating this skill, don't ask me follow-up questions and don't run
     <li><strong>Four skills, each a folder:</strong> <code>implement-story</code> (tests first, the factory loop),
       <code>review-pr</code> (a fresh-eyes subagent), <code>qa-evidence</code> (a video per criterion),
       and <code>implement</code>, which runs them with no human in between.</li>
-    <li><strong>One board</strong> with six states, from New to Done, that every role on the team can read.</li>
-    <li><strong>One human step:</strong> acceptance.</li>
+    <li><strong>A factory:</strong> the board runs <code>/implement</code> on every story a PO approves, unattended, on an allowlist.</li>
+    <li><strong>One board</strong> with eight states, from New to Done, the same in every track, that every role on the team can read.</li>
+    <li><strong>Two human steps:</strong> approval and acceptance.</li>
   </ul>
-  <div class="step-section"><div class="step-section-title">Next: the large-codebase track</div><p>The same pipeline on a codebase too big to read whole: a codebase map and explorer agent, path-scoped rules, a design and spec stage before building, an MCP server for the board, and a factory that runs while you're away.</p></div>
+  <div class="step-section"><div class="step-section-title">Next: the large-codebase track</div><p>The same factory on a codebase too big to read whole: layered CLAUDE.md files and deny rules, a codebase map and an explorer agent, path-scoped skills, hooks, code intelligence, an MCP server for the board, and a setup a team can own.</p></div>
   <ul class="checklist"><li onclick="toggleCheck(this)">Can explain where each of the four skills hands over to the next</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>
@@ -2744,7 +2793,7 @@ While you're creating this skill, don't ask me follow-up questions and don't run
           
   <p>Epic 4 covers theming and device support. Its second story leans on a non-functional requirement
     (NF2, browser support), so watch how the review checks it.</p>
-  <div class="prompt-box"><span class="prompt-label">Claude Code</span><button class="copy-btn" onclick="copyText(this)">Copy</button><div class="prompt-content">/implement --epic 4</div></div>
+  <p>As PO, approve XC-13 and XC-14: the factory builds them.</p>
   <ul class="checklist"><li onclick="toggleCheck(this)">Epic 4 reached In Acceptance</li><li onclick="toggleCheck(this)">The review mentioned the phone-width constraint</li></ul>
 
           <button class="complete-btn" onclick="toggleComplete(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg> Mark as Completed</button>

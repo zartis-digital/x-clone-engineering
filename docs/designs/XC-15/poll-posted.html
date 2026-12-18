@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A posted poll at the top of the timeline — XC-20, XC-21</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">Home</h1>
+
+        <div class="xc-composer" style="border:1px solid var(--border);border-radius:16px;">
+          <span class="xc-avatar">AL</span>
+          <div class="xc-grow">
+            <div class="xc-text" style="color:var(--text-secondary);padding:4px 0;">What's happening?</div>
+            <div class="xc-composer-tools">
+              <div class="xc-inline">
+                <button class="xc-btn ghost">Image</button>
+                <button class="xc-btn ghost">Poll</button>
+              </div>
+              <div class="xc-inline">
+                <span class="xc-counter">0</span>
+                <button class="xc-btn disabled">Post</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="xc-note">Straight after posting, the composer is empty again and the new poll tweet is the first thing in the timeline.</span>
+
+        <!-- MAIN STATE: the poll tweet, just posted, author has not voted -->
+        <article class="xc-tweet" style="margin-top:12px;">
+          <span class="xc-avatar">AL</span>
+          <div class="xc-tweet-body">
+            <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · now</span></div>
+            <div class="xc-text">Settling this once and for all.</div>
+
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <div style="border:1px solid var(--accent);border-radius:9999px;padding:10px 16px;text-align:center;color:var(--accent);font-weight:600;">Tabs</div>
+              <div style="border:1px solid var(--accent);border-radius:9999px;padding:10px 16px;text-align:center;color:var(--accent);font-weight:600;">Spaces</div>
+              <div style="border:1px solid var(--accent);border-radius:9999px;padding:10px 16px;text-align:center;color:var(--accent);font-weight:600;">It depends on the language</div>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">Closes in 1 day</div>
+
+            <div class="xc-actions"><span>0 replies</span><span>0 retweets</span><span>0 likes</span></div>
+          </div>
+        </article>
+        <span class="xc-note">The tweet shows name, handle, time, text and the poll — and its reply, retweet and like controls are the ordinary ones, unchanged (XC-22).</span>
+
+        <article class="xc-tweet">
+          <span class="xc-avatar">GH</span>
+          <div class="xc-tweet-body">
+            <div class="xc-byline"><span class="xc-name">Grace Hopper</span><span class="xc-handle">@grace · 2h</span></div>
+            <div class="xc-text">The most damaging phrase in the language is "we've always done it this way".</div>
+            <div class="xc-actions"><span>8 replies</span><span class="on-retweet">34 retweets</span><span class="on-like">287 likes</span></div>
+          </div>
+        </article>
+
+        <span class="xc-note">Below it, the timeline carries on as before: newest first, loading more as you scroll.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame">
+          <span class="xc-frame-label">The closing time, fixed at posting (XC-20)</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">AL</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 4h</span></div>
+              <div class="xc-text">Settling this once and for all.</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <div style="border:1px solid var(--accent);border-radius:9999px;padding:10px 16px;text-align:center;color:var(--accent);font-weight:600;">Tabs</div>
+                <div style="border:1px solid var(--accent);border-radius:9999px;padding:10px 16px;text-align:center;color:var(--accent);font-weight:600;">Spaces</div>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">Closes in 20 hours</div>
+            </div>
+          </article>
+          <span class="xc-note">The same poll four hours later. The closing time hasn't moved; only the remaining time counts down.</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A poll before you vote — XC-22</title>
+    <link rel="stylesheet" href="../../../design/x-clone-kit.css" />
+  </head>
+  <body>
+    <div class="xc-page">
+      <header class="xc-topbar">
+        <span class="xc-brand">X clone</span>
+        <div class="xc-segmented">
+          <button class="on">Light</button><button>Dim</button><button>Dark</button>
+        </div>
+      </header>
+
+      <div class="xc-column">
+        <h1 style="font-size:20px;font-weight:800;margin:0 0 12px;">Home</h1>
+
+        <!-- MAIN STATE: an open poll the reader has not voted in -->
+        <article class="xc-tweet">
+          <span class="xc-avatar">AL</span>
+          <div class="xc-tweet-body">
+            <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 4h</span></div>
+            <div class="xc-text">Settling this once and for all.</div>
+
+            <div class="xc-stack" style="gap:8px;margin-top:12px;">
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Tabs</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Spaces</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">It depends on the language</button>
+            </div>
+            <div class="xc-hint" style="margin-top:8px;">Closes in 20 hours</div>
+
+            <div class="xc-actions"><span>14 replies</span><span class="on-retweet">6 retweets</span><span class="on-like">92 likes</span></div>
+          </div>
+        </article>
+        <span class="xc-note">No percentages, no bars, no counts anywhere before you vote — only the choices and the time left. Reply, retweet and like are the ordinary controls, in their ordinary place.</span>
+
+        <article class="xc-tweet">
+          <span class="xc-avatar">GH</span>
+          <div class="xc-tweet-body">
+            <div class="xc-byline"><span class="xc-name">Grace Hopper</span><span class="xc-handle">@grace · 5h</span></div>
+            <div class="xc-text">Shipped the compiler. It compiles.</div>
+            <div class="xc-media" style="height:160px;background:var(--bg-secondary);border-radius:16px;"></div>
+            <div class="xc-actions"><span>3 replies</span><span class="on-retweet">11 retweets</span><span class="on-like">140 likes</span></div>
+          </div>
+        </article>
+        <span class="xc-note">A poll tweet sits in the timeline next to ordinary tweets and loads with them as you scroll — it is not a different kind of card.</span>
+      </div>
+
+      <div class="xc-frames">
+        <div class="xc-frame">
+          <span class="xc-frame-label">Long choices wrap, nothing is hidden (XC-22)</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">GH</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Grace Hopper</span><span class="xc-handle">@grace · 1h</span></div>
+              <div class="xc-text">How should we spend the last week of the quarter?</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:16px;width:100%;height:auto;padding:10px 16px;white-space:normal;text-align:left;">Finish the migration we started in March and stop talking about it</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:16px;width:100%;height:auto;padding:10px 16px;white-space:normal;text-align:left;">Pay down the test suite so the next quarter is calmer</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Neither, ship the thing</button>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">Closes in 6 hours</div>
+            </div>
+          </article>
+          <span class="xc-note">A choice too long for one line wraps and the option grows. It is never truncated, and no choice is dropped — the corner radius relaxes so wrapped text doesn't sit in a pill.</span>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Two choices, the smallest poll (XC-22)</span>
+          <article class="xc-tweet">
+            <span class="xc-avatar">AL</span>
+            <div class="xc-tweet-body">
+              <div class="xc-byline"><span class="xc-name">Ada Lovelace</span><span class="xc-handle">@ada · 20m</span></div>
+              <div class="xc-text">Quick one.</div>
+              <div class="xc-stack" style="gap:8px;margin-top:12px;">
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Yes</button>
+                <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">No</button>
+              </div>
+              <div class="xc-hint" style="margin-top:8px;">Closes in 4 hours</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="xc-frame">
+          <span class="xc-frame-label">Keyboard focus on a choice (XC-22)</span>
+          <div style="padding:12px;">
+            <div class="xc-stack" style="gap:8px;">
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">Tabs</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;outline:2px solid var(--accent);outline-offset:2px;">Spaces</button>
+              <button class="xc-btn outline" style="border-color:var(--accent);color:var(--accent);border-radius:9999px;width:100%;">It depends on the language</button>
+            </div>
+          </div>
+          <span class="xc-note">Focus is visible on the choice itself. A screen reader reads the tweet's text as the poll's question, then "Spaces, choice 2 of 3", then "Closes in 20 hours".</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
