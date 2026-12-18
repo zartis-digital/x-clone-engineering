@@ -8,8 +8,8 @@ The X Clone engineering workshop. The backlog is ready: ten user stories in four
 PRD behind them and a design for every screen, are in `docs/` and on the team's board, all in **Ready for Approval**: where the product track ends, written and designed. You approve them as
 the product owner (Part 1), then, like a developer joining the team, you take it from there. Next to
 them waits **Polls** (XC-15 to XC-31), the feature the product track's discovery designed last, from
-the brief in the board's Briefs box: the next feature. It can't be built yet: the shared API has no
-polls (the PRD's first open question), and the factory stops and says so if you approve one.
+the brief in the board's Briefs box: the next feature. It can't be built until the shared API has
+polls (the PRD's first open question; the backend's `feature/workshop-features` adds them), and the factory stops and says so if you approve one.
 
 You build Claude Code skills that take a story to **In Acceptance** on their own. They write a
 Playwright test for every acceptance criterion, build until every test is green (including all
