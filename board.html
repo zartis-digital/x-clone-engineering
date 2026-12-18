@@ -1089,10 +1089,21 @@
       }
 
       function showEmpty() {
-        showNotice("empty", "No work items yet", [
-          "Run /sync-to-board on an epics file and choose “Local board (offline)”.",
-          "Then reload this page.",
-        ]);
+        showNotice("empty", "No work items yet", serverOnline && factory
+          ? ["Drop a brief in the Briefs box above and press Start discovery: the stories appear here as they're written.",
+             "Or run /sync-to-board on an epics file."]
+          : ["Run /sync-to-board on an epics file and choose “Local board (offline)”.", "Then reload this page."]);
+        // Live, the Briefs box and the run lines still belong above it: a fresh folder starts with a brief.
+        const briefs = el("div", "briefsbox");
+        briefs.id = "briefs";
+        briefs.hidden = true;
+        const pipes = el("div", "pipes");
+        pipes.id = "pipelines";
+        pipes.hidden = true;
+        board.prepend(briefs, pipes);
+        briefsJson = "";
+        if (typeof updateTiming === "function") updateTiming();
+        refreshBriefs(true);
       }
 
       function showBroken(detail) {
