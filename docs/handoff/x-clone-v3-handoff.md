@@ -9,7 +9,7 @@ owner. Building only changes the board state (status and comments, through `boar
 - **Source commit:** product branch `feature/design-stage` (designs added); before that, `1d1f913`,
   merged to `main` as `f79f6bb` (PR #1). Replace with the merge commit once the design stage is merged
 - **Copied:** 2026-11-13
-- **Contract:** hand-off contract v0.5 (eight states; a design per epic, on every ticket; the stories
+- **Contract:** hand-off contract v0.5.3 (eight states; a design per epic, on every ticket; the stories
   designed, in Ready for Approval, where the product track ends)
 - **Path change:** `examples/…` became `docs/…` in links, board sources and design paths
 - **Status:** every story is in Ready for Approval, as the product track leaves it (contract v0.5.2 §2);
@@ -19,7 +19,7 @@ owner. Building only changes the board state (status and comments, through `boar
 |---|---|
 | `design/README.md` | `0f33598a9910` |
 | `design/screen-template.html` | `d569f4ac4fab` |
-| `design/x-clone-kit.css` | `88bead263816` |
+| `design/x-clone-kit.css` | `52b6c0861af2` |
 | `docs/designs/XC-1/design.md` | `6c9e563abe68` |
 | `docs/designs/XC-1/sign-in.html` | `cfb88e21446f` |
 | `docs/designs/XC-1/sign-up.html` | `4a83a383a51a` |
@@ -39,7 +39,7 @@ owner. Building only changes the board state (status and comments, through `boar
 | `docs/stories/x-clone-v3-epic-2-stories.md` | `e988ce87ed17` |
 | `docs/stories/x-clone-v3-epic-3-stories.md` | `d84e5d4dc684` |
 | `docs/stories/x-clone-v3-epic-4-stories.md` | `f39618094718` |
-| `docs/tracker/board-data.js` | `5c84404333a4` |
+| `docs/tracker/board-data.js` | `57558c756160` |
 | `docs/tracker/tracker.md` | `5d940b75a38e` |
 
 Instructors update this backlog through `x-clone-program` (`PROPAGATE.md`); never edit these

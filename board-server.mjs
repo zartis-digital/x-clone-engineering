@@ -100,7 +100,7 @@ import { fileURLToPath } from "node:url"
 
 // Bump when the API changes. The board page and the run-clock hook compare it with what they expect,
 // so a server left running from an older checkout is noticed instead of silently 404ing.
-const BOARD_VERSION = "2026-12-17.align"
+const BOARD_VERSION = "2026-12-18.align"
 
 const args = process.argv.slice(2)
 const argValue = (name) => {
@@ -1224,7 +1224,7 @@ async function listBriefs() {
 async function startDiscovery(name, slug) {
   if (!fs.existsSync(FACTORY)) throw new HttpError(409, "This repo has no factory.mjs: run /discovery in Claude instead")
   const settings = path.join(ROOT, ".claude", "discovery-settings.json")
-  if (!fs.existsSync(settings) && !fs.existsSync(FACTORY_SETTINGS)) throw new HttpError(409, "No .claude/discovery-settings.json in this repo")
+  if (!fs.existsSync(settings)) throw new HttpError(409, "No .claude/discovery-settings.json in this repo: discovery isn't run from this board")
   const t0 = await readTiming()
   const busy = t0.runs.find((r) => r.brief === `${BRIEFS_REL}/${name}` && r.pid && alive(r.pid))
   if (busy) throw new HttpError(409, `Discovery for ${name} is already running`)
@@ -1481,7 +1481,9 @@ function factoryState() {
     : !fs.existsSync(FACTORY_SETTINGS) ? "no .claude/factory-settings.json yet: copy .claude/factory-settings.json.example to switch it on" : null
   const live = [...watchers].filter(([, at]) => Date.now() - at < WATCHER_TTL).map(([epic]) => epic)
   const runs = runningFactories()
-  return { auto: !off && !discoveryOnly, off, discoveryOnly, running: runs[0] || null, runs, slots: SLOTS, watchers: live, reworking: reworkingKeys(), discovering: discoveringSlugs }
+  // Briefs and Start discovery only where discovery can run unattended (product, large codebase): not in a build-only repo.
+  const discovery = fs.existsSync(path.join(ROOT, ".claude", "discovery-settings.json"))
+  return { auto: !off && !discoveryOnly, off, discoveryOnly, discovery, running: runs[0] || null, runs, slots: SLOTS, watchers: live, reworking: reworkingKeys(), discovering: discoveringSlugs }
 }
 
 // The features whose discovery the board is running right now (their New stories are being written and designed).
