@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Skill",
+      "Agent",
+      "TodoWrite",
+      "TaskCreate",
+      "TaskUpdate",
+      "TaskList",
+      "Edit(docs/**)",
+      "Bash(curl -s http://localhost:4000/*)",
+      "Bash(curl -s -X POST http://localhost:4000/*)",
+      "Bash(curl -s -X PUT http://localhost:4000/*)",
+      "Bash(ls:*)",
+      "Bash(grep:*)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Edit(board-server.mjs)",
+      "Edit(board.html)",
+      "Edit(factory.mjs)"
+    ]
+  }
+}

@@ -29,6 +29,12 @@ the board.
 - The server also times every run (`docs/tracker/timing.json`): each move with its time, shown as a
   run pipeline with ETAs, a line on each story card and a Metrics view; saved runs go to
   `docs/tracker/runs/`. Both are gitignored and owned by the server: never edit them.
+- **Everything the product track had works here too** (each track adds to the one before): the
+  product pipeline's skills are in `.claude/skills/` (`/discovery`, its four stages, `/design`,
+  `/sync-to-board`, `/rework`), and the board's **Briefs** box (an inbox, `docs/tracker/briefs/`) runs
+  `/discovery` on a dropped brief, unattended, on `.claude/discovery-settings.json` (it writes only
+  `docs/`). A PO's send-back from Ready for Approval to New runs `/rework`. These skills are the product
+  owner's tools: a build never runs them, and the rule above still holds for the stories you build.
 - NF requirements that no story covers (in x-clone-v3: NF5–NF8) are constraints on every story.
 
 ## End-to-end tests (Playwright)

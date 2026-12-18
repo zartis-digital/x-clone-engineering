@@ -1725,7 +1725,8 @@ function startFactoryLoop(port) {
     console.log(`Factory: ${r.key} is still being built${r.dir ? " in " + r.dir : ""} (pid ${r.pid}); following its log.`)
     tail(path.join(ROOT, r.log), r.key)
   }
-  if (state.discoveryOnly) console.log("Discovery: drop a brief in the Briefs box and press Start discovery; a story sent back from Ready for Approval is reworked by itself. (No builds in this repo.)")
+  if (state.discovery) console.log(`Discovery: drop a brief in the Briefs box and press Start discovery; a story sent back from Ready for Approval is reworked by itself.${state.discoveryOnly ? " (No builds in this repo.)" : ""}`)
+  if (state.discoveryOnly) {}
   else if (state.off) console.log(`Factory: won't start stories yet: ${state.off}.`)
   else if (!state.runs.length) console.log(`Factory: on. A story moved to ${READY} is built automatically, ${SLOTS > 1 ? `up to ${SLOTS} at once, one per epic, the others in worktrees of their own` : "one at a time"}.`)
   setInterval(() => dispatch(port), 3000).unref()

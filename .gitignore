@@ -19,3 +19,6 @@ docs/tracker/factory-logs/
 docs/tracker/factory.json
 docs/tracker/worktrees.json
 .claude/factory-settings.json
+
+# Briefs dropped on the board (its inbox): this machine's
+docs/tracker/briefs/

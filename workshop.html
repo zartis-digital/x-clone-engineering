@@ -1275,6 +1275,14 @@ pnpm e2e e2e/smoke.spec.ts</div></div>
     requirements it delivers. Every card also has a <strong>Design</strong>: the screens the product
     team drew for it, as mockups in the app's own look (<code>docs/designs/</code>, styled by
     <code>design/x-clone-kit.css</code>). Open one full size. The build follows them.</p>
+  <p>The board picks up exactly where the product track left off, with everything it had: the
+    <strong>Briefs</strong> box works here too. Drop a brief (there's one in <code>briefs/</code>) and press
+    <strong>Start discovery</strong>, and the product track's pipeline, shipped in
+    <code>.claude/skills/</code> (<code>/discovery</code>, <code>/design</code>, <code>/sync-to-board</code>,
+    <code>/rework</code> and the four stages), writes and designs a new feature's stories into Ready for
+    Approval, on <code>.claude/discovery-settings.json</code> (it writes only <code>docs/</code>). Sending a
+    story back from Ready for Approval to New reworks it the same way. This track adds what comes after
+    approval: the build.</p>
   <div class="step-section"><div class="step-section-title">Who owns what</div><table class="time-table"><thead><tr><th>State</th><th>Who moves it there</th><th></th></tr></thead><tbody>
     <tr><td><strong>New</strong></td><td>the product track's sync: written, not yet designed</td><td></td></tr>
     <tr><td><strong>Ready for Approval</strong></td><td>the board, when <code>/design</code> saves a story's screens</td><td></td></tr>

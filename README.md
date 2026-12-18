@@ -121,3 +121,9 @@ Review, In QA and In Acceptance; a PO approves (Ready for Approval to Ready for 
 Acceptance to Done).
 Sending a card back to In Progress asks for a reason, and only a PO moves a ticket to **Done**.
 Opened straight from disk, `board.html` is read-only.
+
+The board picks up where the product track left off, with everything it had. Its **Briefs** box works
+here too: drop a brief (one is in [`briefs/`](briefs/)) and press **Start discovery**, and the product
+pipeline shipped in `.claude/skills/` (`/discovery`, its stages, `/design`, `/sync-to-board`, `/rework`)
+writes and designs a new feature's stories into Ready for Approval, on `.claude/discovery-settings.json`
+(writes only `docs/`). Each track adds to the one before: this one adds the build.
